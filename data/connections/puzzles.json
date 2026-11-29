@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-28T08:56:01.113Z",
+  "lastUpdated": "2026-11-29T08:49:00.045Z",
   "puzzles": [
     {
       "id": 928,
@@ -32295,6 +32295,101 @@
             {
               "content": "PATCH",
               "position": 13
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1380,
+      "printDate": "2026-11-29",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "BODYWEIGHT EXERCISES",
+          "cards": [
+            {
+              "content": "BEAR CRAWL",
+              "position": 11
+            },
+            {
+              "content": "BURPEE",
+              "position": 1
+            },
+            {
+              "content": "CRUNCH",
+              "position": 7
+            },
+            {
+              "content": "MOUNTAIN CLIMBER",
+              "position": 8
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "WHIT",
+          "cards": [
+            {
+              "content": "CENT",
+              "position": 10
+            },
+            {
+              "content": "FARTHING",
+              "position": 4
+            },
+            {
+              "content": "PITTANCE",
+              "position": 15
+            },
+            {
+              "content": "SOU",
+              "position": 12
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "CARTOON FAMILY SURNAMES",
+          "cards": [
+            {
+              "content": "BELCHER",
+              "position": 6
+            },
+            {
+              "content": "GRIFFIN",
+              "position": 3
+            },
+            {
+              "content": "HILL",
+              "position": 5
+            },
+            {
+              "content": "SIMPSON",
+              "position": 14
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "ENDING IN WORDS FOR THE MAIN IDEA",
+          "cards": [
+            {
+              "content": "DEMEANING",
+              "position": 13
+            },
+            {
+              "content": "DISAPPOINT",
+              "position": 9
+            },
+            {
+              "content": "MANTICORE",
+              "position": 0
+            },
+            {
+              "content": "ZOOLOGIST",
+              "position": 2
             }
           ],
           "difficulty": 0
