@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T17:26:46.265Z",
+  "lastUpdated": "2026-12-02T22:45:44.470Z",
   "puzzles": [
     {
       "id": 2030,
@@ -1823,6 +1823,12 @@
       "id": 2007,
       "printDate": "2026-12-01",
       "answer": "SAUCE",
+      "editor": "Tracy Bennett"
+    },
+    {
+      "id": 4846,
+      "printDate": "2026-12-02",
+      "answer": "DORKY",
       "editor": "Tracy Bennett"
     }
   ]

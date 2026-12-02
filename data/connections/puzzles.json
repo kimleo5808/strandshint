@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T17:26:45.821Z",
+  "lastUpdated": "2026-12-02T22:45:43.709Z",
   "puzzles": [
     {
       "id": 928,
@@ -32580,6 +32580,101 @@
             {
               "content": "TINSEL",
               "position": 8
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1384,
+      "printDate": "2026-12-02",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "FROM THE TOP",
+          "cards": [
+            {
+              "content": "AGAIN",
+              "position": 3
+            },
+            {
+              "content": "ANEW",
+              "position": 11
+            },
+            {
+              "content": "ONCE MORE",
+              "position": 13
+            },
+            {
+              "content": "OVER",
+              "position": 6
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "THINGS SEEN IN A YARD",
+          "cards": [
+            {
+              "content": "BIRDBATH",
+              "position": 14
+            },
+            {
+              "content": "HAMMOCK",
+              "position": 7
+            },
+            {
+              "content": "HOSE",
+              "position": 2
+            },
+            {
+              "content": "SHED",
+              "position": 8
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "BALLOONING EQUIPMENT",
+          "cards": [
+            {
+              "content": "BALLOON",
+              "position": 4
+            },
+            {
+              "content": "BASKET",
+              "position": 1
+            },
+            {
+              "content": "BURNER",
+              "position": 10
+            },
+            {
+              "content": "SANDBAGS",
+              "position": 15
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "STARTING WITH PIECES OF LAND",
+          "cards": [
+            {
+              "content": "LOTION",
+              "position": 0
+            },
+            {
+              "content": "PARCELLS",
+              "position": 12
+            },
+            {
+              "content": "PLOTZ",
+              "position": 5
+            },
+            {
+              "content": "TRACTOR",
+              "position": 9
             }
           ],
           "difficulty": 0
