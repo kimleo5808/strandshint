@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T22:45:43.709Z",
+  "lastUpdated": "2026-12-04T02:00:28.125Z",
   "puzzles": [
     {
       "id": 928,
@@ -32675,6 +32675,196 @@
             {
               "content": "TRACTOR",
               "position": 9
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1389,
+      "printDate": "2026-12-03",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "WAYS TO PREPARE AN EGG",
+          "cards": [
+            {
+              "content": "BOIL",
+              "position": 13
+            },
+            {
+              "content": "DEVIL",
+              "position": 10
+            },
+            {
+              "content": "FRY",
+              "position": 7
+            },
+            {
+              "content": "SCRAMBLE",
+              "position": 1
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "KINDS OF DOGS, INFORMALLY",
+          "cards": [
+            {
+              "content": "CHOW",
+              "position": 12
+            },
+            {
+              "content": "DOODLE",
+              "position": 4
+            },
+            {
+              "content": "LAB",
+              "position": 15
+            },
+            {
+              "content": "PIT",
+              "position": 11
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "SEEN ON A U.S. DOLLAR BILL",
+          "cards": [
+            {
+              "content": "EAGLE",
+              "position": 14
+            },
+            {
+              "content": "EYE",
+              "position": 6
+            },
+            {
+              "content": "PYRAMID",
+              "position": 8
+            },
+            {
+              "content": "WASHINGTON",
+              "position": 0
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "STATE ANAGRAMS",
+          "cards": [
+            {
+              "content": "ANIME",
+              "position": 5
+            },
+            {
+              "content": "RAN MADLY",
+              "position": 3
+            },
+            {
+              "content": "SAW NOTHING",
+              "position": 2
+            },
+            {
+              "content": "TAXES",
+              "position": 9
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1386,
+      "printDate": "2026-12-04",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "STINKY",
+          "cards": [
+            {
+              "content": "FOUL",
+              "position": 12
+            },
+            {
+              "content": "FUNKY",
+              "position": 9
+            },
+            {
+              "content": "RANK",
+              "position": 1
+            },
+            {
+              "content": "RIPE",
+              "position": 6
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "MOVIE LISTING INFO",
+          "cards": [
+            {
+              "content": "CAST",
+              "position": 2
+            },
+            {
+              "content": "RATING",
+              "position": 3
+            },
+            {
+              "content": "RUNTIME",
+              "position": 11
+            },
+            {
+              "content": "SYNOPSIS",
+              "position": 13
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "TAXONOMIC RANKS",
+          "cards": [
+            {
+              "content": "CLASS",
+              "position": 7
+            },
+            {
+              "content": "FAMILY",
+              "position": 10
+            },
+            {
+              "content": "KINGDOM",
+              "position": 15
+            },
+            {
+              "content": "ORDER",
+              "position": 4
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "HOMOPHONES OF SLANG FOR TOILET",
+          "cards": [
+            {
+              "content": "CANNES",
+              "position": 14
+            },
+            {
+              "content": "JAWN",
+              "position": 8
+            },
+            {
+              "content": "LIEU",
+              "position": 5
+            },
+            {
+              "content": "THROWN",
+              "position": 0
             }
           ],
           "difficulty": 0
