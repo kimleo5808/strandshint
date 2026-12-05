@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04T02:00:28.125Z",
+  "lastUpdated": "2026-12-05T09:07:30.188Z",
   "puzzles": [
     {
       "id": 928,
@@ -32865,6 +32865,101 @@
             {
               "content": "THROWN",
               "position": 0
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1392,
+      "printDate": "2026-12-05",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "ADD PROTECTIVE MATERIAL TO",
+          "cards": [
+            {
+              "content": "CUSHION",
+              "position": 8
+            },
+            {
+              "content": "INSULATE",
+              "position": 13
+            },
+            {
+              "content": "LINE",
+              "position": 1
+            },
+            {
+              "content": "PAD",
+              "position": 5
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "WAYS TO BRUSQUELY ADDRESS A STRANGER",
+          "cards": [
+            {
+              "content": "BUB",
+              "position": 14
+            },
+            {
+              "content": "BUSTER",
+              "position": 9
+            },
+            {
+              "content": "JACK",
+              "position": 0
+            },
+            {
+              "content": "MAC",
+              "position": 3
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "SPACESHIP FEATURES",
+          "cards": [
+            {
+              "content": "AIRLOCK",
+              "position": 10
+            },
+            {
+              "content": "COCKPIT",
+              "position": 6
+            },
+            {
+              "content": "POD",
+              "position": 4
+            },
+            {
+              "content": "THRUSTER",
+              "position": 15
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "WHAT \"MOBILE\" MIGHT REFER TO",
+          "cards": [
+            {
+              "content": "ALABAMA CITY",
+              "position": 11
+            },
+            {
+              "content": "CALDER SCULPTURE",
+              "position": 12
+            },
+            {
+              "content": "PHONE",
+              "position": 7
+            },
+            {
+              "content": "PORTABLE",
+              "position": 2
             }
           ],
           "difficulty": 0
