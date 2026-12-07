@@ -12,7 +12,6 @@ import {
   Zap,
 } from "lucide-react";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 type Params = Promise<{ locale: string }>;
@@ -77,42 +76,52 @@ const FAQ_ITEMS = [
   {
     question: "What is a Word Finder used for?",
     answer:
-      "A Word Finder helps you discover valid words matching specific letter constraints — such as words of a given length, containing certain letters, or starting/ending with specific letters. It's most commonly used for Wordle, Scrabble, crossword puzzles, and NYT Strands.",
+      "A Word Finder helps you discover valid English words matching exact letter constraints — such as words of a specific length, containing required letters, excluding absent letters, or starting and ending with chosen letter combinations. Players rely on a Word Finder for Wordle, Scrabble, crossword puzzles, and NYT Strands.",
   },
   {
     question: "How do I use the position boxes in the Word Finder?",
     answer:
-      "The position boxes represent each letter slot in the word. Type a letter in a box to require that exact letter in that position. Leave a box blank to allow any letter there. For example, typing 'C' in box 1 and 'N' in box 5 finds all 5-letter words starting with C and ending with N — like CRANE or CABIN.",
+      "Each position box in the Word Finder represents a single letter slot. Type a letter in a box to lock that letter into that exact spot, or leave any box empty as a wildcard. For example, entering 'C' in slot 1 and 'N' in slot 5 lets the Word Finder return 5-letter matches like CABIN, CAJUN, or CROWN.",
   },
   {
     question: "Can I use this Word Finder for Wordle?",
     answer:
-      "Yes! Set the word length to 5. Use position boxes for green letters (known position), the Contains field for yellow letters (in word, unknown position), and the Exclude field for gray letters (not in word). This quickly narrows down remaining valid Wordle answers.",
+      "Yes. Set the Word Finder length to 5 letters, place green letters into their exact position boxes, type yellow letters into the Contains box, and type gray letters into the Exclude box. If you prefer automatic yellow-position exclusion, switch to our dedicated Wordle Solver.",
   },
   {
-    question: "Can I use this for NYT Strands?",
+    question: "Can I use this Word Finder for NYT Strands?",
     answer:
-      "Absolutely. Strands theme words range from 4 to 11+ letters. Use the length selector to target a specific word length, then use Contains to require letters you know are in the word based on the theme clue or partial grid visibility.",
+      "Absolutely. NYT Strands theme words range from 4 to 11+ letters. Set the Word Finder length selector to match the open space on the board, enter visible adjacent letters in Contains, and cross-check the matching candidates against the daily theme clue.",
   },
   {
-    question: "What words are in the database?",
+    question: "Does this Word Finder support wildcard or blank slots?",
     answer:
-      "Our word list contains common English words from 4 to 11 letters — the same words used in our Wordle variants. The list focuses on words likely to appear in word games: common nouns, verbs, adjectives, and adverbs. Obscure technical terms and proper nouns are generally excluded.",
+      "Yes. Every empty position box in the Word Finder automatically behaves as a wildcard matching any letter from A to Z. You can leave as many slots blank as needed and layer Contains, Excludes, Starts With, or Ends With filters on top of those blank positions.",
   },
   {
-    question: "How is this different from a Wordle Solver?",
+    question: "How does the Word Finder handle duplicate letters?",
     answer:
-      "The Word Finder is a general-purpose filter: you specify letter patterns and get matching words. The Wordle Solver is specifically designed for the Wordle game — you enter color-coded guesses (green/yellow/gray) and it automatically applies all the game's logic to suggest your best next move.",
+      "When you type the same letter into two position boxes, the Word Finder returns only words containing that letter in both spots. If you type a letter into Contains without locking its position, the Word Finder ensures the letter appears at least once anywhere in the candidate word.",
+  },
+  {
+    question: "What words are included in the Word Finder database?",
+    answer:
+      "Our Word Finder searches a curated dictionary of common English words from 4 to 11 letters — covering everyday nouns, verbs, adjectives, and adverbs that regularly appear in modern daily word games while filtering out obscure technical jargon.",
+  },
+  {
+    question: "How is this Word Finder different from a Wordle Solver or Anagram Solver?",
+    answer:
+      "A Word Finder is a pattern-based filter for known slots, prefixes, suffixes, required letters, and exclusions across 4 to 11 letters. An Anagram Solver rearranges a fixed pool of jumbled tiles, while a Wordle Solver applies full green, yellow, and gray color rules specifically for 5-letter Wordle.",
   },
 ];
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "WordFinder" });
   return constructMetadata({
     page: "WordFinder",
-    title: t("title"),
-    description: t("description"),
+    title: "Word Finder — Free Letter Pattern & Word Search Tool",
+    description:
+      "Use our free Word Finder to search 4 to 11 letter words by exact position, required letters, exclusions, prefix, or suffix. Instant browser-based Word Finder for Wordle, NYT Strands, Scrabble, and crosswords.",
     keywords: [
       "word finder", "find words with letters", "words containing letters",
       "word search tool", "words starting with", "words ending with",
@@ -147,8 +156,7 @@ export default async function WordFinderPage({ params }: { params: Params }) {
             Word Finder
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Find words by length, known positions, required letters, and
-            exclusions. Perfect for Wordle, Strands, Scrabble, and crosswords.
+            Use this free Word Finder to search words by exact length, locked positions, required letters, and exclusions — built for Wordle, NYT Strands, Scrabble, and crosswords.
           </p>
         </div>
       </header>
@@ -204,10 +212,10 @@ export default async function WordFinderPage({ params }: { params: Params }) {
         {/* Popular Patterns */}
         <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
           <h2 className="font-heading text-xl font-bold text-foreground mb-1">
-            Popular Search Patterns
+            Popular Word Finder Search Patterns
           </h2>
           <p className="text-sm text-muted-foreground mb-4">
-            Common word patterns players search for in word games:
+            Common letter patterns players test in our Word Finder across daily puzzles:
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -236,10 +244,10 @@ export default async function WordFinderPage({ params }: { params: Params }) {
         {/* Letter Frequency */}
         <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
           <h2 className="font-heading text-xl font-bold text-foreground mb-1">
-            English Letter Frequency
+            English Letter Frequency for Word Finder Strategy
           </h2>
           <p className="text-sm text-muted-foreground mb-5">
-            How often each letter appears in English words — the most frequent letters are your best starting guesses.
+            Understanding letter frequency makes every Word Finder filter more effective — start by testing or ruling out the highest-frequency vowels and consonants first.
           </p>
           <div className="space-y-1.5">
             {LETTER_FREQ.slice(0, 12).map((l) => (
@@ -376,10 +384,86 @@ export default async function WordFinderPage({ params }: { params: Params }) {
           </div>
         </section>
 
+        {/* Practical Workflows */}
+        <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+          <h2 className="font-heading text-xl font-bold text-foreground mb-2">
+            Real-World Word Finder Workflows
+          </h2>
+          <p className="text-sm text-muted-foreground mb-5">
+            Combining multiple filters in the Word Finder turns a list of thousands of entries into a handful of high-confidence answers. Here are four practical scenarios:
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              {
+                title: "1. Breaking a 5-Letter Wordle Trap",
+                body: "Suppose your Wordle grid locks _ A T C H with letters R, S, L, and N already eliminated. Entering A-T-C-H into slots 2–5 of the Word Finder and placing R, S, L, N in Excludes instantly isolates BATCH, CATCH, HATCH, MATCH, PATCH, and WATCH — letting you craft one elimination guess instead of burning four turns.",
+              },
+              {
+                title: "2. Solving an NYT Strands Corner Cluster",
+                body: "When seven unconnected tiles remain in the bottom corner of a Strands grid — say letters B, R, I, G, H, T, S around a lighting theme — set the Word Finder length to 6 or 7 and put the rarest visible consonants (like G and H) in Contains. You spot the theme word immediately without spoiling the rest of the board.",
+              },
+              {
+                title: "3. Finding High-Value Scrabble Hooks",
+                body: "Holding a tricky Q, Z, or X tile on a tight board? Use the Word Finder position boxes to anchor an existing board letter (such as E in slot 4) and put Z or Q in Contains. Filtering by exact length shows compact 4- and 5-letter plays that fit parallel lanes for double-word bonuses.",
+              },
+              {
+                title: "4. Filling Sunday Crossword Crossings",
+                body: "Crosswords often leave alternating known slots like _ R _ N _ E _ _. Drop those fixed letters directly into the Word Finder position boxes at length 8, then scan the alphabetized list against your clue's part of speech. Prefix and suffix shortcuts speed up longer 9- to 11-letter clue entries.",
+              },
+            ].map(({ title, body }) => (
+              <div key={title} className="rounded-xl border border-border bg-muted/20 p-4">
+                <h3 className="font-heading text-sm font-bold text-foreground mb-1.5">{title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Tool Comparison */}
+        <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+          <h2 className="font-heading text-xl font-bold text-foreground mb-2">
+            Word Finder vs. Anagram Solver vs. Wordle Solver
+          </h2>
+          <p className="text-sm text-muted-foreground mb-4">
+            Each tool solves a slightly different puzzle problem. Use this quick comparison to pick the fastest helper for your current board:
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border">
+                  {["Tool", "Best Input", "Length Support", "Ideal Game"].map((h) => (
+                    <th key={h} className="py-2 pr-4 text-left font-heading text-xs uppercase tracking-wide text-muted-foreground">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-border/40">
+                  <td className="py-2.5 pr-4 font-semibold text-indigo-600 dark:text-indigo-400">Word Finder</td>
+                  <td className="py-2.5 pr-4 text-muted-foreground">Fixed positions, prefixes, suffixes, contains &amp; excludes</td>
+                  <td className="py-2.5 pr-4 text-muted-foreground">4–11 letters</td>
+                  <td className="py-2.5 text-muted-foreground">Crosswords, Strands, Scrabble</td>
+                </tr>
+                <tr className="border-b border-border/40 bg-muted/20">
+                  <td className="py-2.5 pr-4 font-semibold text-foreground">Anagram Solver</td>
+                  <td className="py-2.5 pr-4 text-muted-foreground">Any scrambled pool of letters (order unknown)</td>
+                  <td className="py-2.5 pr-4 text-muted-foreground">2–15 letters</td>
+                  <td className="py-2.5 text-muted-foreground">Scrabble racks, Jumble, Wordscapes</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-4 font-semibold text-foreground">Wordle Solver</td>
+                  <td className="py-2.5 pr-4 text-muted-foreground">Green, yellow, and gray row feedback</td>
+                  <td className="py-2.5 pr-4 text-muted-foreground">5 letters</td>
+                  <td className="py-2.5 text-muted-foreground">Daily NYT Wordle</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         {/* FAQ */}
         <section>
           <h2 className="font-heading text-2xl font-bold text-foreground mb-5">
-            Frequently Asked Questions
+            Word Finder Frequently Asked Questions
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item) => (
@@ -401,10 +485,10 @@ export default async function WordFinderPage({ params }: { params: Params }) {
           </h2>
           <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>
-              This Word Finder searches a curated dictionary of common English words from 4 to 11 letters — the same word lists used in our Wordle variant games. The database includes thousands of everyday words: nouns, verbs, adjectives, and adverbs that appear regularly in word games. Obscure technical terms, proper nouns, and very rare words are generally excluded to keep results practical and game-relevant.
+              This Word Finder searches a curated dictionary of common English words from 4 to 11 letters — the same word lists powering our daily puzzle guides and practice variants. The Word Finder index focuses on everyday nouns, verbs, adjectives, and adverbs that regularly appear in NYT Strands, Wordle, and crosswords, while filtering out archaic or overly obscure terms.
             </p>
             <p>
-              The tool works entirely in your browser — no data is sent to any server. Searches run instantly against the local word list, so you get results without any loading time. All filtering (position, contains, excludes, prefix, suffix) is applied simultaneously on each search, giving you the most precise results possible with your constraints.
+              Our Word Finder runs entirely inside your browser with zero server round-trips. Every filter you set — exact letter slots, Contains, Excludes, Starts With, and Ends With — updates instantaneously so you can iterate through constraints in seconds without losing your place in the puzzle.
             </p>
             <p>
               For the best Wordle-specific assistance, try our dedicated{" "}

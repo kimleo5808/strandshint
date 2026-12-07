@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     page: 'ConnectionsPurpleGroup',
     title: 'NYT Connections Purple Group, Explained (+ How to Solve It)',
     description:
-      'Why purple is the hardest Connections category, the 7 wordplay types it uses, and a proven method to crack it — with data from 164 real puzzles.',
+      'Why the Connections purple group is the hardest category, the 7 wordplay types the purple group uses, and a proven method to beat it — backed by 164 real puzzles.',
     keywords: [
       'connections purple group',
       'connections purple explained',
@@ -115,9 +115,9 @@ export default async function ConnectionsPurpleGroupPage({ params }: { params: P
             The NYT Connections Purple Group, Explained
           </h1>
           <p className="mt-3 max-w-2xl text-lg text-purple-100">
-            Purple is the category players get wrong most often — because roughly
-            half of all purple groups are <strong>wordplay, not meaning</strong>.
-            Here are the 7 ways purple tricks you, and a repeatable method to beat it.
+            The <strong>purple group</strong> is the category players miss most often — because roughly
+            half of every purple group is <strong>wordplay, not meaning</strong>.
+            Here are the 7 ways the purple group tricks you, and a repeatable method to beat it.
           </p>
           <div className="mt-5 grid grid-cols-3 gap-3">
             {[
@@ -140,11 +140,11 @@ export default async function ConnectionsPurpleGroupPage({ params }: { params: P
           </h2>
           <ul className="grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
             {[
-              'What the purple group actually is and why it&apos;s the hardest',
-              'The 7 purple archetypes with real worked examples',
-              'A trap-word checklist to spot misdirection',
-              'The elimination method to solve purple last',
-              'What our 164-puzzle dataset reveals about purple',
+              'What the purple group actually is and why the purple group is hardest',
+              'The 7 purple group archetypes with real worked examples',
+              'A trap-word checklist to spot purple group misdirection',
+              'The elimination method to solve the purple group last',
+              'What our 164-puzzle dataset reveals about every purple group',
             ].map((t) => (
               <li key={t} className="flex items-start gap-2">
                 <CheckSquare className="mt-0.5 h-4 w-4 shrink-0 text-purple-600" />
@@ -176,26 +176,26 @@ export default async function ConnectionsPurpleGroupPage({ params }: { params: P
                 the words are.
               </p>
               <p>
-                That is why purple so often contains short, ordinary words. The
-                difficulty lives in the connection itself — a hidden word, a phrase
-                you have to complete, a sound you only hear when you read it aloud.
+                That is why the purple group so often contains short, ordinary words. The
+                difficulty of a purple group lives in the connection itself — a hidden word, a phrase
+                you have to complete, or a sound you only hear when read aloud.
               </p>
               <p>
                 It helps to treat the four colors as four different questions.
                 Yellow asks &ldquo;what do these obviously have in common?&rdquo;
                 and the answer arrives almost before you finish reading. By the
-                time you reach purple, the question has quietly changed to
+                time you reach the purple group, the question has quietly changed to
                 &ldquo;what is the editor <em>doing</em> to these words?&rdquo; The
-                link is no longer a category you recognize but a mechanism you have
+                purple group link is no longer a category you recognize but a mechanism you have
                 to reverse-engineer — and the puzzle gives you no hint that the
                 rules have shifted.
               </p>
               <p>
-                This is also why purple resists raw knowledge. You can know all
-                sixteen words cold and still miss the group, because the difficulty
+                This is also why the purple group resists raw knowledge. You can know all
+                sixteen words cold and still miss the purple group, because the difficulty
                 was never about vocabulary. It was about noticing that COLONY hides
                 COLON, or that ANY is really the letters &ldquo;N-E&rdquo; said
-                aloud. Purple rewards a specific habit of attention, and the rest of
+                aloud. Cracking the purple group rewards a specific habit of attention, and the rest of
                 this guide is about building it deliberately.
               </p>
             </div>
@@ -206,27 +206,27 @@ export default async function ConnectionsPurpleGroupPage({ params }: { params: P
         {/* ── Why Purple Is Hardest ────────────────────── */}
         <section className="mb-10">
           <h2 className="mb-4 font-heading text-2xl font-bold text-foreground">
-            Why purple is the hardest category
+            Why the purple group is the hardest category
           </h2>
           <p className="mb-5 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            Purple&apos;s difficulty is not the bad luck of one tricky category —
+            The purple group&apos;s difficulty is not the bad luck of one tricky category —
             it is engineered into how the puzzle is built. Three forces compound to
-            make it the group players get wrong most often, and knowing each one
+            make the purple group the one players miss most often, and knowing each one
             tells you exactly where to look when you are stuck.
           </p>
           <div className="grid gap-4 sm:grid-cols-3">
             {[
               {
                 t: 'Wordplay over meaning',
-                d: 'Around half of purple groups hinge on the form of the words — spelling, sound, hidden letters — instead of a shared meaning. Category-first thinking simply does not fire.',
+                d: 'Around half of every purple group hinges on the form of the words — spelling, sound, hidden letters — instead of a shared meaning. Category-first thinking simply does not fire.',
               },
               {
                 t: 'Borrowed red herrings',
-                d: 'Editors plant purple words that look like they belong to an easier group, so you confidently place them in yellow or green and break the whole grid.',
+                d: 'Editors plant purple group words that look like they belong to an easier group, so you confidently place them in yellow or green and break the whole grid.',
               },
               {
                 t: 'Everything feels close',
-                d: 'Purple words often seem to belong somewhere else. That false sense of fit is the trap — the real link is one you have not considered yet.',
+                d: 'Purple group words often seem to belong somewhere else. That false sense of fit is the trap — the real link is one you have not considered yet.',
               },
             ].map((r) => (
               <div key={r.t} className="rounded-xl border border-border bg-card p-5">
@@ -236,10 +236,10 @@ export default async function ConnectionsPurpleGroupPage({ params }: { params: P
             ))}
           </div>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Notice that all three forces push the same way: they make a purple word
+            Notice that all three forces push the same way: they make a purple group word
             look like it belongs somewhere it does not. HEART feels like an easy
             &ldquo;body&rdquo; clue, so you place it — and only later discover the
-            real purple was &ldquo;organ plus a letter,&rdquo; where HEART should
+            real purple group was &ldquo;organ plus a letter,&rdquo; where HEART should
             have been HEARTH. The cure is not to think harder about meaning. It is
             to distrust the obvious placement and hold ambiguous words back until
             the rest of the grid forces their hand.
@@ -256,15 +256,15 @@ export default async function ConnectionsPurpleGroupPage({ params }: { params: P
         {/* ── The 7 Archetypes ─────────────────────────── */}
         <section className="mb-10">
           <h2 className="mb-2 font-heading text-2xl font-bold text-foreground">
-            The 7 purple archetypes (with worked examples)
+            The 7 purple group archetypes (with worked examples)
           </h2>
           <p className="mb-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             After classifying the purple group of every puzzle in our archive, a
-            clear pattern emerged: almost every one is a variation on just seven
+            clear pattern emerged: almost every purple group is a variation on just seven
             tricks. Roughly three in four lean on the <em>form</em> of the words — a
             hidden word, a completed phrase, a sound, a swapped letter — and the
             rest are unusually narrow real categories. Learn to recognize these
-            seven and you have seen, in some form, nearly every purple the puzzle
+            seven and you have seen nearly every purple group the puzzle
             can throw at you.
           </p>
           <p className="mb-5 max-w-2xl text-sm text-muted-foreground">
@@ -282,13 +282,13 @@ export default async function ConnectionsPurpleGroupPage({ params }: { params: P
         <section className="mb-10 rounded-xl border border-border bg-card p-6">
           <h2 className="mb-2 flex items-center gap-2 font-heading text-2xl font-bold text-foreground">
             <ListChecks className="h-6 w-6 text-purple-600" />
-            Trap-word spotting checklist
+            Purple group trap-word spotting checklist
           </h2>
           <p className="mb-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            Misdirection is the whole game in purple, and most of it is planted in
+            Misdirection is the whole game in the purple group, and most of it is planted in
             plain sight. Before you commit any group, run the sixteen words past
             this checklist. Each signal below is a common way the editors disguise a
-            purple word as a member of an easier group — and catching one early is
+            purple group word as a member of an easier group — and catching one early is
             often all it takes to keep you from locking in a wrong answer.
           </p>
           <ol className="space-y-3">
@@ -305,14 +305,14 @@ export default async function ConnectionsPurpleGroupPage({ params }: { params: P
             ))}
           </ol>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            None of these signals proves a word is purple — they simply flag it for
+            None of these signals proves a word belongs in the purple group — they simply flag it for
             a second look. In practice you are quietly building a watchlist as you
             read the grid: the two or three words that feel a little too convenient,
             a little too short, or a little too eager to join an easy group. Those
             are usually the words doing double duty, and double duty is exactly
-            where purple lives. When you later find a group that only works if one
+            where the purple group lives. When you later find a group that only works if one
             of those flagged words is <em>removed</em>, you have almost certainly
-            found the purple seam.
+            found the purple group seam.
           </p>
           <p className="mt-4 flex items-start gap-2 rounded-lg bg-amber-50 p-4 text-sm text-amber-900">
             <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
@@ -329,9 +329,9 @@ export default async function ConnectionsPurpleGroupPage({ params }: { params: P
             How to solve the purple group, step by step
           </h2>
           <p className="mb-5 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            The biggest mistake players make is hunting for the purple connection
-            head-on. You almost never find it that way. The reliable approach is
-            indirect: clear everything you <em>can</em> identify, then let purple
+            The biggest mistake players make is hunting for the purple group
+            head-on. You almost never find the purple group that way. The reliable approach is
+            indirect: clear everything you <em>can</em> identify, then let the purple group
             reveal itself as the remainder. Here is the method in the order that
             actually works at the board.
           </p>
@@ -405,20 +405,20 @@ export default async function ConnectionsPurpleGroupPage({ params }: { params: P
         <section className="mb-10">
           <div className="rounded-xl border border-border bg-card p-6">
             <h2 className="mb-2 font-heading text-xl font-bold text-foreground">
-              The one shift that beats purple
+              The one shift that beats the purple group
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Purple is not harder vocabulary — it is a different <em>kind</em> of
+              The purple group is not harder vocabulary — it is a different <em>kind</em> of
               thinking. Solve the other three groups, isolate the leftover four, and
               switch from meaning to form. Once you start hearing homophones and
-              seeing hidden words, the hardest group stops feeling impossible.
+              seeing hidden words, the purple group stops feeling impossible.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Like any pattern-recognition skill, it compounds with practice. The
-              players who solve purple consistently are not smarter about words —
+              Like any pattern-recognition skill, solving the purple group compounds with practice. The
+              players who solve every purple group consistently are not smarter about words —
               they have simply seen enough of these seven archetypes that the right
               one comes to mind quickly. Work through a handful of past puzzles with
-              the archetypes in front of you, force yourself to name the mechanism
+              the archetypes in front of you, force yourself to name the purple group mechanism
               before you reveal each answer, and within a week or two the leftover
               four will start telling you what they are.
             </p>

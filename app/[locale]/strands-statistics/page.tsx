@@ -10,36 +10,40 @@ import { constructMetadata } from "@/lib/metadata";
 import dayjs from "dayjs";
 import { BarChart2, Calendar, Link2, Trophy } from "lucide-react";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 type Params = Promise<{ locale: string }>;
 
 const FAQ_ITEMS = [
   {
-    question: "How many NYT Strands puzzles have been published?",
+    question: "How many puzzles are included in these NYT Strands statistics?",
     answer:
-      "You can see the exact current total at the top of this page — we track every puzzle from the very first one. The count grows by one every day as a new puzzle is released at midnight Eastern Time.",
+      "You can see the exact current total at the top of this Strands statistics dashboard — it recalculates automatically every time a new daily NYT Strands puzzle publishes at midnight Eastern Time.",
   },
   {
-    question: "What is the average number of theme words in a Strands puzzle?",
+    question: "What do Strands statistics say about average word count per puzzle?",
     answer:
-      "Most Strands puzzles contain 6 to 8 theme words plus the Spangram. The exact average across all published puzzles is shown in the statistics above. Puzzles with more theme words tend to have shorter individual words, keeping the total letter count consistent with the 48-cell grid.",
+      "Across our live Strands statistics, most boards contain 6 to 8 category words plus one Spangram. Because every grid has exactly 48 cells, puzzles with more category words naturally feature shorter individual answers.",
   },
   {
-    question: "What is the longest Spangram ever in Strands?",
+    question: "What is the longest Spangram recorded in Strands statistics?",
     answer:
-      "The record holder is listed in the Notable Records section above, complete with the puzzle date and theme clue so you can look it up in our archive. Spangrams must span the full 6×8 board, so their length is constrained by the grid dimensions.",
+      "The record holder is listed in the Notable Records section above alongside its exact puzzle number and date. Because every Spangram must connect two opposite sides of the 6×8 board, Spangram lengths cluster tightly around the average shown in our Strands statistics.",
   },
   {
-    question: "Which letters appear most often in Strands theme words?",
+    question: "Which letters appear most often in NYT Strands statistics?",
     answer:
-      "The letter frequency heatmap above shows the complete breakdown. As with most English word games, vowels (E, A, I) and common consonants (S, T, R, N) dominate. The puzzle editors do aim for variety, but the constraints of the English lexicon mean certain letters naturally appear far more often.",
+      "Our letter frequency heatmap shows every letter from A to Z across all archived puzzles. Just as in wider English word games, E, A, I, S, T, R, and N dominate the Strands statistics, while Q, X, Z, and J are rare anchor letters worth scanning first.",
   },
   {
-    question: "Are newer Strands puzzles harder than older ones?",
+    question: "Can Strands statistics help me solve daily boards faster?",
     answer:
-      "Difficulty is subjective and difficult to measure quantitatively, but the monthly trends table tracks average theme word length over time — longer words generally indicate harder puzzles. Puzzle editors have also experimented with increasingly abstract theme clues as the game has matured.",
+      "Yes. Knowing the typical Spangram length, the most common word lengths (5 to 7 letters), and the rarest consonants in Strands statistics helps you spot edge-to-edge paths and corner words much faster without relying on hints.",
+  },
+  {
+    question: "How often are these NYT Strands statistics updated?",
+    answer:
+      "Every chart, heatmap, and record card on this Strands statistics page updates automatically from our live puzzle dataset shortly after each midnight ET release.",
   },
 ];
 
@@ -52,16 +56,17 @@ export async function generateMetadata({
   params: Params;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "StrandsStatistics" });
 
   return constructMetadata({
     page: "StrandsStatistics",
-    title: t("title"),
-    description: t("description"),
+    title: "NYT Strands Statistics & Trends — Live Puzzle Data Analysis",
+    description:
+      "Explore live NYT Strands statistics across hundreds of puzzles: average word counts, Spangram lengths, letter frequency heatmaps, records, and monthly trends.",
     keywords: [
+      "strands statistics",
+      "nyt strands statistics",
       "strands puzzle statistics",
       "nyt strands data",
-      "strands puzzle analysis",
       "strands letter frequency",
       "strands spangram stats",
       "nyt strands trends",
@@ -107,22 +112,23 @@ export default async function StrandsStatisticsPage({
       />
       <JsonLd data={faqPageSchema(FAQ_ITEMS)} />
 
-      {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <header className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 p-6 sm:p-10 text-white mb-8">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/5 blur-3xl" />
+      {/* ── Light Header ───────────────────────────────────────────────────── */}
+      <header className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-b from-sky-50/90 via-card to-card p-6 sm:p-8 mb-8 shadow-sm dark:from-slate-900/60 dark:via-card dark:to-card">
         <div className="relative flex items-start gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10">
-            <BarChart2 className="h-6 w-6 text-white" />
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <BarChart2 className="h-6 w-6" />
           </div>
           <div>
-            <span className="text-xs font-medium uppercase tracking-widest text-blue-300">
-              Data Analysis
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+              Live Data Analysis
             </span>
-            <h1 className="mt-1 font-heading text-3xl font-bold sm:text-4xl">
-              Strands Puzzle Statistics &amp; Trends
+            <h1 className="mt-1 font-heading text-3xl font-bold text-foreground sm:text-4xl">
+              NYT Strands Statistics &amp; Puzzle Trends
             </h1>
-            <p className="mt-2 text-blue-200 text-sm sm:text-base">
-              Every puzzle from {firstDate} through {lastDate}, analyzed.
+            <p className="mt-2 text-muted-foreground text-sm sm:text-base max-w-2xl">
+              Live <strong className="text-foreground">Strands statistics</strong> computed from{" "}
+              {stats.totalPuzzles.toLocaleString()} real puzzles ({firstDate} through {lastDate}) —
+              including Spangram lengths, letter frequency heatmaps, records, and monthly trends.
             </p>
           </div>
         </div>
@@ -131,7 +137,7 @@ export default async function StrandsStatisticsPage({
       {/* ── At a Glance ────────────────────────────────────────────────────── */}
       <section className="mb-10">
         <h2 className="font-heading text-2xl font-bold text-foreground mb-5">
-          At a Glance
+          Strands Statistics at a Glance
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard
@@ -517,33 +523,86 @@ export default async function StrandsStatisticsPage({
         </div>
       </section>
 
-      {/* ── How Stats Are Computed ────────────────────────────────────────── */}
+      {/* ── Practical Insights From Strands Statistics ─────────────────────── */}
       <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm mb-8">
         <h2 className="font-heading text-xl font-bold text-foreground mb-3">
-          About This Data
+          How to Use Strands Statistics to Solve Daily Boards Faster
         </h2>
         <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
           <p>
-            All statistics are computed directly from our puzzle archive, which
-            includes every NYT Strands puzzle published since the game launched.
-            The data is updated automatically whenever a new puzzle is added to
-            our system — typically within hours of the official NYT release at
-            midnight Eastern Time.
+            Tracking long-term <strong className="text-foreground">Strands statistics</strong> is
+            more than trivia — it exposes structural constraints built into every 6×8 NYT grid.
+            Because each board holds exactly 48 cells and wastes zero letters, the relationship
+            between Spangram length ({stats.avgSpangramLength} letters on average) and category word
+            count ({stats.avgThemeWords} words on average) gives you an immediate blueprint the
+            moment you open a new puzzle.
           </p>
           <p>
-            <strong className="text-foreground">Theme word analysis</strong>{" "}
-            includes all words categorized as &ldquo;theme words&rdquo; in each
-            puzzle, excluding the Spangram. The Spangram is treated as a separate
-            category throughout all statistics because it has unique properties
-            (must span the full board, describes the overall theme) that make it
-            statistically distinct from regular theme words.
+            First, use Spangram <strong className="text-foreground">Strands statistics</strong> to
+            judge whether you are hunting one word or a two-word phrase. When you spot a long
+            border-to-border path over 10 letters, our{" "}
+            <strong className="text-foreground">Strands statistics</strong> confirm it is very
+            likely a compound phrase written without spaces. Conversely, shorter 6- to 8-letter
+            Spangrams almost always run horizontally across the 6-column width rather than vertically
+            down all 8 rows.
           </p>
           <p>
-            <strong className="text-foreground">Letter frequency</strong> counts
-            each letter occurrence across all theme word characters. A word like
-            &ldquo;LETTER&rdquo; would count L, E, T, T, E, R separately —
-            double letters are counted twice. This reflects how often each letter
-            physically appears in the grid cells that form theme words.
+            Second, apply the letter frequency{" "}
+            <strong className="text-foreground">Strands statistics</strong> heatmap directly to
+            stubborn corners. High-frequency tiles like E, S, R, T, and A form dozens of false paths
+            and plurals, whereas rare letters near the bottom of the{" "}
+            <strong className="text-foreground">Strands statistics</strong> table (Q, X, Z, J, V, K)
+            severely restrict valid neighbor combinations. Scanning rare letters first consistently
+            breaks open the hardest section of a board.
+          </p>
+          <p>
+            Third, combine word-length{" "}
+            <strong className="text-foreground">Strands statistics</strong> with elimination. Since
+            average answers cluster around {stats.avgThemeWordLength} letters, finding one unusually
+            long 9- or 10-letter word early tells you the remaining white pockets are mostly compact
+            4- to 6-letter entries. Pair these{" "}
+            <strong className="text-foreground">Strands statistics</strong> with hands-on practice
+            in our{" "}
+            <Link href="/strands-hint" className="font-medium text-primary hover:underline">
+              free playable Strands Archive
+            </Link>{" "}
+            to turn raw numbers into faster daily solves.
+          </p>
+          <p>
+            Fourth, watch how monthly averages shift across seasons. Editorial themes around major
+            holidays or pop-culture events frequently introduce proper nouns, hyphen-free compound
+            words, and playful idioms that push average answer lengths slightly higher than usual.
+            Checking our monthly table alongside the letter frequency heatmap lets regular solvers
+            spot those subtle constructor shifts early and adapt their opening scan accordingly.
+          </p>
+        </div>
+      </section>
+
+      {/* ── How Stats Are Computed ────────────────────────────────────────── */}
+      <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm mb-8">
+        <h2 className="font-heading text-xl font-bold text-foreground mb-3">
+          About Our Strands Statistics Methodology
+        </h2>
+        <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+          <p>
+            All <strong className="text-foreground">Strands statistics</strong> on this page are
+            computed directly from our live puzzle dataset covering {stats.totalPuzzles} archived
+            NYT Strands boards ({firstDate} to {lastDate}). Every metric refreshes automatically
+            shortly after midnight Eastern Time when the new daily puzzle enters the archive.
+          </p>
+          <p>
+            <strong className="text-foreground">Category word metrics</strong> measure every
+            regular board answer while keeping the Spangram in its own dedicated{" "}
+            <strong className="text-foreground">Strands statistics</strong> series. Separating the
+            Spangram prevents edge-to-edge compound phrases from skewing the average length of
+            standard answers.
+          </p>
+          <p>
+            <strong className="text-foreground">Letter frequency calculations</strong> count every
+            character occurrence across all archived category words — so repeated letters inside a
+            word are counted each time they appear on the physical 6×8 grid. These{" "}
+            <strong className="text-foreground">Strands statistics</strong> therefore reflect true
+            on-board tile probability rather than dictionary-only letter rates.
           </p>
         </div>
       </section>
@@ -551,7 +610,7 @@ export default async function StrandsStatisticsPage({
       {/* ── FAQ ───────────────────────────────────────────────────────────── */}
       <section className="mb-8">
         <h2 className="font-heading text-2xl font-bold text-foreground mb-5">
-          Frequently Asked Questions
+          Strands Statistics — Frequently Asked Questions
         </h2>
         <div className="space-y-3">
           {FAQ_ITEMS.map((item) => (
@@ -576,11 +635,11 @@ export default async function StrandsStatisticsPage({
       {/* ── CTA ───────────────────────────────────────────────────────────── */}
       <section className="rounded-2xl bg-gradient-to-br from-primary to-primary/90 p-6 sm:p-8 text-center text-primary-foreground">
         <h2 className="font-heading text-2xl font-bold">
-          Ready to Put the Stats to Work?
+          Ready to Put These Strands Statistics to Work?
         </h2>
         <p className="mt-2 text-sm text-primary-foreground/80">
-          Use what you&apos;ve learned from the data to solve today&apos;s puzzle — or
-          browse the archive to revisit your favorite themes.
+          Apply what you learned from our Strands statistics on today&apos;s interactive board — or
+          practice across hundreds of free past puzzles.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <Link

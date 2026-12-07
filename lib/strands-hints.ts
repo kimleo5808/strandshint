@@ -50,7 +50,7 @@ export function getSpangramDirection(puzzle: StrandsPuzzle): SpangramDirection {
   else if (r0 === numRows - 1) startEdge = "bottom";
   else if (c0 === 0) startEdge = "left";
   else if (c0 === numCols - 1) startEdge = "right";
-  else startEdge = "the middle";
+  else startEdge = "middle";
 
   const verb =
     orientation === "vertical"

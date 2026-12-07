@@ -454,6 +454,107 @@ function UniqueSectionRenderer({
 }
 
 /* ------------------------------------------------------------------ */
+/*  Strategy Playbook & Turn Pacing (Unique Per Word Length)           */
+/* ------------------------------------------------------------------ */
+
+function StrategyPlaybook({
+  game,
+  config,
+}: {
+  game: LetterGameData;
+  config: LetterGameConfig;
+}) {
+  const n = config.wordLength;
+  const label = `${n} Letter Wordle`;
+
+  const pacingSteps = [
+    {
+      title: `Guess 1: Maximize ${label} Letter Coverage`,
+      body: `Start every ${label} board with ${n} unique, high-frequency letters rather than trying to guess the final word immediately. Across a pool of ${config.wordPoolSize} words, an information-rich opener cuts the candidate list dramatically on row one.`,
+    },
+    {
+      title: `Guess 2: Probe Remaining Vowels & Structure`,
+      body: `If row one returns mostly gray tiles in ${label}, pivot to fresh vowels and common consonants on row two. Testing new letters early beats locking into a weak pattern too soon.`,
+    },
+    {
+      title: `Guesses 3–4: Check Doubles (${config.doubleLettterPct}) & Affixes`,
+      body: `Move every yellow tile into a brand-new column and watch for repeated letters — around ${config.doubleLettterPct} of ${label} answers contain at least one double letter. Average solvers finish in ${config.avgSolveGuesses} guesses by checking prefixes and suffixes here.`,
+    },
+    {
+      title: `Guesses 5–6: Defuse Endgame Traps Safely`,
+      body: `When multiple candidates share the same ending late in ${label}, use guess 5 to test their differing consonants in one move whenever possible so guess 6 becomes a clean, confident win.`,
+    },
+  ];
+
+  return (
+    <section className="mt-10 space-y-6">
+      <div className={`rounded-2xl border ${config.theme.borderColor} bg-card p-6`}>
+        <h2 className="font-heading text-2xl font-bold text-foreground">
+          {label} Strategy Playbook &amp; Winning Routine
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {game.intro}
+        </p>
+
+        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          {game.strategies.map((strategy) => (
+            <div
+              key={strategy.title}
+              className={`rounded-xl border ${config.theme.borderColor} bg-muted/20 p-4`}
+            >
+              <h3 className="font-heading text-sm font-bold text-foreground">
+                {strategy.title}
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                {strategy.content}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="mt-6 font-heading text-lg font-bold text-foreground">
+          6-Guess Pacing Guide for {label}
+        </h3>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {pacingSteps.map((step) => (
+            <div
+              key={step.title}
+              className="rounded-xl border border-border bg-background/60 p-4"
+            >
+              <h4 className="font-heading text-sm font-semibold text-foreground">
+                {step.title}
+              </h4>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                {step.body}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6 border-t border-border pt-4">
+          <h3 className="font-heading text-base font-bold text-foreground">
+            Why Play {label} on StrandsHint?
+          </h3>
+          <ul className="mt-2.5 grid gap-2 sm:grid-cols-2">
+            {game.benefits.map((benefit) => (
+              <li
+                key={benefit}
+                className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"
+              >
+                <span
+                  className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${config.theme.badgeBg}`}
+                />
+                <span>{benefit}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /*  FAQ Section                                                        */
 /* ------------------------------------------------------------------ */
 
@@ -465,7 +566,7 @@ function FaqSection({ config }: { config: LetterGameConfig }) {
       <div className="flex items-center gap-2">
         <HelpCircle className={`h-5 w-5 ${config.theme.iconColor}`} />
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Frequently Asked Questions
+          {config.wordLength} Letter Wordle — Frequently Asked Questions
         </h2>
       </div>
       <div className="mt-5 space-y-4">
@@ -504,7 +605,7 @@ function RelatedTools({ config }: { config: LetterGameConfig }) {
       <div className="flex items-center gap-2">
         <Wrench className={`h-5 w-5 ${config.theme.iconColor}`} />
         <h2 className="font-heading text-xl font-bold text-foreground">
-          Helpful Tools
+          Helpful {config.wordLength} Letter Wordle Tools
         </h2>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -590,7 +691,7 @@ function OtherGames({
       className={`mt-10 border-t pt-8 ${config.theme.borderColor}`}
     >
       <h2 className="font-heading text-xl font-bold text-foreground">
-        All Word Lengths
+        More Wordle Formats Beyond {config.wordLength} Letter Wordle
       </h2>
       <div className="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-7">
         {otherGames.map((g) => (
@@ -620,12 +721,13 @@ function OtherGames({
 /* ================================================================== */
 
 /*
- * Each tier has a different section ordering and visual structure:
+ * All tiers put the playable Game above the fold first, while keeping
+ * tier-specific guide ordering below the game:
  *
- * Beginner (4-5):  Game → Stats → SEO Content → Unique Sections → FAQ → Tools → Next → Others
- * Intermediate (6-7): Stats → Game → Unique(first) → SEO Content → Unique(rest) → FAQ → Tools → Next → Others
- * Advanced (8-9):  Stats → Unique(first) → Game → SEO Content → Unique(rest) → FAQ → Tools → Next → Others
- * Master (10-11):  Unique(first) → Stats → Game → Unique(rest) → SEO Content → FAQ → Tools → Next → Others
+ * Beginner (4-5):     Game → Stats → SEO Content → Unique Sections → Playbook → FAQ → Tools → Next → Others
+ * Intermediate (6-7): Game → Stats → Unique(first) → SEO Content → Unique(rest) → Playbook → FAQ → Tools → Next → Others
+ * Advanced (8-9):     Game → Stats → Unique(first) → SEO Content → Unique(rest) → Playbook → FAQ → Tools → Next → Others
+ * Master (10-11):     Game → Stats → Unique(all) → SEO Content → Playbook → FAQ → Tools → Next → Others
  */
 
 function BeginnerLayout({
@@ -639,7 +741,7 @@ function BeginnerLayout({
 }) {
   return (
     <>
-      {/* Game first — beginners want to play immediately */}
+      {/* Game first — playable above the fold */}
       <section
         className={`flex justify-center rounded-2xl border bg-gradient-to-b p-6 sm:p-8 ${config.theme.borderColor} ${config.theme.bgGradient}`}
       >
@@ -658,6 +760,7 @@ function BeginnerLayout({
         />
       ))}
 
+      <StrategyPlaybook game={game} config={config} />
       <FaqSection config={config} />
       <RelatedTools config={config} />
       <NextLevelCta config={config} nextGame={nextGame} />
@@ -679,14 +782,14 @@ function IntermediateLayout({
 
   return (
     <>
-      <StatsBar config={config} />
-
-      {/* Game */}
+      {/* Game first — playable above the fold */}
       <section
-        className={`mt-8 flex justify-center rounded-2xl border bg-gradient-to-b p-6 sm:p-8 ${config.theme.borderColor} ${config.theme.bgGradient}`}
+        className={`flex justify-center rounded-2xl border bg-gradient-to-b p-6 sm:p-8 ${config.theme.borderColor} ${config.theme.bgGradient}`}
       >
         <WordleGameLoader wordLength={config.wordLength} />
       </section>
+
+      <StatsBar config={config} />
 
       {/* First unique section before SEO content — differentiates early */}
       {firstUnique && (
@@ -703,6 +806,7 @@ function IntermediateLayout({
         />
       ))}
 
+      <StrategyPlaybook game={game} config={config} />
       <FaqSection config={config} />
       <RelatedTools config={config} />
       <NextLevelCta config={config} nextGame={nextGame} />
@@ -724,19 +828,19 @@ function AdvancedLayout({
 
   return (
     <>
-      <StatsBar config={config} />
-
-      {/* Lead with unique content — advanced players want depth first */}
-      {firstUnique && (
-        <UniqueSectionRenderer section={firstUnique} config={config} />
-      )}
-
-      {/* Game */}
+      {/* Game first — playable above the fold */}
       <section
-        className={`mt-8 flex justify-center rounded-2xl border bg-gradient-to-b p-6 sm:p-8 ${config.theme.borderColor} ${config.theme.bgGradient}`}
+        className={`flex justify-center rounded-2xl border bg-gradient-to-b p-6 sm:p-8 ${config.theme.borderColor} ${config.theme.bgGradient}`}
       >
         <WordleGameLoader wordLength={config.wordLength} />
       </section>
+
+      <StatsBar config={config} />
+
+      {/* Lead guide content with unique section */}
+      {firstUnique && (
+        <UniqueSectionRenderer section={firstUnique} config={config} />
+      )}
 
       <SeoContent wordLength={config.wordLength} />
 
@@ -748,6 +852,7 @@ function AdvancedLayout({
         />
       ))}
 
+      <StrategyPlaybook game={game} config={config} />
       <FaqSection config={config} />
       <RelatedTools config={config} />
       <NextLevelCta config={config} nextGame={nextGame} />
@@ -765,25 +870,19 @@ function MasterLayout({
   config: LetterGameConfig;
   nextGame: LetterGameData;
 }) {
-  const [firstUnique, ...restUnique] = config.uniqueSections;
-
   return (
     <>
-      {/* Master level: lead with knowledge, establish expertise */}
-      {firstUnique && (
-        <UniqueSectionRenderer section={firstUnique} config={config} />
-      )}
-
-      <StatsBar config={config} />
-
-      {/* Game */}
+      {/* Game first — playable above the fold */}
       <section
-        className={`mt-8 flex justify-center rounded-2xl border bg-gradient-to-b p-6 sm:p-8 ${config.theme.borderColor} ${config.theme.bgGradient}`}
+        className={`flex justify-center rounded-2xl border bg-gradient-to-b p-6 sm:p-8 ${config.theme.borderColor} ${config.theme.bgGradient}`}
       >
         <WordleGameLoader wordLength={config.wordLength} />
       </section>
 
-      {restUnique.map((section) => (
+      <StatsBar config={config} />
+
+      {/* Master level: showcase unique deep-dive sections before general guide */}
+      {config.uniqueSections.map((section) => (
         <UniqueSectionRenderer
           key={section.id}
           section={section}
@@ -793,6 +892,7 @@ function MasterLayout({
 
       <SeoContent wordLength={config.wordLength} />
 
+      <StrategyPlaybook game={game} config={config} />
       <FaqSection config={config} />
       <RelatedTools config={config} />
       <NextLevelCta config={config} nextGame={nextGame} />

@@ -15,11 +15,12 @@ export function WordlePuzzleCard({ puzzle, isLatest, showAnswer }: WordlePuzzleC
   return (
     <Link
       href={`/wordle-hint/${puzzle.printDate}`}
+      aria-label={`Open Wordle #${puzzle.id} (${formattedDate})`}
       className="group block rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-emerald-400/40 hover:shadow-md"
     >
       <div className="flex items-center gap-2">
         <span className="inline-block rounded-md bg-emerald-600 px-3 py-1 text-xs font-bold text-white">
-          Wordle #{puzzle.id}
+          #{puzzle.id}
         </span>
         {isLatest && (
           <span className="inline-block rounded-md bg-amber-500 px-2 py-0.5 text-xs font-bold text-white">
@@ -56,9 +57,8 @@ export function WordlePuzzleCard({ puzzle, isLatest, showAnswer }: WordlePuzzleC
 
       <div className="mt-3 flex items-center justify-between">
         <span className="text-xs text-muted-foreground">{formattedDate}</span>
-        <span className="flex items-center gap-1 text-xs font-medium text-emerald-600">
-          View Hints
-          <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+        <span className="flex items-center text-emerald-600" aria-hidden="true">
+          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
         </span>
       </div>
     </Link>

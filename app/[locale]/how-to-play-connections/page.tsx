@@ -17,35 +17,34 @@ import {
   Zap,
 } from "lucide-react";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 type Params = Promise<{ locale: string }>;
 
 const HOW_TO_STEPS = [
   {
-    name: "Read the 16 Words Carefully",
-    text: "A 4×4 grid of 16 words is presented. Read every word before guessing — many red herrings are designed to look like they belong to an obvious group.",
+    name: "Read All 16 Words Before You Play Connections",
+    text: "A 4×4 grid of 16 words is presented. Read every word before guessing — many red herrings are designed to look like they belong to an obvious group when you first learn how to play Connections.",
   },
   {
-    name: "Look for the Easiest Group First",
-    text: "The yellow (easiest) group is your entry point. Find 4 words that share an obvious, unambiguous connection. Completing it removes those words and clarifies the remaining grid.",
+    name: "Look for the Easiest Yellow Group First",
+    text: "The yellow (easiest) group is your safest entry point as you play Connections. Find 4 words that share an unmistakable connection so removing them immediately clarifies the rest of the grid.",
   },
   {
     name: "Identify the Hidden Connection Type",
-    text: "Connections often groups words by a hidden rule: words that can follow a specific word, types of something, slang for the same thing, etc. Think beyond the obvious surface meaning.",
+    text: "Anyone mastering how to play Connections learns to spot recurring rule types: fill-in-the-blank phrases, synonyms, pop culture trivia, or wordplay. Think beyond the first surface meaning.",
   },
   {
-    name: "Test Before Submitting",
-    text: "Before hitting Submit, mentally double-check each word belongs to your chosen group. The game warns you if you're 'one away' from a correct group, giving a second chance.",
+    name: "Double-Check Before Submitting",
+    text: "Before hitting Submit, verify all four words fit the exact same rule. When you play Connections and pick 3 of 4 right, the board flashes 'One away...' to give you a strategic second chance.",
   },
   {
-    name: "Use Your Mistakes Strategically",
-    text: "You have 4 mistakes total. Use your first 2-3 carefully on groups you're 90%+ confident in. Save at least one mistake as a safety net for the final groups.",
+    name: "Protect Your Four Mistakes",
+    text: "You only get 4 mistakes per puzzle. Players who consistently play Connections without losing streaks spend early guesses on high-confidence groups and keep at least one mistake as a safety buffer.",
   },
   {
-    name: "Work by Elimination",
-    text: "Once 3 groups are found, the 4th group is automatically revealed by elimination. If you're stuck, completing the easier groups first often clarifies the hardest group (purple).",
+    name: "Finish Purple by Elimination",
+    text: "Once 3 groups are cleared, the final 4 words form the last group automatically. Solving Yellow, Green, and Blue first is the smartest way to play Connections and crack tough Purple categories.",
   },
 ];
 
@@ -176,44 +175,44 @@ const STRATEGIES = [
 
 const FAQ_ITEMS = [
   {
-    question: "How many mistakes do you get in Connections?",
+    question: "How many mistakes do you get when you play Connections?",
     answer:
-      "You get exactly 4 mistakes (represented by colored bubbles at the bottom of the screen). Each wrong guess removes one bubble. When all 4 are gone, the game ends and reveals the correct groupings.",
+      "You get exactly 4 mistakes (shown as four dots below the 4×4 grid). Each wrong submission removes one dot, and the puzzle ends once all four mistakes are spent.",
   },
   {
-    question: "What does 'one away' mean in Connections?",
+    question: "What does 'one away' mean when learning how to play Connections?",
     answer:
-      "'One away' means your selected group of 4 words contains 3 words from a correct category and 1 from a different category. The game gives you this hint so you know you're close — try swapping out each of your 4 choices to find the misfit.",
+      "'One away' tells you that 3 of your 4 selected words belong to a real category while 1 word does not. Pause, inspect each card's alternate meanings, and swap out the most ambiguous word.",
   },
   {
-    question: "Can the same word appear in two Connections categories?",
+    question: "Can the same word belong to two categories when I play Connections?",
     answer:
-      "No — each word belongs to exactly one of the four categories. However, words are deliberately chosen because they COULD plausibly fit multiple categories, creating the red herring effect that makes the game challenging.",
+      "No — every single word belongs to exactly one of the four groups. Editors intentionally add crossover words that seem to fit multiple groups to test your deduction as you play Connections.",
   },
   {
-    question: "When does a new Connections puzzle come out?",
+    question: "What time can I play Connections each day?",
     answer:
-      "A new NYT Connections puzzle is released every day at midnight Eastern Time, the same as Wordle and Strands. The puzzle resets at midnight, so you get a fresh challenge every day.",
+      "A brand-new NYT Connections puzzle unlocks daily at midnight Eastern Time (local time on some devices), on the same daily schedule as Wordle and NYT Strands.",
   },
   {
-    question: "Is NYT Connections harder than Wordle?",
+    question: "Is it harder to play Connections than Wordle?",
     answer:
-      "They test different skills. Wordle tests vocabulary and letter deduction. Connections tests pattern recognition, lateral thinking, and knowledge of idioms, wordplay, and cultural references. Many players find Connections more unpredictable because the difficulty of the purple category varies greatly from day to day.",
+      "They test different puzzle muscles. Wordle rewards letter-frequency deduction, while learning how to play Connections rewards lateral thinking, idioms, pop culture, and wordplay recognition.",
   },
   {
-    question: "How is Connections different from Strands?",
+    question: "How is Connections different from NYT Strands?",
     answer:
-      "Connections uses a 4×4 grid of words that you group into 4 categories. Strands uses a 6×8 grid of letters where you connect adjacent letters to form hidden words. Both feature a daily theme, but the mechanics are entirely different — Connections is about categorization and wordplay, Strands is about spatial word search.",
+      "When you play Connections, you sort 16 words on a 4×4 board into 4 themed categories. In Strands, you trace adjacent letters on a 6×8 grid to uncover hidden theme words and a Spangram.",
   },
   {
-    question: "What is the hardest Connections category?",
+    question: "What is the hardest category to solve as you play Connections?",
     answer:
-      "Purple is always the hardest category by design. NYT editors specifically create purple groups to include abstract connections, obscure wordplay, or unexpected linking rules that experienced players wouldn't immediately see. Many players solve purple purely through elimination rather than direct insight.",
+      "Purple is always the trickiest tier by design, relying on abstract wordplay, homophones, hidden words, or fill-in-the-blank links. Most veterans solve Purple last through elimination.",
   },
   {
-    question: "Can I play past Connections puzzles?",
+    question: "Can I play Connections archive puzzles from earlier dates?",
     answer:
-      "Our Connections archive lets you browse and view solutions for all past puzzles. However, the official NYT Connections game only lets you play the current day's puzzle — yesterday's and older puzzles are no longer playable in the official app.",
+      "NYT Games subscribers can access the official Connections archive in the app, and you can also browse every past puzzle's categories, hints, and solutions right here in our free Connections Archive.",
   },
 ];
 
@@ -223,19 +222,19 @@ export async function generateMetadata({
   params: Params;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "HowToPlayConnections" });
 
   return constructMetadata({
     page: "HowToPlayConnections",
-    title: t("title"),
-    description: t("description"),
+    title: "How to Play Connections — Complete NYT Connections Rules & Guide",
+    description:
+      "Learn how to play Connections step by step: official 4×4 rules, Yellow to Purple difficulty levels, red herring traps, and proven strategies to play Connections daily.",
     keywords: [
+      "how to play connections",
       "how to play nyt connections",
+      "play connections",
       "connections game rules",
       "connections strategy",
       "nyt connections tips",
-      "connections puzzle guide",
-      "connections difficulty levels",
       "connections yellow green blue purple",
     ],
     locale: locale as Locale,
@@ -282,11 +281,13 @@ export default async function HowToPlayConnectionsPage({
             </span>
           </div>
           <h1 className="font-heading text-3xl font-bold text-foreground sm:text-4xl">
-            How to Play NYT Connections
+            How to Play Connections — Rules, Difficulty &amp; Winning Guide
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Master the rules, learn the four difficulty levels, spot the traps,
-            and use proven strategies to solve every daily puzzle.
+            Learn <strong className="text-foreground">how to play Connections</strong> from scratch:
+            master the 4×4 rules, understand Yellow to Purple difficulty tiers, avoid red herrings,
+            and <strong className="text-foreground">play Connections</strong> with confidence every
+            day.
           </p>
         </div>
       </header>
@@ -301,25 +302,25 @@ export default async function HowToPlayConnectionsPage({
           </h2>
           <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>
-              NYT Connections is a daily word puzzle created by The New York
-              Times and edited by Wyna Liu. First launched in June 2023, it
-              quickly became one of the most popular daily word games alongside
-              Wordle and Strands.
+              NYT Connections is a daily word-grouping puzzle created by The New York Times and
+              edited by Wyna Liu. If you are learning{" "}
+              <strong className="text-foreground">how to play Connections</strong>, the core goal is
+              crisp: sort 16 words into four hidden quartets before running out of mistakes.
             </p>
             <p>
-              Each day, 16 words are arranged in a 4×4 grid. Your goal is to
-              group them into <strong className="text-foreground">4 sets of 4</strong>, where
-              every set shares a hidden connection. The connection might be
-              types of something, words that can follow a phrase, slang terms,
-              or any creative link the editor devises.
+              Each day when you <strong className="text-foreground">play Connections</strong>, 16
+              cards appear in a 4×4 grid. Your job is to group them into{" "}
+              <strong className="text-foreground">4 sets of 4</strong> that share an exact rule —
+              from everyday synonyms and categories to idioms, fill-in-the-blank phrases, or subtle
+              wordplay.
             </p>
             <p>
-              A new puzzle launches every day at{" "}
-              <strong className="text-foreground">midnight Eastern Time</strong>. You get{" "}
-              <strong className="text-foreground">4 mistakes</strong> before the game ends,
-              making every guess count. Results can be shared as colored emoji
-              squares — the familiar purple/blue/green/yellow pattern you&apos;ve
-              probably seen on social media.
+              A new board launches every day at{" "}
+              <strong className="text-foreground">midnight Eastern Time</strong>. Anyone learning{" "}
+              <strong className="text-foreground">how to play Connections</strong> gets{" "}
+              <strong className="text-foreground">4 mistakes</strong> per puzzle, making every
+              submission count. Once finished, you can share your color-coded Yellow, Green, Blue,
+              and Purple result grid without spoilers.
             </p>
           </div>
         </section>
@@ -328,7 +329,7 @@ export default async function HowToPlayConnectionsPage({
         <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
           <h2 className="flex items-center gap-2 font-heading text-xl font-bold text-foreground mb-4">
             <CheckCircle2 className="h-5 w-5 text-purple-500" />
-            The Rules
+            Core Rules for How to Play Connections
           </h2>
           <div className="grid gap-4 sm:grid-cols-3 mb-5">
             <div className="rounded-xl border border-border p-4 text-center">
@@ -386,11 +387,12 @@ export default async function HowToPlayConnectionsPage({
         <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
           <h2 className="flex items-center gap-2 font-heading text-xl font-bold text-foreground mb-2">
             <Sparkles className="h-5 w-5 text-purple-500" />
-            The Four Difficulty Levels
+            The Four Difficulty Levels When You Play Connections
           </h2>
           <p className="text-sm text-muted-foreground mb-5">
-            Each category is color-coded by difficulty. The color is only
-            revealed after you correctly identify the group.
+            Understanding the color ladder is essential to learning{" "}
+            <strong className="text-foreground">how to play Connections</strong> well. Each group&apos;s
+            color is hidden until you solve it:
           </p>
           <div className="space-y-4">
             {DIFFICULTY_LEVELS.map((level) => (
@@ -423,7 +425,7 @@ export default async function HowToPlayConnectionsPage({
         {/* ── Step-by-Step Guide ───────────────────────────────────────────── */}
         <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
           <h2 className="font-heading text-xl font-bold text-foreground mb-5">
-            Step-by-Step Guide
+            Step-by-Step Guide: How to Play Connections
           </h2>
           <div className="space-y-4">
             {HOW_TO_STEPS.map((step, i) => (
@@ -447,10 +449,11 @@ export default async function HowToPlayConnectionsPage({
         {/* ── Common Traps ─────────────────────────────────────────────────── */}
         <section>
           <h2 className="font-heading text-2xl font-bold text-foreground mb-2">
-            Common Traps to Avoid
+            Common Traps to Avoid When You Play Connections
           </h2>
           <p className="text-sm text-muted-foreground mb-5">
-            NYT editors deliberately design these pitfalls into every puzzle:
+            NYT editors deliberately build these six traps into every board — spotting them early is
+            the fastest way to improve how you play Connections:
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             {TRAPS.map((trap) => (
@@ -475,10 +478,10 @@ export default async function HowToPlayConnectionsPage({
         {/* ── Winning Strategies ───────────────────────────────────────────── */}
         <section>
           <h2 className="font-heading text-2xl font-bold text-foreground mb-2">
-            Winning Strategies
+            Winning Strategies to Play Connections Like a Pro
           </h2>
           <p className="text-sm text-muted-foreground mb-5">
-            Approaches that experienced Connections players use every day:
+            Practical habits used every morning by players who play Connections with long win streaks:
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             {STRATEGIES.map((s) => (
@@ -554,17 +557,61 @@ export default async function HowToPlayConnectionsPage({
             </table>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
-            Many NYT puzzle fans play both games daily — they complement each
-            other well. Connections sharpens categorical thinking and wordplay
-            recognition; Strands trains spatial pattern recognition and
-            vocabulary depth.
+            Many NYT puzzle fans <strong className="text-foreground">play Connections</strong> and
+            Strands side by side every morning — knowing{" "}
+            <strong className="text-foreground">how to play Connections</strong> sharpens
+            categorical thinking and wordplay detection, while Strands builds spatial vocabulary.
           </p>
+        </section>
+
+        {/* ── Daily Routine for How to Play Connections ────────────────────── */}
+        <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
+          <h2 className="font-heading text-xl font-bold text-foreground mb-3">
+            A Winning Daily Routine When You Play Connections
+          </h2>
+          <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <p>
+              Once you know the basic rules of{" "}
+              <strong className="text-foreground">how to play Connections</strong>, consistency
+              comes from discipline at the board. Resist clicking the first four words that look
+              loosely related; instead, scan for any fifth word that could also fit the same
+              category. Whenever five words compete for four slots, set that category aside and
+              solve a cleaner quartet first.
+            </p>
+            <p>
+              Players who <strong className="text-foreground">play Connections</strong> with high
+              win streaks also use the Shuffle button early and often. NYT editors intentionally place
+              decoy pairs next to each other on the opening 4×4 grid to nudge you into false
+              assumptions. Shuffling resets your visual framing so hidden Blue and Purple patterns
+              stand out immediately.
+            </p>
+            <p>
+              Finally, whenever you want to practice{" "}
+              <strong className="text-foreground">how to play Connections</strong> on tougher boards,
+              browse our{" "}
+              <Link
+                href="/connections-hint"
+                className="font-semibold text-purple-600 hover:underline dark:text-purple-400"
+              >
+                Connections Archive
+              </Link>{" "}
+              and study our{" "}
+              <Link
+                href="/connections-purple-group"
+                className="font-semibold text-purple-600 hover:underline dark:text-purple-400"
+              >
+                Purple Group Wordplay Guide
+              </Link>
+              . Reviewing real past boards trains you to spot tricky categories before you ever
+              spend a mistake.
+            </p>
+          </div>
         </section>
 
         {/* ── FAQ ─────────────────────────────────────────────────────────── */}
         <section>
           <h2 className="font-heading text-2xl font-bold text-foreground mb-5">
-            Frequently Asked Questions
+            How to Play Connections — Frequently Asked Questions
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item) => (
@@ -589,24 +636,24 @@ export default async function HowToPlayConnectionsPage({
         {/* ── CTA ─────────────────────────────────────────────────────────── */}
         <section className="rounded-2xl bg-gradient-to-br from-purple-700 to-purple-600 p-6 sm:p-8 text-center text-white">
           <h2 className="font-heading text-2xl font-bold">
-            Ready to Test Your Skills?
+            Ready to Play Connections Today?
           </h2>
           <p className="mt-2 text-sm text-purple-100">
-            Check today&apos;s Connections hints or brush up on Strands while
-            you wait for tomorrow&apos;s puzzle.
+            Put what you learned about how to play Connections to the test with today&apos;s
+            spoiler-free hints, or explore our complete archive.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Link
-              href="/strands-hint-today"
+              href="/connections-hint-today"
               className="rounded-xl bg-white px-6 py-2.5 text-sm font-bold text-purple-700 transition-all hover:bg-white/90"
             >
-              Today&apos;s Strands Hints
+              Today&apos;s Connections Hints
             </Link>
             <Link
-              href="/how-to-play-strands"
+              href="/connections-hint"
               className="rounded-xl border-2 border-white/30 px-6 py-2.5 text-sm font-bold text-white transition-all hover:bg-white/10"
             >
-              How to Play Strands
+              Browse Connections Archive
             </Link>
           </div>
         </section>

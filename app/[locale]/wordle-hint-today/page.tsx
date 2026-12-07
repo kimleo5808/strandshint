@@ -37,8 +37,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     ? `Wordle Hint Today (${shortDate}, #${puzzle.id}) — Clues & Answer`
     : "Wordle Hint Today — Progressive Clues & Answer"
   const description = puzzle
-    ? `Five spoiler-free progressive hints and today's 5-letter answer for NYT Wordle #${puzzle.id} (${shortDate}) — vowel count, starting letter, and word analysis.`
-    : "Get progressive hints for today's NYT Wordle answer. Five levels of clues — from letter count to full reveal — without spoiling the puzzle. Updated daily."
+    ? `Need a Wordle hint today? Get five spoiler-free clues, letter analysis, and today's 5-letter answer for NYT Wordle #${puzzle.id} (${shortDate}).`
+    : "Get a spoiler-free Wordle hint today with five progressive clue levels, letter analysis, and today's NYT Wordle answer."
 
   return constructMetadata({
     page: 'WordleHintToday',
@@ -46,12 +46,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description,
     keywords: [
       'wordle hint today',
+      'wordle hint',
       'wordle answer today',
       'nyt wordle hint',
       'wordle hints',
       'wordle help today',
       'daily wordle answer',
-      'wordle clue today',
     ],
     locale: locale as Locale,
     path: '/wordle-hint-today',
@@ -74,19 +74,29 @@ const TOP_STARTING_WORDS = [
 // per request and merged in below, so the list changes with each answer.
 const GENERAL_FAQ_ITEMS = [
   {
-    question: 'What time does the daily Wordle reset?',
+    question: 'How should I use a Wordle hint today without spoiling the answer?',
     answer:
-      "NYT Wordle resets every day at midnight in your local time zone. A new puzzle is available as soon as the clock hits midnight. Our hints are updated at the same time.",
+      'Work through our Wordle hint today card from top to bottom: check vowel count and whether any letter repeats first, then reveal the opening letter only if you are down to guess 4 or 5. Leave the Full Answer toggle closed until you want confirmation.',
   },
   {
-    question: 'How many guesses do you get in Wordle?',
+    question: 'What time does the new Wordle hint today reset?',
     answer:
-      'You get 6 guesses in Wordle to find the 5-letter answer. Each guess must be a valid 5-letter English word. After each guess, tiles turn green (correct position), yellow (wrong position), or gray (not in word).',
+      'NYT Wordle resets at midnight in your local time zone, and our Wordle hint today page updates automatically to match the latest official daily puzzle.',
   },
   {
-    question: 'What is the best starting word for Wordle?',
+    question: 'How many guesses do you get in NYT Wordle?',
     answer:
-      "Popular starting words include CRANE, SLATE, TRACE, and RAISE. The best opener covers common letters (E, A, R, T, S, O, I, N) without repeating any. Avoid words with double letters on your first guess.",
+      'You get 6 guesses to identify the hidden 5-letter English word. Green tiles mark the right letter in the exact spot, yellow marks a right letter in the wrong spot, and gray rules the letter out.',
+  },
+  {
+    question: 'What is the best starting word to pair with a Wordle hint today?',
+    answer:
+      'Openers like CRANE, SLATE, TRACE, and RAISE test five distinct high-frequency letters on turn one. If your opener comes back mostly gray, checking one gentle Wordle hint today helps you pivot cleanly on guess two.',
+  },
+  {
+    question: 'Why do repeated letters break so many Wordle streaks?',
+    answer:
+      'Most solvers assume five unique letters until guess 4 or 5. Checking our repeated-letter Wordle hint today early prevents wasted turns when a word doubles up on a common vowel or consonant.',
   },
 ]
 
@@ -136,10 +146,11 @@ export default async function WordleHintTodayPage({ params }: { params: Params }
             </span>
           </div>
           <h1 className="font-heading text-3xl font-bold mb-3">
-            Today&apos;s Wordle Hint &amp; Answer
+            Wordle Hint Today — {formattedDate} (Puzzle #{puzzle?.id ?? 'Today'})
           </h1>
-          <p className="text-emerald-100 text-lg max-w-2xl mb-6">
-            Five progressive hints — from letter count to full answer. Reveal only what you need without spoiling the fun.
+          <p className="text-emerald-100 text-base sm:text-lg max-w-2xl mb-6">
+            Need a spoiler-free <strong>Wordle hint today</strong>? Unlock five progressive clues —
+            from vowel count and repeated letters to the opening letter and full answer.
           </p>
 
           {puzzle && analysis && (
@@ -265,9 +276,14 @@ export default async function WordleHintTodayPage({ params }: { params: Params }
 
               {/* Strategy Tips */}
               <section className="rounded-xl border border-border bg-card p-6">
-                <h2 className="font-heading text-xl font-bold text-foreground mb-4">
-                  Strategy Tips for Today
+                <h2 className="font-heading text-xl font-bold text-foreground mb-3">
+                  Wordle Hint Today: Strategy Tips for Puzzle #{puzzle.id}
                 </h2>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Tailored deduction advice for {formattedDate} — pair these clues with our{' '}
+                  <strong className="text-foreground">Wordle hint today</strong> ladder to save your
+                  streak:
+                </p>
                 <ul className="space-y-3 text-sm text-muted-foreground">
                   {strategyTips.map((tip, i) => (
                     <li key={i} className="flex items-start gap-2">
@@ -276,6 +292,135 @@ export default async function WordleHintTodayPage({ params }: { params: Params }
                     </li>
                   ))}
                 </ul>
+              </section>
+
+              {/* Step-by-Step Hint Guide & Streak-Saving Tactics */}
+              <section className="rounded-xl border border-border bg-card p-6 space-y-5">
+                <div>
+                  <h2 className="font-heading text-xl font-bold text-foreground mb-2">
+                    How to Use a Wordle Hint Today Without Ruining Your Solve
+                  </h2>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    With only six guesses on the board, knowing when to check a gentle{' '}
+                    <strong className="text-foreground">Wordle hint today</strong> makes the
+                    difference between protecting a 100-day streak and stumbling into a rhyming trap.
+                    Follow this four-step routine whenever puzzle #{puzzle.id} slows you down:
+                  </p>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {[
+                    {
+                      title: '1. Confirm Vowels & Doubles First',
+                      body: 'Before revealing any letters, check vowel count and whether today’s word repeats a letter. That single Wordle hint today eliminates hundreds of impossible guesses immediately.',
+                    },
+                    {
+                      title: '2. Avoid Rhyming Trap Loops (Hard Mode)',
+                      body: 'When four green tiles lock in (such as _IGHT or _ATCH) with multiple candidates left, burn one burner guess containing three or four candidate consonants instead of guessing blindly one by one.',
+                    },
+                    {
+                      title: '3. Reveal Only the Starting Letter on Guess 4',
+                      body: 'Still split between three strong candidates? Open just the first-letter Wordle hint today rather than jumping straight to the full 5-letter answer.',
+                    },
+                    {
+                      title: '4. Cross-Check with Our Interactive Wordle Solver',
+                      body: 'If you want to see every remaining valid English word that matches your exact green, yellow, and gray tiles, plug your board into our free Wordle Solver tool.',
+                    },
+                  ].map((item) => (
+                    <div key={item.title} className="rounded-xl border border-border bg-muted/20 p-4">
+                      <h3 className="font-heading text-sm font-bold text-emerald-700 dark:text-emerald-300 mb-1.5">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="space-y-3 text-sm leading-relaxed text-muted-foreground border-t border-border pt-4">
+                  <h3 className="font-heading text-base font-bold text-foreground">
+                    Why Our Wordle Hint Today Covers Letter Structure
+                  </h3>
+                  <p>
+                    A good <strong className="text-foreground">Wordle hint today</strong> does more
+                    than drop a vague synonym — it highlights structural clues like vowel placement,
+                    uncommon consonants (J, Q, X, Z, V, K), and double-letter traps. Because NYT
+                    Wordle answers are drawn from common everyday 5-letter words without plural -S
+                    endings, structural hints narrow the field cleanly while keeping the “aha”
+                    moment intact.
+                  </p>
+                  <p>
+                    Want to verify whether your favorite guess already appeared in a previous month?
+                    Browse our complete{' '}
+                    <Link
+                      href="/wordle-hint"
+                      className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+                    >
+                      NYT Wordle Archive
+                    </Link>
+                    , or test your remaining letters in our{' '}
+                    <Link
+                      href="/wordle-solver"
+                      className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+                    >
+                      Wordle Solver
+                    </Link>
+                    .
+                  </p>
+                </div>
+              </section>
+
+              {/* Daily Wordle Guess Progression Guide */}
+              <section className="rounded-xl border border-border bg-card p-6 space-y-4">
+                <div>
+                  <h2 className="font-heading text-xl font-bold text-foreground mb-2">
+                    Wordle Hint Today: Turn-by-Turn Guess Progression
+                  </h2>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    Combining disciplined opening moves with a well-timed{' '}
+                    <strong className="text-foreground">Wordle hint today</strong> keeps your
+                    average solve around 3–4 guesses even on tricky boards. Here is how top daily
+                    players pace all six rows on puzzle #{puzzle.id}:
+                  </p>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {[
+                    {
+                      title: 'Guess 1: Map High-Frequency Letters',
+                      body: 'Open with five unique common letters like CRANE, SLATE, or RAISE. Your first row is purely diagnostic — hitting even two yellow tiles cuts the remaining dictionary by more than 85%.',
+                    },
+                    {
+                      title: 'Guess 2: Cover Fresh Vowels & Consonants',
+                      body: 'If guess 1 returns mostly gray squares, resist re-testing locked letters. Play five fresh letters (such as DOUBT, CLIMB, or POUTY) before opening any Wordle hint today.',
+                    },
+                    {
+                      title: 'Guess 3: Reposition Yellows & Check Doubles',
+                      body: 'Move every yellow tile into a brand-new column and watch for repeated letters — roughly 15% of NYT Wordle solutions repeat a vowel or consonant. Checking our vowel-count Wordle hint today clarifies this fast.',
+                    },
+                    {
+                      title: 'Guesses 4–6: Break Rhyming Traps Safely',
+                      body: 'When multiple rhyming words survive (_IGHT, _ATCH, _OUND), test their competing consonants together in one elimination guess or check a single spoiler-free Wordle hint today before locking your final row.',
+                    },
+                  ].map((item) => (
+                    <div key={item.title} className="rounded-xl border border-border bg-muted/20 p-4">
+                      <h3 className="font-heading text-sm font-bold text-foreground mb-1.5">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  Bookmark this <strong className="text-foreground">Wordle hint today</strong> page
+                  for clean midnight-ET updates every day — zero cluttered pop-ups, progressive
+                  clue toggles, and instant access to our{' '}
+                  <Link
+                    href="/wordle-solver"
+                    className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+                  >
+                    Wordle Solver
+                  </Link>{' '}
+                  whenever you want to verify exact remaining candidates.
+                </p>
               </section>
 
               {/* Best Starting Words */}
@@ -315,7 +460,7 @@ export default async function WordleHintTodayPage({ params }: { params: Params }
               {/* FAQ */}
               <section className="rounded-xl border border-border bg-card p-6">
                 <h2 className="font-heading text-xl font-bold text-foreground mb-4">
-                  Frequently Asked Questions
+                  Wordle Hint Today — Frequently Asked Questions
                 </h2>
                 <div className="divide-y divide-border">
                   {faqItems.map((item, i) => (

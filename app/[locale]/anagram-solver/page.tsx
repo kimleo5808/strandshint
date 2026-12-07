@@ -5,7 +5,6 @@ import { breadcrumbSchema, faqPageSchema, JsonLd } from "@/lib/jsonld";
 import { constructMetadata } from "@/lib/metadata";
 import { Brain, Lightbulb, Search, Shuffle, Sparkles, Zap } from "lucide-react";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 type Params = Promise<{ locale: string }>;
@@ -21,20 +20,20 @@ const HOW_TO_STEPS = [
   {
     icon: Shuffle,
     step: "1",
-    title: "Enter Your Letters",
-    body: "Type all the letters you have available — up to 15. Order doesn't matter. Include any letter that might be in the solution.",
+    title: "Enter Your Scrambled Letters",
+    body: "Type up to 15 available letters into the Anagram Solver input box in any order. Include every letter tile you want the Anagram Solver to evaluate.",
   },
   {
     icon: Search,
     step: "2",
-    title: "Click Solve",
-    body: "The solver checks every word in our dictionary against your letters, finding every valid word that can be made using some or all of them.",
+    title: "Run the Anagram Solver",
+    body: "Click Solve and the Anagram Solver checks your letter counts against our curated English dictionary to uncover every valid full and partial word.",
   },
   {
     icon: Sparkles,
     step: "3",
-    title: "Browse by Length",
-    body: "Results are grouped by word length in tabs. Longer words are shown first — these are usually the most useful for word games.",
+    title: "Filter Results by Length",
+    body: "The Anagram Solver groups matches into clean word-length tabs from longest to shortest so high-scoring or theme-length answers sit right at the top.",
   },
 ];
 
@@ -43,62 +42,72 @@ const GAME_USES = [
     icon: "🟨",
     game: "NYT Strands",
     href: "/strands-hint-today",
-    desc: "Strands theme words connect to a theme. Use the anagram solver when you can see letters on the grid but can't figure out the word they form. Try all visible letter combinations to find the hidden theme word.",
+    desc: "Strands theme words wind through adjacent cells on a 6×8 board. Use the Anagram Solver when you isolate a cluster of unused tiles in a corner and need to spot the hidden theme word without revealing the full solution.",
   },
   {
     icon: "📝",
     game: "Scrabble",
     href: "/word-finder",
-    desc: "With 7 tiles in your rack, use the anagram solver to find every possible word you can play. Focus on 7-letter words (Bingos) first for the 50-point bonus, then work down through shorter options.",
+    desc: "With 7 tiles on your rack, enter them into the Anagram Solver to inspect every playable word. Check 7-letter Bingos first for the 50-point bonus, then scan 6- and 5-letter plays that hook cleanly onto the board.",
   },
   {
     icon: "✏️",
     game: "Crossword Puzzles",
     href: "/wordle-solver",
-    desc: "When you have crossing letters in a crossword, enter those letters plus any other potential letters to see what words could fit. Combine with our Word Finder for positional constraints.",
+    desc: "Cryptic crosswords and newspaper Jumbles rely heavily on anagram indicators. Drop the fodder letters into the Anagram Solver to verify candidates instantly, or pair it with our Word Finder when crossing slots are locked.",
   },
 ];
 
 const FAQ_ITEMS = [
   {
-    question: "What is an anagram?",
+    question: "What is an anagram, and how does an Anagram Solver help?",
     answer:
-      "An anagram is a word or phrase formed by rearranging the letters of another word or phrase, using all the original letters exactly once. For example, LISTEN is an anagram of SILENT — both words use the letters E, I, L, N, S, T.",
+      "An anagram is a word or phrase built by rearranging every letter of another word exactly once — like LISTEN and SILENT. An Anagram Solver automates that letter-rearrangement search in milliseconds, surfacing both exact full-length anagrams and shorter sub-anagrams you can play in word games.",
   },
   {
-    question: "Does the solver find all possible anagrams?",
+    question: "Does this Anagram Solver find all possible words from my letters?",
     answer:
-      "The solver finds all valid words in our dictionary that can be formed using some or all of your input letters. It finds words of every length from 2 letters up to your input length. Note: words must be a subset of your available letters — you can't use a letter more times than it appears in your input.",
+      "Yes. The Anagram Solver finds every valid word in our dictionary that can be built using a subset or all of your entered letters, from 2-letter words up to your full input length. It respects exact tile counts so no letter is used more times than you entered it.",
   },
   {
-    question: "Can I use the anagram solver for Scrabble?",
+    question: "Can I use this Anagram Solver for Scrabble and Words With Friends?",
     answer:
-      "Yes. Enter all 7 letters from your Scrabble rack and the solver will find every valid word you can play. It searches all word lengths, so you'll see 7-letter words (Bingos), 6-letter words, 5-letter words, and shorter options. Note that our word list may differ slightly from the official Scrabble dictionary.",
+      "Yes. Type all 7 tiles from your rack into the Anagram Solver — or add an 8th board letter you want to build through — to see 7-letter Bingos, 6-letter stems, and compact high-scoring plays. Keep in mind that our curated dictionary focuses on common English words and may differ slightly from tournament TWL/CSW lists.",
   },
   {
-    question: "How is an anagram solver different from a word finder?",
+    question: "How is an Anagram Solver different from a Word Finder?",
     answer:
-      "An anagram solver takes a set of letters and finds all words that can be built from those letters (in any order). A Word Finder lets you specify constraints like exact letter positions, required letters, and exclusions — it's designed for when you know something about the word's structure. Use the anagram solver for pure unscrambling; use the Word Finder for pattern-based searches.",
+      "An Anagram Solver starts from a jumbled pool of letters whose order you do not know and returns every word they can spell. A Word Finder starts from structural rules like fixed letter slots, prefixes, suffixes, and exclusions. Use the Anagram Solver to unscramble tiles and the Word Finder for pattern matching.",
   },
   {
-    question: "Why don't my letters form any words?",
+    question: "How many letters can I enter in the Anagram Solver?",
     answer:
-      "If no words are found, try adding more letters (you may be missing one), removing letters that seem wrong, or accepting shorter word results. Our dictionary focuses on common English words — very rare, archaic, or technical terms may not be included.",
+      "You can enter up to 15 letters in the Anagram Solver at once. That easily covers standard 7-tile Scrabble racks, 8- to 12-letter NYT Strands Spangrams, and longer cryptic crossword anagram clues without slowing down your browser.",
   },
   {
-    question: "Can I solve multi-word anagrams?",
+    question: "Does the Anagram Solver work directly in my browser?",
     answer:
-      "This tool finds single words only. Multi-word anagram solving (like 'ASTRONOMER' → 'MOON STARER') requires a different algorithm. For now, try solving one word at a time and use your remaining letters for the second word.",
+      "Yes. Our Anagram Solver runs 100% locally in your browser with no server delay and no account required. Once the page loads, unscrambling any combination of letters completes almost instantaneously.",
+  },
+  {
+    question: "Why didn't the Anagram Solver return any matches for my letters?",
+    answer:
+      "If the Anagram Solver finds no results, double-check for missing vowels, extra typo letters, or an imbalanced consonant cluster. Trying one fewer letter or verifying board adjacencies in NYT Strands usually reveals the missing piece right away.",
+  },
+  {
+    question: "Can this Anagram Solver find multi-word anagrams?",
+    answer:
+      "This Anagram Solver specializes in single-word matches for fast puzzle solving. To crack a two-word anagram (such as a compound NYT Strands Spangram), pull out one strong word from the Anagram Solver results first, then enter your leftover letters to solve the second half.",
   },
 ];
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "AnagramSolver" });
   return constructMetadata({
     page: "AnagramSolver",
-    title: t("title"),
-    description: t("description"),
+    title: "Anagram Solver — Free Word Unscrambler & Letter Rearranger",
+    description:
+      "Use our free Anagram Solver to unscramble up to 15 letters into every valid English word grouped by length. Fast browser-based Anagram Solver for Scrabble, NYT Strands, Jumble, and crosswords.",
     keywords: [
       "anagram solver", "unscramble words", "word unscrambler",
       "anagram finder", "scrambled letters", "unscramble letters",
@@ -133,8 +142,7 @@ export default async function AnagramSolverPage({ params }: { params: Params }) 
             Anagram Solver
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Enter any set of letters to find every valid word they can form.
-            Great for Scrabble, NYT Strands, crosswords, and word puzzles.
+            Use this free Anagram Solver to unscramble any set of up to 15 letters into every valid English word — built for Scrabble, NYT Strands, Jumble, and crosswords.
           </p>
         </div>
       </header>
@@ -267,7 +275,7 @@ export default async function AnagramSolverPage({ params }: { params: Params }) 
                   ["EILNST", "LISTEN / SILENT / ENLIST", "Perfect anagram trio"],
                   ["AEINR", "RAIN / NEAR / EARN / REIN", "All 4-letter combos"],
                   ["ORST", "SORT / ROTS / TORS", "Short but versatile"],
-                  ["AELPR", "REPLA / PEARL / LAPER / PARLE", "Useful in Scrabble"],
+                  ["AELPR", "PALER / PEARL / LAPER / PARLE", "Useful in Scrabble"],
                 ].map(([letters, words, tip], i) => (
                   <tr key={letters} className={`border-b border-border/40 ${i % 2 === 0 ? "" : "bg-muted/20"}`}>
                     <td className="py-2.5 pr-4 font-mono font-bold text-amber-700 dark:text-amber-400 tracking-widest">{letters}</td>
@@ -280,10 +288,45 @@ export default async function AnagramSolverPage({ params }: { params: Params }) 
           </div>
         </section>
 
+        {/* Practical Walkthroughs */}
+        <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+          <h2 className="font-heading text-xl font-bold text-foreground mb-2">
+            Anagram Solver Walkthroughs: From Jumbled Tiles to Winning Plays
+          </h2>
+          <p className="text-sm text-muted-foreground mb-5">
+            See how players use our Anagram Solver in real puzzle situations to uncover longer words and break stubborn deadlocks:
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              {
+                title: "1. Spotting a 7-Letter Scrabble Bingo",
+                body: "Suppose your Scrabble rack holds A, E, I, N, R, S, T — one of the strongest 7-letter stems in the game. Entering AEINRST into the Anagram Solver immediately surfaces full-rack Bingos like ANTSIER, NASTIER, RATINES, RETAINS, RETINAS, and STAINER, letting you pick whichever ending hooks onto the open board.",
+              },
+              {
+                title: "2. Unlocking an NYT Strands Corner Cluster",
+                body: "Late in an NYT Strands board, you may have eight leftover letters trapped in the upper right (such as C, H, E, S, T, N, U, T). Typing those adjacent tiles into the Anagram Solver confirms CHESTNUT in one click without spoiling any remaining theme words elsewhere on the grid.",
+              },
+              {
+                title: "3. Cracking Cryptic Crossword & Jumble Clues",
+                body: "Newspaper Jumbles and cryptic clues flag anagrams with words like 'broken', 'mixed', or 'wild'. Enter the exact clue letters into the Anagram Solver to test every valid single-word rearrangement, then match the best fit against your puzzle's definition.",
+              },
+              {
+                title: "4. Practicing Sub-Anagrams for Wordscapes",
+                body: "Wheel-based letter games award bonus coins for valid shorter words hidden inside a 6- or 7-letter ring. Running your wheel through the Anagram Solver displays every 3-, 4-, 5-, and 6-letter sub-anagram neatly separated into length tabs.",
+              },
+            ].map(({ title, body }) => (
+              <div key={title} className="rounded-xl border border-border bg-muted/20 p-4">
+                <h3 className="font-heading text-sm font-bold text-foreground mb-1.5">{title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Anagrams in Games */}
         <section>
           <h2 className="font-heading text-2xl font-bold text-foreground mb-2">
-            Anagram Skills in Word Games
+            Using an Anagram Solver in Popular Word Games
           </h2>
           <p className="text-sm text-muted-foreground mb-5">
             How anagram-solving ability directly improves performance in popular games:
@@ -327,7 +370,7 @@ export default async function AnagramSolverPage({ params }: { params: Params }) 
         {/* FAQ */}
         <section>
           <h2 className="font-heading text-2xl font-bold text-foreground mb-5">
-            Frequently Asked Questions
+            Anagram Solver Frequently Asked Questions
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item) => (
@@ -339,6 +382,29 @@ export default async function AnagramSolverPage({ params }: { params: Params }) 
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
               </details>
             ))}
+          </div>
+        </section>
+
+        {/* About */}
+        <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+          <h2 className="font-heading text-xl font-bold text-foreground mb-3">
+            About This Anagram Solver
+          </h2>
+          <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <p>
+              Our Anagram Solver uses a fast letter-frequency matching engine right inside your browser. For every word in our curated English dictionary, the Anagram Solver verifies that each required letter count is less than or equal to the tiles you entered — guaranteeing zero illegal duplicate letters and instant results even on mobile devices.
+            </p>
+            <p>
+              Because the Anagram Solver groups output by length from longest to shortest, you can immediately inspect full-length rearrangements first and drop down to shorter sub-anagrams when hunting for compact plays. If you already know fixed letter slots or want to exclude gray letters, switch to our{" "}
+              <Link href="/word-finder" className="text-amber-600 dark:text-amber-400 hover:underline">
+                Word Finder
+              </Link>{" "}
+              or{" "}
+              <Link href="/wordle-solver" className="text-amber-600 dark:text-amber-400 hover:underline">
+                Wordle Solver
+              </Link>
+              .
+            </p>
           </div>
         </section>
 

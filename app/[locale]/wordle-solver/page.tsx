@@ -6,7 +6,6 @@ import { breadcrumbSchema, faqPageSchema, JsonLd } from "@/lib/jsonld";
 import { constructMetadata } from "@/lib/metadata";
 import { Brain, Cpu, Lightbulb, Target, Zap } from "lucide-react";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 type Params = Promise<{ locale: string }>;
@@ -66,42 +65,52 @@ const FAQ_ITEMS = [
   {
     question: "How does the Wordle Solver work?",
     answer:
-      "Enter each guess you've made in the Wordle row inputs, then click each letter tile to set its color — gray (not in word), yellow (in word, wrong position), or green (correct position). Click 'Get Suggestions' to see which words from our 5-letter dictionary still match all your clues, ranked by how useful they are as next guesses.",
+      "Enter each guess you have made into the Wordle Solver row inputs, then click each tile to match its color: gray (absent), yellow (in word, wrong position), or green (correct position). Click Get Suggestions and the Wordle Solver filters our 5-letter dictionary down to valid matches ranked by letter frequency score.",
   },
   {
     question: "Is it cheating to use a Wordle Solver?",
     answer:
-      "That's a personal choice. Most players use solvers to learn strategy, recover from stuck positions, or verify their reasoning. If you use it to find the answer directly, you're cheating yourself out of the puzzle's satisfaction — but there's no score or competition affected. Many use the solver after finishing to see the optimal path they could have taken.",
+      "Wordle is a solo daily puzzle, so using a Wordle Solver is entirely up to you. Many players rely on a Wordle Solver to protect a long streak on guess 5, escape a tricky rhyming trap, or review after solving to learn the highest-information path they could have played.",
   },
   {
-    question: "How are suggestions ranked?",
+    question: "How does the Wordle Solver rank its next-guess suggestions?",
     answer:
-      "Suggestions are scored by letter frequency — words using the most commonly occurring letters in the 5-letter word list score higher. These words are statistically more likely to hit yellow or green tiles in your next guess, giving you the most information to narrow down the answer.",
+      "Our Wordle Solver scores every surviving 5-letter candidate by unique letter frequency across the word list. Words built from high-frequency letters like E, A, R, O, I, S, and T appear at the top because they test the most probable remaining characters per move.",
   },
   {
-    question: "What is the best first word for Wordle?",
+    question: "What is the best first word according to the Wordle Solver?",
     answer:
-      "Our analysis of the Wordle word list shows CRANE, SLATE, RAISE, and STARE as top openers — they cover the highest-frequency letters (E, A, R, S, T) with no repeated letters. The tool's Top 20 Starting Words table above shows the full ranked list.",
+      "Based on letter frequency across our 5-letter dictionary, top Wordle Solver openers include CRANE, SLATE, RAISE, and STARE — each testing five unique high-frequency letters in one turn. Check the Top 20 Starting Words table above for the complete ranked breakdown.",
   },
   {
-    question: "Why doesn't the solver show more words?",
+    question: "How does the Wordle Solver handle duplicate letters with mixed colors?",
     answer:
-      "The solver shows up to 30 top suggestions. If fewer words appear, it means your clues have narrowed the possibilities to a small set — which is actually great! Any of those remaining words could be the answer. If zero words appear, double-check that your colors are set correctly; conflicting clues can filter out all possibilities.",
+      "When a guess contains two copies of the same letter and Wordle marks one green or yellow and the other gray, that means the answer contains exactly one copy of that letter. Enter both tiles accurately in the Wordle Solver so it enforces the exact letter count and removes false double-letter matches.",
   },
   {
-    question: "Can I use this for other Wordle variants?",
+    question: "Can I use this Wordle Solver for Hard Mode?",
     answer:
-      "This solver is tuned for standard 5-letter Wordle with our word list. For 4-11 letter word game variants, check out our Word Finder which lets you apply similar constraints to any word length. For NYT Strands, our Strands Hints page provides direct puzzle assistance.",
+      "Yes. Because the Wordle Solver only outputs words that strictly obey every green, yellow, and gray clue you entered, every suggestion from the Wordle Solver is automatically legal in Wordle Hard Mode.",
+  },
+  {
+    question: "Why does the Wordle Solver show fewer than 30 words — or zero words?",
+    answer:
+      "The Wordle Solver displays up to 30 top suggestions. Seeing only 2 to 5 matches is great news — your clues have nearly pinpointed today's answer. If the Wordle Solver returns zero matches, recheck your tile colors for a misclicked green, yellow, or gray square.",
+  },
+  {
+    question: "Can I use this Wordle Solver for 4-letter or 6-letter Wordle variants?",
+    answer:
+      "This Wordle Solver is specifically tuned for standard 5-letter Wordle. For 4- to 11-letter word games, try our general Word Finder, or visit Today's Wordle Hints for progressive spoiler-free clues without entering guesses.",
   },
 ];
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "WordleSolver" });
   return constructMetadata({
     page: "WordleSolver",
-    title: t("title"),
-    description: t("description"),
+    title: "Wordle Solver — Free Next-Guess Finder & Letter Frequency Tool",
+    description:
+      "Enter your green, yellow, and gray tiles into our free Wordle Solver to filter remaining 5-letter answers and get ranked next-guess recommendations instantly.",
     keywords: [
       "wordle solver", "wordle helper", "wordle cheat", "wordle answer finder",
       "best wordle starting word", "wordle strategy", "wordle letter frequency",
@@ -136,8 +145,7 @@ export default async function WordleSolverPage({ params }: { params: Params }) {
             Wordle Solver
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Enter your guesses and set their colors to get ranked suggestions for
-            your next move. Beat Wordle every day with data-driven strategy.
+            Use this free Wordle Solver to enter your green, yellow, and gray tiles and get frequency-ranked next guesses — built to protect your daily streak.
           </p>
         </div>
       </header>
@@ -161,19 +169,19 @@ export default async function WordleSolverPage({ params }: { params: Params }) {
                 icon: Target,
                 step: "1",
                 title: "Enter Your Guesses",
-                body: "Type each word you've already guessed into the row inputs. Each row represents one guess you've made in the official Wordle game.",
+                body: "Type each 5-letter word you already played into the Wordle Solver rows. Each row mirrors one line of your official NYT Wordle board.",
               },
               {
                 icon: Zap,
                 step: "2",
-                title: "Set Letter Colors",
-                body: "Click each letter tile to cycle through: none → gray (absent) → yellow (wrong position) → green (correct position). Match exactly what Wordle showed you.",
+                title: "Set Tile Colors",
+                body: "Click each tile in the Wordle Solver to cycle through gray (absent), yellow (wrong spot), and green (exact spot) until it matches your board.",
               },
               {
                 icon: Brain,
                 step: "3",
-                title: "Get Suggestions",
-                body: "Click 'Get Suggestions' to see words that match all your clues, ranked by letter frequency score — the highest-scoring word covers the most likely letters.",
+                title: "Review Ranked Suggestions",
+                body: "Click Get Suggestions and the Wordle Solver lists every remaining valid word sorted by letter frequency score so your next guess maximizes information.",
               },
             ].map(({ icon: Icon, step, title, body }) => (
               <div key={title} className="rounded-xl border border-border bg-card p-5 shadow-sm">
@@ -191,7 +199,7 @@ export default async function WordleSolverPage({ params }: { params: Params }) {
         {/* Strategy */}
         <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
           <h2 className="font-heading text-xl font-bold text-foreground mb-4">
-            Optimal Wordle Strategy
+            Optimal Wordle Strategy With the Wordle Solver
           </h2>
           <div className="space-y-4">
             {[
@@ -199,19 +207,19 @@ export default async function WordleSolverPage({ params }: { params: Params }) {
                 phase: "Opening (Guess 1-2)",
                 color: "border-l-emerald-500",
                 icon: "🟢",
-                content: "Use a high-frequency opener (CRANE, SLATE, RAISE) to hit as many common letters as possible. Your goal is information — not to guess the answer yet. A second guess with different letters (DOUBT, CLIMB) covers more of the alphabet.",
+                content: "Start with a high-frequency opener recommended by our Wordle Solver (such as CRANE, SLATE, or RAISE) to test five common unique letters. Follow up with a complementary second guess using five fresh letters like DOUBT or CLIMB to map out the alphabet quickly.",
               },
               {
                 phase: "Middle Game (Guess 3-4)",
                 color: "border-l-yellow-500",
                 icon: "🟡",
-                content: "By guess 3, you should have identified most of the answer's letters. Use the solver to see what's still possible. Prioritize words that distinguish between remaining candidates — even if they're not the answer, they'll eliminate the most options.",
+                content: "By guess 3, you usually have two or three active letters. Plug your board into the Wordle Solver to see the exact candidate pool. Favor words that separate competing patterns — even when an elimination word is not the final answer, it saves guesses later.",
               },
               {
                 phase: "Endgame (Guess 5-6)",
                 color: "border-l-rose-500",
                 icon: "🔴",
-                content: "With only 1-2 guesses left, play it safe. Don't guess a word you're uncertain about if another guess would confirm your uncertainty. If 3+ words remain, use guess 5 to distinguish between them, saving guess 6 for the confirmed answer.",
+                content: "With only one or two rows left, verify every remaining candidate in the Wordle Solver before committing. If three or more rhyming answers survive, use guess 5 to test their differing consonants in one shot so guess 6 becomes a guaranteed win.",
               },
             ].map(({ phase, color, icon, content }) => (
               <div key={phase} className={`rounded-xl border-l-4 ${color} border border-border bg-card p-5`}>
@@ -224,10 +232,34 @@ export default async function WordleSolverPage({ params }: { params: Params }) {
           </div>
         </section>
 
+        {/* Escaping Traps */}
+        <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+          <h2 className="font-heading text-xl font-bold text-foreground mb-2">
+            Escaping Rhyming Wordle Traps With a Wordle Solver
+          </h2>
+          <p className="text-sm leading-relaxed text-muted-foreground mb-4">
+            Most broken Wordle streaks happen when four letters turn green early — locking you into a rhyming family such as <strong className="text-foreground">_ATCH</strong> (BATCH, CATCH, HATCH, MATCH, PATCH, WATCH), <strong className="text-foreground">_IGHT</strong> (FIGHT, LIGHT, MIGHT, NIGHT, RIGHT, SIGHT, TIGHT), or <strong className="text-foreground">_OUND</strong> (BOUND, FOUND, HOUND, MOUND, POUND, ROUND, SOUND, WOUND). Guessing them one by one turns a skill puzzle into a coin flip.
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-xl border border-border bg-muted/20 p-4">
+              <h3 className="font-heading text-sm font-bold text-foreground mb-1.5">Normal Mode: The Burner-Word Pivot</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                First, check the Wordle Solver to list every surviving first letter — for example, B, C, H, M, P, W for _ATCH. Instead of testing one letter per row, play a single elimination word like <strong className="text-foreground">CHUMP</strong> or <strong className="text-foreground">WIMPY</strong> that tests four or five candidate letters simultaneously. That one turn shrinks six guesses down to one certainty.
+              </p>
+            </div>
+            <div className="rounded-xl border border-border bg-muted/20 p-4">
+              <h3 className="font-heading text-sm font-bold text-foreground mb-1.5">Hard Mode: Early Defensive Filtering</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Hard Mode forbids burner words once green tiles lock in. Before locking a dangerous suffix on guess 2, glance at the Wordle Solver patterns table and pick guesses that clear common leading consonants (B, F, L, M, P, S, W) early while you still have freedom to pivot.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Top 20 Starting Words */}
         <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
           <h2 className="font-heading text-xl font-bold text-foreground mb-1">
-            Top 20 Starting Words
+            Top 20 Starting Words Ranked by Our Wordle Solver
           </h2>
           <p className="text-sm text-muted-foreground mb-4">
             Ranked by letter frequency score across our 5-letter word list. All have 5 unique letters for maximum information per guess.
@@ -267,7 +299,7 @@ export default async function WordleSolverPage({ params }: { params: Params }) {
         {/* Letter Frequency */}
         <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
           <h2 className="font-heading text-xl font-bold text-foreground mb-1">
-            Letter Frequency in Wordle Words
+            Letter Frequency Behind the Wordle Solver
           </h2>
           <p className="text-sm text-muted-foreground mb-5">
             How often each letter appears across all 5-letter words in our list — based on your word database:
@@ -320,14 +352,14 @@ export default async function WordleSolverPage({ params }: { params: Params }) {
             </table>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            When you have 2-3 green letters, try to recall which common patterns could form. A yellow G, H, or T often points toward -GHT endings. Yellow N or G at the end frequently means -ING. These pattern shortcuts can beat the solver on speed.
+            When you have 2-3 green letters, try to recall which common patterns could form. A yellow G, H, or T often points toward -GHT endings, while yellow N or G near the end frequently signals -ING. Pairing pattern awareness with the Wordle Solver lets you spot answers in seconds.
           </p>
         </section>
 
         {/* Wordle tips */}
         <section>
           <h2 className="font-heading text-2xl font-bold text-foreground mb-5">
-            Advanced Wordle Tips
+            Advanced Tips to Pair With the Wordle Solver
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {[
@@ -336,7 +368,7 @@ export default async function WordleSolverPage({ params }: { params: Params }) {
                 color: "text-amber-500",
                 bg: "bg-amber-500/10",
                 title: "Never Repeat a Gray Letter",
-                body: "Gray means that letter is not in the word (in that count). Using it again wastes a guess. The solver handles this automatically, but manual players often forget on guess 3.",
+                body: "Gray means that letter is absent (at that count). Reusing it wastes an entire guess slot. Our Wordle Solver enforces gray exclusions automatically, catching mistakes manual players often make on guess 3 or 4.",
               },
               {
                 icon: Brain,
@@ -376,7 +408,7 @@ export default async function WordleSolverPage({ params }: { params: Params }) {
         {/* FAQ */}
         <section>
           <h2 className="font-heading text-2xl font-bold text-foreground mb-5">
-            Frequently Asked Questions
+            Wordle Solver Frequently Asked Questions
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item) => (
@@ -388,6 +420,29 @@ export default async function WordleSolverPage({ params }: { params: Params }) {
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
               </details>
             ))}
+          </div>
+        </section>
+
+        {/* About */}
+        <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+          <h2 className="font-heading text-xl font-bold text-foreground mb-3">
+            About This Wordle Solver
+          </h2>
+          <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <p>
+              This Wordle Solver runs directly inside your browser against our 5-letter English puzzle dictionary — no login, no server lag, and zero tracking of your daily game. Each time you update a green, yellow, or gray tile, the Wordle Solver recalculates valid candidates and ranks them by unique-letter frequency so you can see both the likeliest answers and the highest-information moves.
+            </p>
+            <p>
+              Looking for gentle spoiler-free clues before using a Wordle Solver? Visit{" "}
+              <Link href="/wordle-hint-today" className="text-emerald-600 dark:text-emerald-400 hover:underline">
+                Today&apos;s Wordle Hints
+              </Link>{" "}
+              for progressive letter clues, or explore our{" "}
+              <Link href="/word-finder" className="text-emerald-600 dark:text-emerald-400 hover:underline">
+                Word Finder
+              </Link>{" "}
+              for 4- to 11-letter word games.
+            </p>
           </div>
         </section>
 
