@@ -4,9 +4,14 @@ import { BASE_URL } from "@/config/site";
 import { Locale, LOCALES } from "@/i18n/routing";
 import {
   getAllPuzzles,
+  getLatestPuzzle,
   getPuzzleByDate,
   getRecentPuzzles,
 } from "@/lib/strands-data";
+import {
+  isWithinIndexWindow,
+  STRANDS_INDEX_WINDOW_DAYS,
+} from "@/lib/puzzle-indexing";
 import {
   generateOverview,
   generateStrategyTips,
@@ -42,24 +47,34 @@ export async function generateMetadata({
   params: Params;
 }): Promise<Metadata> {
   const { locale, date } = await params;
-  const puzzle = await getPuzzleByDate(date);
+  const [puzzle, latest] = await Promise.all([
+    getPuzzleByDate(date),
+    getLatestPuzzle(),
+  ]);
   if (!puzzle) return {};
 
   const formattedDate = dayjs(date).format("MMMM D, YYYY");
+  const shortDate = dayjs(date).format("MMM D, YYYY");
+  const shouldIndex = isWithinIndexWindow(
+    date,
+    latest?.printDate,
+    STRANDS_INDEX_WINDOW_DAYS
+  );
 
   return constructMetadata({
     page: "Daily",
-    title: `Strands Hint ${formattedDate} — Puzzle #${puzzle.id} Answer & Hints`,
-    description: `Complete hints, answers, and analysis for NYT Strands puzzle #${puzzle.id} on ${formattedDate}. Progressive hints, Spangram reveal, theme words, and solving strategies.`,
+    title: `Strands #${puzzle.id} (${shortDate}) — Play, Hints & Answer`,
+    description: `Play NYT Strands #${puzzle.id} (${formattedDate}) free or use spoiler-free progressive hints for "${puzzle.clue}". Includes Spangram clues, theme words, and full solution.`,
     keywords: [
       `strands hint ${date}`,
       `strands answers ${formattedDate}`,
       `nyt strands ${formattedDate}`,
       `strands puzzle #${puzzle.id}`,
-      "strands puzzle answers",
-      "nyt strands hints today",
+      "strands archive free",
+      "play past strands",
       "strands spangram",
     ],
+    noIndex: !shouldIndex,
     locale: locale as Locale,
     path: `/strands-hint/${date}`,
     canonicalUrl: `/strands-hint/${date}`,
@@ -209,11 +224,14 @@ export default async function DailyPuzzlePage({
         </div>
       </section>
 
-      {/* ── Letter Grid Preview ────────────────────────────── */}
-      <section className="rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 p-6 sm:p-8 mb-8">
-        <h2 className="text-center font-heading text-lg font-bold text-white mb-4">
-          Today&apos;s Letter Grid
+      {/* ── Playable Letter Grid ─────────────────────────── */}
+      <section className="rounded-2xl border border-border bg-card p-5 sm:p-8 mb-8 shadow-sm">
+        <h2 className="text-center font-heading text-lg font-bold text-foreground mb-1">
+          Play Strands #{puzzle.id} Free
         </h2>
+        <p className="text-center text-xs text-muted-foreground mb-5">
+          Theme: &ldquo;{puzzle.clue}&rdquo; · {puzzle.themeWords.length} theme words + 1 Spangram
+        </p>
         <StrandsGrid puzzle={puzzle} interactive />
       </section>
 

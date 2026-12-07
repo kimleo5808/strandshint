@@ -16,7 +16,6 @@ import {
   Trophy,
 } from "lucide-react";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 type Params = Promise<{ locale: string }>;
@@ -58,16 +57,21 @@ export async function generateMetadata({
   params: Params;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "StrandsYesterday" });
   const puzzle = await getYesterdayPuzzle();
-  const dateStr = puzzle
-    ? dayjs(puzzle.printDate).format("MMMM D, YYYY")
+  const shortDate = puzzle
+    ? dayjs(puzzle.printDate).format("MMM D, YYYY")
     : "Yesterday";
+  const title = puzzle
+    ? `Yesterday's Strands Answer (${shortDate}, #${puzzle.id})`
+    : `Yesterday's Strands Answer — Spangram & Theme Words`;
+  const description = puzzle
+    ? `Missed yesterday's NYT Strands #${puzzle.id} (${shortDate})? Replay the board free or see the full Spangram, theme words, and breakdown for "${puzzle.clue}".`
+    : `See yesterday's complete NYT Strands answer — full Spangram, all theme words, solved grid, and strategy takeaways.`;
 
   return constructMetadata({
     page: "StrandsYesterday",
-    title: `${t("title")} — ${dateStr}`,
-    description: t("description"),
+    title,
+    description,
     keywords: [
       "yesterday strands answer",
       "yesterday's strands puzzle",

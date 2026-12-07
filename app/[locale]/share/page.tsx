@@ -1,3 +1,4 @@
+import { CopyLinkButton } from "@/components/CopyLinkButton";
 import { BASE_URL, siteConfig } from "@/config/site";
 import { Locale, LOCALES } from "@/i18n/routing";
 import { Link as I18nLink } from "@/i18n/routing";
@@ -5,7 +6,6 @@ import { breadcrumbSchema, JsonLd } from "@/lib/jsonld";
 import { constructMetadata } from "@/lib/metadata";
 import {
   Brain,
-  Copy,
   ExternalLink,
   Heart,
   Mail,
@@ -36,6 +36,7 @@ export async function generateMetadata({
       "strands hint",
       "invite friends",
     ],
+    noIndex: true,
     locale: locale as Locale,
     path: `/share`,
     canonicalUrl: `/share`,
@@ -169,14 +170,7 @@ export default async function SharePage({ params }: { params: Params }) {
             value={siteConfig.url}
             className="flex-1 rounded-lg border border-primary/20 bg-background px-4 py-2.5 text-sm text-foreground dark:border-primary/20"
           />
-          <button
-            type="button"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-            onClick={undefined}
-          >
-            <Copy className="h-4 w-4" />
-            Copy
-          </button>
+          <CopyLinkButton url={siteConfig.url} />
         </div>
       </div>
 

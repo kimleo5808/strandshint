@@ -276,9 +276,9 @@
     }
   },
   "Home": {
-    "title": "Strands Hint Today",
-    "tagLine": "Free NYT Strands Hints, Answers & Spangram",
-    "description": "Get today's NYT Strands hints and answers with progressive clues — from vague nudges to full solutions. Find the Spangram, solve all theme words, and browse our complete puzzle archive. Updated daily, 100% free."
+    "title": "StrandsHint",
+    "tagLine": "NYT Strands Hints & Free Playable Archive",
+    "description": "Play free past NYT Strands puzzles in your browser and get spoiler-free progressive hints, Spangram clues, and full answers for today's board. Updated daily, 100% free."
   },
   "Blog": {
     "title": "Puzzle Tips & Articles",
@@ -340,10 +340,10 @@
   "HomePage": {
     "hero": {
       "badge": "Puzzle #{id}",
-      "title": "NYT Strands Hints & Archive",
-      "subtitle": "Find today's hints, browse full archives, and improve with strategy guides.",
-      "ctaHints": "Get Today's Hints",
-      "ctaArchive": "Browse Archive",
+      "title": "NYT Strands Hints & Free Playable Archive",
+      "subtitle": "Get spoiler-free hints for today's Spangram or replay hundreds of past Strands puzzles free — no paywall.",
+      "ctaHints": "Today's Hints & Play",
+      "ctaArchive": "Play Free Archive",
       "countdown": "Next puzzle in"
     },
     "features": [

@@ -15,6 +15,8 @@
 
 export interface Env {
   PUZZLE_DATA: KVNamespace;
+  /** Optional secret token to protect POST /trigger (set via `wrangler secret put TRIGGER_SECRET`) */
+  TRIGGER_SECRET?: string;
 }
 
 /* ------------------------------------------------------------------ */
@@ -390,6 +392,13 @@ export default {
     }
 
     if (url.pathname === "/trigger" && request.method === "POST") {
+      if (env.TRIGGER_SECRET) {
+        const auth = request.headers.get("authorization") || "";
+        if (auth !== `Bearer ${env.TRIGGER_SECRET}`) {
+          return Response.json({ error: "Unauthorized" }, { status: 401 });
+        }
+      }
+
       // HTTP requests have 30s timeout, so limit batch size
       // Use ?batch=N to control (default 30 per game per call)
       const batch = Math.min(parseInt(url.searchParams.get("batch") || "30"), 60);

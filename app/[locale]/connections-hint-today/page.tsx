@@ -34,11 +34,19 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params
+  const puzzle = await getLatestConnections()
+  const shortDate = puzzle ? dayjs(puzzle.printDate).format('MMM D, YYYY') : 'Today'
+  const title = puzzle
+    ? `Connections Hint Today (${shortDate}, #${puzzle.id}) — All 4 Groups`
+    : "Connections Hint Today — NYT Puzzle Hints & Answers"
+  const description = puzzle
+    ? `Progressive hints and answers for NYT Connections #${puzzle.id} (${shortDate}). Reveal Yellow, Green, Blue, and Purple category clues one step at a time.`
+    : "Get progressive hints and answers for today's NYT Connections puzzle. Hints for all four categories — Yellow, Green, Blue, and Purple — without spoiling the fun."
+
   return constructMetadata({
     page: 'ConnectionsHintToday',
-    title: "Today's NYT Connections Hints & Answers",
-    description:
-      "Get progressive hints and answers for today's NYT Connections puzzle. Hints for all four categories — Yellow, Green, Blue, and Purple — without spoiling the fun.",
+    title,
+    description,
     keywords: [
       'connections hint today',
       'nyt connections hint',

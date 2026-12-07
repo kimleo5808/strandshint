@@ -36,9 +36,15 @@ export async function constructMetadata({
   const pageTitle = title || t(`title`)
   const pageDescription = description || t(`description`)
 
-  const finalTitle = page === 'Home'
-    ? `${pageTitle} - ${t('tagLine')}`
-    : `${pageTitle} | ${t('title')}`
+  const hasBrandSuffix = pageTitle.toLowerCase().includes(siteConfig.name.toLowerCase())
+  const finalTitle =
+    page === 'Home'
+      ? hasBrandSuffix
+        ? pageTitle
+        : `${pageTitle} | ${siteConfig.name}`
+      : hasBrandSuffix
+        ? pageTitle
+        : `${pageTitle} | ${siteConfig.name}`
 
   const imageUrls = images.length > 0
     ? images.map(img => ({
@@ -53,14 +59,18 @@ export async function constructMetadata({
   const localizedPath = `${locale === DEFAULT_LOCALE ? '' : `/${locale}`}${path || ''}`
   const pageURL = `${siteConfig.url}${localizedPath}`
 
-  const alternateLanguages = Object.keys(LOCALE_NAMES).reduce((acc, lang) => {
-    const path = canonicalUrl
-      ? `${lang === DEFAULT_LOCALE ? '' : `/${lang}`}${canonicalUrl === '/' ? '' : canonicalUrl}`
-      : `${lang === DEFAULT_LOCALE ? '' : `/${lang}`}`
-    acc[lang] = `${siteConfig.url}${path}`
+  const localeKeys = Object.keys(LOCALE_NAMES)
+  const alternateLanguages =
+    localeKeys.length > 1
+      ? localeKeys.reduce((acc, lang) => {
+          const langPath = canonicalUrl
+            ? `${lang === DEFAULT_LOCALE ? '' : `/${lang}`}${canonicalUrl === '/' ? '' : canonicalUrl}`
+            : `${lang === DEFAULT_LOCALE ? '' : `/${lang}`}`
+          acc[lang] = `${siteConfig.url}${langPath}`
 
-    return acc
-  }, {} as Record<string, string>)
+          return acc
+        }, {} as Record<string, string>)
+      : undefined
 
   return {
     title: finalTitle,
@@ -76,7 +86,7 @@ export async function constructMetadata({
     metadataBase: new URL(siteConfig.url),
     alternates: {
       canonical: canonicalUrl ? `${siteConfig.url}${locale === DEFAULT_LOCALE ? '' : `/${locale}`}${canonicalUrl === '/' ? '' : canonicalUrl}` : undefined,
-      languages: alternateLanguages,
+      ...(alternateLanguages ? { languages: alternateLanguages } : {}),
     },
     openGraph: {
       type: 'website',
@@ -97,11 +107,11 @@ export async function constructMetadata({
     },
     robots: {
       index: !noIndex,
-      follow: !noIndex,
+      follow: true,
       nocache: noIndex,
       googleBot: {
         index: !noIndex,
-        follow: !noIndex,
+        follow: true,
         'max-snippet': -1,
         'max-image-preview': 'large',
         'max-video-preview': -1,

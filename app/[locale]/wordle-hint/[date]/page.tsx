@@ -6,9 +6,14 @@ import { Locale, LOCALES } from '@/i18n/routing'
 import { Link as I18nLink } from '@/i18n/routing'
 import {
   getAllWordles,
+  getLatestWordle,
   getWordleByDate,
   getRecentWordles,
 } from '@/lib/wordle-hints-data'
+import {
+  isWithinIndexWindow,
+  WORDLE_INDEX_WINDOW_DAYS,
+} from '@/lib/puzzle-indexing'
 import { articleSchema, breadcrumbSchema, faqPageSchema, JsonLd } from '@/lib/jsonld'
 import { constructMetadata } from '@/lib/metadata'
 import dayjs from 'dayjs'
@@ -48,13 +53,20 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, date } = await params
-  const puzzle = await getWordleByDate(date)
+  const [puzzle, latest] = await Promise.all([
+    getWordleByDate(date),
+    getLatestWordle(),
+  ])
   const formattedDate = dayjs(date).format('MMMM D, YYYY')
+  const shortDate = dayjs(date).format('MMM D, YYYY')
+  const shouldIndex =
+    Boolean(puzzle) &&
+    isWithinIndexWindow(date, latest?.printDate, WORDLE_INDEX_WINDOW_DAYS)
 
   return constructMetadata({
     page: 'WordleHintDate',
     title: puzzle
-      ? `Wordle Answer ${formattedDate} — Puzzle #${puzzle.id} Hints`
+      ? `Wordle #${puzzle.id} (${shortDate}) — Hints & Answer`
       : `Wordle Hints for ${formattedDate}`,
     description: puzzle
       ? `Progressive hints and the full answer for NYT Wordle #${puzzle.id} on ${formattedDate}. Five clue levels — from letter count to the complete 5-letter word.`
@@ -66,6 +78,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       'wordle hint',
       `wordle puzzle ${puzzle?.id ?? ''}`,
     ],
+    noIndex: !shouldIndex,
     locale: locale as Locale,
     path: `/wordle-hint/${date}`,
     canonicalUrl: `/wordle-hint/${date}`,

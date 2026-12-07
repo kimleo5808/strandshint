@@ -33,9 +33,9 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Home",
-    title: "NYT Strands Hints Archive",
+    title: "StrandsHint — NYT Strands Hints & Free Playable Archive",
     description:
-      "Daily NYT Strands hints, complete answer archive, strategy guides, and extra word games in one place.",
+      "Play free past NYT Strands puzzles, get spoiler-free progressive hints for today's Spangram and theme words, and explore daily puzzle statistics.",
     locale: locale as Locale,
     path: `/`,
     canonicalUrl: `/`,

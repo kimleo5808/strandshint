@@ -31,11 +31,19 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params
+  const puzzle = await getLatestWordle()
+  const shortDate = puzzle ? dayjs(puzzle.printDate).format('MMM D, YYYY') : 'Today'
+  const title = puzzle
+    ? `Wordle Hint Today (${shortDate}, #${puzzle.id}) — Clues & Answer`
+    : "Wordle Hint Today — Progressive Clues & Answer"
+  const description = puzzle
+    ? `Five spoiler-free progressive hints and today's 5-letter answer for NYT Wordle #${puzzle.id} (${shortDate}) — vowel count, starting letter, and word analysis.`
+    : "Get progressive hints for today's NYT Wordle answer. Five levels of clues — from letter count to full reveal — without spoiling the puzzle. Updated daily."
+
   return constructMetadata({
     page: 'WordleHintToday',
-    title: "Today's Wordle Hint & Answer — NYT Wordle",
-    description:
-      "Get progressive hints for today's NYT Wordle answer. Five levels of clues — from letter count to full reveal — without spoiling the puzzle. Updated daily.",
+    title,
+    description,
     keywords: [
       'wordle hint today',
       'wordle answer today',

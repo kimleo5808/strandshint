@@ -1,8 +1,13 @@
 "use client";
 
 import type { StrandsPuzzle } from "@/types/strands";
+import {
+  loadAllProgress,
+  PROGRESS_EVENT,
+  type StrandsProgressMap,
+} from "@/lib/strands-progress";
 import dayjs from "dayjs";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { StrandsPuzzleCard } from "./StrandsPuzzleCard";
 
 interface StrandsMonthSectionProps {
@@ -17,6 +22,19 @@ export function StrandsMonthSection({
   latestId,
 }: StrandsMonthSectionProps) {
   const [showAll, setShowAll] = useState(false);
+  const [progressMap, setProgressMap] = useState<StrandsProgressMap>({});
+
+  useEffect(() => {
+    const sync = () => setProgressMap(loadAllProgress());
+    sync();
+    window.addEventListener(PROGRESS_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(PROGRESS_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
   const monthLabel = dayjs(`${month}-01`).format("MMMM YYYY");
   const firstId = puzzles[puzzles.length - 1]?.id;
   const lastId = puzzles[0]?.id;
@@ -27,26 +45,37 @@ export function StrandsMonthSection({
   return (
     <section>
       <h2 className="mb-6 text-center font-heading text-xl font-bold text-foreground sm:text-2xl">
-        Strands #{firstId}-{lastId} Hints ({monthLabel})
+        Strands #{firstId}-{lastId} Archive ({monthLabel})
       </h2>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {displayed.map((puzzle) => (
-          <StrandsPuzzleCard
-            key={puzzle.printDate}
-            puzzle={puzzle}
-            isLatest={puzzle.id === latestId}
-          />
-        ))}
+        {displayed.map((puzzle) => {
+          const p = progressMap[puzzle.printDate];
+          const status = p?.completed
+            ? "solved"
+            : (p?.foundWords?.length ?? 0) > 0
+              ? "in-progress"
+              : "unplayed";
+
+          return (
+            <StrandsPuzzleCard
+              key={puzzle.printDate}
+              puzzle={puzzle}
+              isLatest={puzzle.id === latestId}
+              status={status}
+            />
+          );
+        })}
       </div>
 
       {hasMore && !showAll && (
         <div className="mt-6 text-center">
           <button
+            type="button"
             onClick={() => setShowAll(true)}
             className="inline-flex items-center gap-2 rounded-lg border-2 border-primary px-6 py-2 text-sm font-semibold text-primary transition-all hover:bg-primary hover:text-primary-foreground"
           >
-            Show More
+            Show All {puzzles.length} Puzzles in {monthLabel}
           </button>
         </div>
       )}

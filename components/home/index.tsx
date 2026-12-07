@@ -147,14 +147,14 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
                 href="/strands-hint-today"
                 className="text-sm font-medium text-primary transition-colors hover:text-primary/80"
               >
-                Open the full hint page with the interactive grid →
+                Play today&apos;s interactive board &amp; open full hints →
               </Link>
               {yesterdayPuzzle && (
                 <Link
                   href={`/strands-hint/${yesterdayPuzzle.printDate}`}
                   className="text-xs text-slate-400 transition-colors hover:text-slate-200"
                 >
-                  Missed yesterday? See puzzle #{yesterdayPuzzle.id} answers →
+                  Missed yesterday? Play puzzle #{yesterdayPuzzle.id} free or view answers →
                 </Link>
               )}
             </div>
@@ -179,7 +179,7 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-8">
             <h2 className="font-heading text-2xl font-bold text-foreground">
-              Recent Strands Answers
+              Play Recent Strands Puzzles &amp; Archive
             </h2>
             <Link
               href="/strands-hint"
@@ -218,7 +218,7 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
                   </p>
                 </div>
                 <div className="mt-3 flex items-center gap-1 text-xs font-medium text-primary">
-                  View Hints
+                  Play &amp; View Hints
                   <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                 </div>
               </Link>

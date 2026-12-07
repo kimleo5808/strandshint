@@ -1,3 +1,4 @@
+import { ArchiveProgressBar } from "@/components/strands/ArchiveProgressBar";
 import { StrandsMonthSection } from "@/components/strands/StrandsMonthSection";
 import { BASE_URL } from "@/config/site";
 import { Locale, LOCALES } from "@/i18n/routing";
@@ -11,7 +12,6 @@ import { breadcrumbSchema, JsonLd } from "@/lib/jsonld";
 import { constructMetadata } from "@/lib/metadata";
 import { ArrowRight } from "lucide-react";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 type Params = Promise<{ locale: string }>;
@@ -38,15 +38,15 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Archive",
-    title: `All NYT Strands Hints & Answers (Updated Daily)`,
-    description: `Browse all ${count} NYT Strands puzzle hints and answers, updated daily. Find progressive hints, spangram clues, theme words, and solutions organized by date.`,
+    title: `NYT Strands Archive — Play ${count}+ Free Past Puzzles & Answers`,
+    description: `Play all ${count} past NYT Strands puzzles free without a paywall. Drag to connect letters, track solved games, or open progressive hints and Spangram answers by date.`,
     keywords: [
-      "strands hint",
-      "nyt strands hint",
+      "strands archive",
+      "nyt strands archive",
+      "strands archive free",
+      "play past strands",
       "strands hints and answers",
-      "strands puzzle hints",
-      "nyt strands answers",
-      "strands hint today",
+      "past strands games",
       "strands hint archive",
     ],
     locale: locale as Locale,
@@ -92,14 +92,16 @@ export default async function StrandsHintPage({
         {/* Header */}
         <header className="text-center py-6">
           <h1 className="font-heading text-3xl font-bold text-foreground sm:text-4xl">
-            All NYT Strands Hints (Updated Daily)
+            NYT Strands Archive — Play Free Past Puzzles &amp; Answers
           </h1>
           <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
-            Welcome to StrandsHint! Here you can find hints and answers for
-            all {totalCount} NYT Strands puzzles, updated daily. This archive
-            helps you review past puzzles, check today&apos;s challenge, and
-            improve your puzzle-solving skills.
+            Play all {totalCount} past NYT Strands puzzles right in your browser —
+            100% free, no paywall required. Drag to connect letters, track your
+            solved puzzles, or reveal progressive hints and Spangram solutions
+            whenever you get stuck.
           </p>
+
+          <ArchiveProgressBar allDates={allPuzzles.map((p) => p.printDate)} />
 
           <div className="mx-auto mt-6 max-w-3xl border-t border-border" />
         </header>

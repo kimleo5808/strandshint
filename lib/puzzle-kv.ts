@@ -11,6 +11,7 @@
  */
 
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { cache } from "react";
 import type { StrandsDataFile } from "@/types/strands";
 import type { ConnectionsDataFile } from "@/types/connections";
 import type { WordleDataFile } from "@/types/wordle-hint";
@@ -42,6 +43,14 @@ interface KVLike {
  * without wrangler), so callers fall back to the bundled static JSON.
  */
 async function getKV(): Promise<KVLike | null> {
+  // During `next build`, skip local wrangler platform proxy so parallel SSG
+  // workers neither hit SQLITE_BUSY nor read stale local .wrangler KV state.
+  // Build-time prerendering should use the freshly updated static JSON snapshot;
+  // runtime requests on Cloudflare Workers always read live KV.
+  if (process.env.NEXT_PHASE === "phase-production-build") {
+    return null;
+  }
+
   try {
     const { env } = await getCloudflareContext({ async: true });
     const kv = (env as unknown as Record<string, unknown>).PUZZLE_DATA;
@@ -123,7 +132,7 @@ function withPuzzleNumbers<T extends { id: number; printDate: string }>(
 /*  Public API — KV-first, static fallback                             */
 /* ------------------------------------------------------------------ */
 
-export async function getStrandsData(): Promise<StrandsDataFile> {
+export const getStrandsData = cache(async (): Promise<StrandsDataFile> => {
   const kv = await getKV();
   if (kv) {
     try {
@@ -137,9 +146,9 @@ export async function getStrandsData(): Promise<StrandsDataFile> {
   }
   const fallback = await getStaticStrands();
   return { ...fallback, puzzles: withPuzzleNumbers("strands", fallback.puzzles) };
-}
+});
 
-export async function getConnectionsData(): Promise<ConnectionsDataFile> {
+export const getConnectionsData = cache(async (): Promise<ConnectionsDataFile> => {
   const kv = await getKV();
   if (kv) {
     try {
@@ -153,9 +162,9 @@ export async function getConnectionsData(): Promise<ConnectionsDataFile> {
   }
   const fallback = await getStaticConnections();
   return { ...fallback, puzzles: withPuzzleNumbers("connections", fallback.puzzles) };
-}
+});
 
-export async function getWordleData(): Promise<WordleDataFile> {
+export const getWordleData = cache(async (): Promise<WordleDataFile> => {
   const kv = await getKV();
   if (kv) {
     try {
@@ -169,4 +178,4 @@ export async function getWordleData(): Promise<WordleDataFile> {
   }
   const fallback = await getStaticWordle();
   return { ...fallback, puzzles: withPuzzleNumbers("wordle", fallback.puzzles) };
-}
+});

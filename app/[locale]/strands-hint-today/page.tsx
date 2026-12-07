@@ -28,7 +28,6 @@ import {
   Zap,
 } from "lucide-react";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 type Params = Promise<{ locale: string }>;
@@ -60,26 +59,29 @@ export async function generateMetadata({
   params: Params;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({
-    locale,
-    namespace: "StrandsHintToday",
-  });
   const puzzle = await getLatestPuzzle();
-  const dateStr = puzzle
-    ? dayjs(puzzle.printDate).format("MMMM D, YYYY")
+  const shortDate = puzzle
+    ? dayjs(puzzle.printDate).format("MMM D, YYYY")
     : "Today";
+  const title = puzzle
+    ? `Strands Hint Today (${shortDate}, #${puzzle.id}) — Spangram & Answers`
+    : `Strands Hint Today — Spangram & Theme Word Answers`;
+  const description = puzzle
+    ? `Spoiler-free progressive hints, interactive playable board, Spangram direction, and full answers for NYT Strands #${puzzle.id} (${shortDate}). Theme: "${puzzle.clue}".`
+    : `Get progressive spoiler-free hints, Spangram clues, and full answers for today's NYT Strands puzzle.`;
 
   return constructMetadata({
     page: "StrandsHintToday",
-    title: `${t("title")} — ${dateStr}`,
-    description: t("description"),
+    title,
+    description,
     keywords: [
       "strands hint today",
       "nyt strands hint",
       "strands answers today",
       "strands puzzle today",
       "nyt strands answers",
-      "strands help today",
+      "spangram hint today",
+      ...(puzzle ? [`strands #${puzzle.id}`, `strands ${shortDate}`] : []),
     ],
     locale: locale as Locale,
     path: `/strands-hint-today`,
@@ -165,16 +167,16 @@ export default async function StrandsHintTodayPage({
         </p>
       </header>
 
-      {/* Today's Grid Preview */}
+      {/* Today's Playable Grid */}
       <section className="rounded-2xl border border-border bg-card p-5 sm:p-8 mb-8 shadow-sm">
         <h2 className="text-center font-heading text-lg font-bold text-foreground mb-1">
-          Today&apos;s Letter Grid
+          Play Today&apos;s Strands Board
         </h2>
         <p className="text-center text-xs text-muted-foreground mb-2">
           Theme: &ldquo;{puzzle.clue}&rdquo;
         </p>
         <p className="text-center text-xs text-muted-foreground mb-5">
-          Find {puzzle.themeWords.length} theme words + 1 Spangram
+          Drag or tap letters to find {puzzle.themeWords.length} theme words + 1 Spangram, or switch to Reveal Words
         </p>
         <StrandsGrid puzzle={puzzle} interactive />
       </section>

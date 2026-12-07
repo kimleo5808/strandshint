@@ -7,8 +7,13 @@ import { Locale, LOCALES } from '@/i18n/routing'
 import {
   getAllConnections,
   getConnectionsByDate,
+  getLatestConnections,
   getRecentConnections,
 } from '@/lib/connections-data'
+import {
+  CONNECTIONS_INDEX_WINDOW_DAYS,
+  isWithinIndexWindow,
+} from '@/lib/puzzle-indexing'
 import { articleSchema, breadcrumbSchema, faqPageSchema, JsonLd } from '@/lib/jsonld'
 import { generateStrategies, generateFAQ } from '@/lib/connections-analysis'
 import { constructMetadata } from '@/lib/metadata'
@@ -43,13 +48,17 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, date } = await params
-  const puzzle = await getConnectionsByDate(date)
+  const [puzzle, latest] = await Promise.all([
+    getConnectionsByDate(date),
+    getLatestConnections(),
+  ])
 
   if (!puzzle) {
     return constructMetadata({
       page: 'ConnectionsHintDate',
       title: `Connections Hints for ${date}`,
       description: `View hints and answers for the NYT Connections puzzle from ${date}.`,
+      noIndex: true,
       locale: locale as Locale,
       path: `/connections-hint/${date}`,
       canonicalUrl: `/connections-hint/${date}`,
@@ -57,9 +66,16 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   }
 
   const formattedDate = dayjs(date).format('MMMM D, YYYY')
+  const shortDate = dayjs(date).format('MMM D, YYYY')
+  const shouldIndex = isWithinIndexWindow(
+    date,
+    latest?.printDate,
+    CONNECTIONS_INDEX_WINDOW_DAYS
+  )
+
   return constructMetadata({
     page: 'ConnectionsHintDate',
-    title: `NYT Connections Hints ${formattedDate} — Puzzle #${puzzle.id}`,
+    title: `Connections #${puzzle.id} (${shortDate}) — Hints & Answers`,
     description: `Hints and answers for NYT Connections Puzzle #${puzzle.id} on ${formattedDate}. Progressive clues for all four categories — Yellow, Green, Blue, and Purple.`,
     keywords: [
       `connections hints ${formattedDate}`,
@@ -68,6 +84,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       `connections puzzle ${puzzle.id}`,
       'connections answer today',
     ],
+    noIndex: !shouldIndex,
     locale: locale as Locale,
     path: `/connections-hint/${date}`,
     canonicalUrl: `/connections-hint/${date}`,
