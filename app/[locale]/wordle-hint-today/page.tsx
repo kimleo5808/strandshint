@@ -496,6 +496,7 @@ export default async function WordleHintTodayPage({ params }: { params: Params }
                 </h3>
                 <nav className="space-y-1">
                   {[
+                    { href: '/wordle-unlimited', label: 'Play Wordle Unlimited', icon: Grid3X3 },
                     { href: '/wordle-hint', label: 'Wordle Archive', icon: BookOpen },
                     { href: '/wordle-solver', label: 'Wordle Solver', icon: Target },
                     { href: '/strands-hint-today', label: "Today's Strands", icon: Grid3X3 },

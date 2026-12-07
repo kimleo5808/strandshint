@@ -35,13 +35,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale } = await params
   return constructMetadata({
     page: 'ConnectionsUnlimited',
-    title: 'Connections Unlimited — Play Free Endless Word Puzzles',
+    title: 'NYT Connections Unlimited — Play Free Endless Word Puzzles',
     description:
-      'Play Connections Unlimited free online with 348+ archived 4×4 boards. Switch between Classic 4-mistake mode and unlimited guesses, with built-in spoiler-free hints.',
+      'Play NYT Connections Unlimited free online with 348+ archived 4×4 boards. Switch between Classic 4-mistake mode and unlimited guesses, with built-in spoiler-free hints.',
     keywords: [
       'connections unlimited',
-      'unlimited connections',
       'nyt connections unlimited',
+      'unlimited connections',
       'connections nyt unlimited',
       'connection unlimited',
       'play connections unlimited free',
@@ -63,7 +63,7 @@ const COLOR_TIERS = [
     summary:
       'Yellow groups rely on direct everyday synonyms or obvious thematic lists such as tools, fruits, or simple actions.',
     cueTitle: 'Quick Recognition Cue',
-    cue: 'Look for four concrete nouns or verbs that share a textbook definition before touching trickier cards in Connections Unlimited.',
+    cue: 'Look for four concrete nouns or verbs that share a textbook definition before touching trickier cards in NYT Connections Unlimited.',
   },
   {
     name: 'Green — Secondary Meanings & Subtle Links',
@@ -93,25 +93,25 @@ const COLOR_TIERS = [
     summary:
       'Purple rarely connects by meaning. Expect fill-in-the-blank phrases, homophones, hidden prefixes, or words missing a letter.',
     cueTitle: 'Quick Recognition Cue',
-    cue: 'Say the remaining four cards aloud or test a shared prefix/suffix — Connections Unlimited Relaxed Mode is ideal for drilling Purple wordplay.',
+    cue: 'Say the remaining four cards aloud or test a shared prefix/suffix — NYT Connections Unlimited Relaxed Mode is ideal for drilling Purple wordplay.',
   },
 ]
 
 const FAQ_ITEMS = [
   {
-    question: 'Is Connections Unlimited on StrandsHint completely free to play?',
+    question: 'Is NYT Connections Unlimited on StrandsHint completely free to play?',
     answer:
-      'Yes — Connections Unlimited on StrandsHint is 100% free with no account, subscription, or download required. Open the page on desktop or mobile and play as many 4×4 boards as you want in one sitting.',
+      'Yes — NYT Connections Unlimited on StrandsHint is 100% free with no account, subscription, or download required. Open the page on desktop or mobile and play as many 4×4 boards as you want in one sitting.',
   },
   {
     question: 'How many puzzles are included in Connections Unlimited?',
     answer:
-      'Our Connections Unlimited library currently includes 348+ archived 4×4 boards updated automatically as new daily puzzles are published. Tap Random Unsolved at any time to jump straight into a board you have not cleared yet.',
+      'Our NYT Connections Unlimited library currently includes 348+ archived 4×4 boards updated automatically as new daily puzzles are published. Tap Random Unsolved at any time to jump straight into a board you have not cleared yet.',
   },
   {
     question: 'What is the difference between Classic Mode and Relaxed Mode?',
     answer:
-      'Classic Mode enforces the official 4-mistake limit so every guess carries real stakes. Relaxed Mode unlocks unlimited guesses on any Connections Unlimited board while still counting wrong tries, making it ideal for practicing tricky Purple groups.',
+      'Classic Mode enforces the official 4-mistake limit so every guess carries real stakes. Relaxed Mode unlocks unlimited guesses on any NYT Connections Unlimited board while still counting wrong tries, making it ideal for practicing tricky Purple groups.',
   },
   {
     question: 'What happens if I get stuck on a Connections Unlimited board?',
@@ -119,9 +119,9 @@ const FAQ_ITEMS = [
       'Unlike standalone clones that leave you stranded without an answer key, StrandsHint Connections Unlimited includes a built-in 4-step spoiler-free hint drawer right beside the board. Unlock a single Yellow anchor word first, or reveal the full solution whenever you choose.',
   },
   {
-    question: 'How is Connections Unlimited related to official NYT Connections?',
+    question: 'How is NYT Connections Unlimited related to official NYT Connections?',
     answer:
-      'Connections Unlimited on StrandsHint is an independent fan-built practice hub and is not affiliated with The New York Times. Official NYT Connections gives everyone one new daily puzzle, while our Connections Unlimited hub lets you replay past boards endlessly.',
+      'NYT Connections Unlimited on StrandsHint is an independent fan-built practice hub and is not affiliated with The New York Times. Official NYT Connections gives everyone one new daily puzzle, while our Connections Unlimited hub lets you replay past boards endlessly.',
   },
   {
     question: 'Are my Connections Unlimited streaks and solved boards saved?',
@@ -131,12 +131,12 @@ const FAQ_ITEMS = [
   {
     question: 'Can I play NYT Connections Unlimited smoothly on my phone?',
     answer:
-      'Yes — the Connections Unlimited 4×4 grid is built for touch screens with large tap targets, responsive typography, and one-hand Shuffle, Submit, and Share Result buttons across iOS and Android browsers.',
+      'Yes — our NYT Connections Unlimited 4×4 grid is built for touch screens with large tap targets, responsive typography, and one-hand Shuffle, Submit, and Share Result buttons across iOS and Android browsers.',
   },
   {
-    question: 'How can Connections Unlimited help me improve at the Purple group?',
+    question: 'How can NYT Connections Unlimited help me improve at the Purple group?',
     answer:
-      'Switching to Relaxed Mode inside Connections Unlimited lets you study dozens of past Purple categories back to back without losing a daily streak. After 15 to 20 boards, recurring fill-in-the-blank and homophone patterns become much easier to spot.',
+      'Switching to Relaxed Mode inside NYT Connections Unlimited lets you study dozens of past Purple categories back to back without losing a daily streak. After 15 to 20 boards, recurring fill-in-the-blank and homophone patterns become much easier to spot.',
   },
 ]
 
@@ -174,59 +174,61 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
         <JsonLd data={faqPageSchema(FAQ_ITEMS)} />
 
         {/* ══════════════════════════════════════════════════════════════════ */}
-        {/* FIRST SCREEN: COMPACT LIGHT HEADER + CORE PLAYABLE GAME MODULE     */}
+        {/* FIRST SCREEN: DEDICATED FULL-VIEWPORT PLAYABLE GAME WORKSPACE      */}
         {/* ══════════════════════════════════════════════════════════════════ */}
-        <header className="mb-5 rounded-2xl border border-purple-200/70 bg-gradient-to-br from-purple-50 via-white to-violet-50/70 px-5 py-4 sm:px-6 sm:py-5 dark:border-purple-900/40 dark:from-purple-950/30 dark:via-zinc-900 dark:to-purple-950/10">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <span className="inline-flex items-center gap-1 rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-bold text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">
-                  <InfinityIcon className="h-3.5 w-3.5" />
-                  Free Endless Play
-                </span>
-                <span className="rounded-full border border-purple-200/80 bg-white/80 px-2.5 py-0.5 text-xs font-semibold text-foreground dark:border-purple-800/40 dark:bg-zinc-900/60">
-                  {totalCount}+ Boards
-                </span>
-                <span className="rounded-full border border-border bg-white/80 px-2.5 py-0.5 text-xs font-medium text-muted-foreground dark:bg-zinc-900/60">
-                  No Login Required
-                </span>
+        <div className="min-h-[calc(100svh-4.5rem)] flex flex-col justify-center pb-12">
+          <header className="mb-5 rounded-2xl border border-purple-200/70 bg-gradient-to-br from-purple-50 via-white to-violet-50/70 px-5 py-4 sm:px-6 sm:py-5 dark:border-purple-900/40 dark:from-purple-950/30 dark:via-zinc-900 dark:to-purple-950/10">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-bold text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">
+                    <InfinityIcon className="h-3.5 w-3.5" />
+                    Free Endless Play
+                  </span>
+                  <span className="rounded-full border border-purple-200/80 bg-white/80 px-2.5 py-0.5 text-xs font-semibold text-foreground dark:border-purple-800/40 dark:bg-zinc-900/60">
+                    {totalCount}+ Boards
+                  </span>
+                  <span className="rounded-full border border-border bg-white/80 px-2.5 py-0.5 text-xs font-medium text-muted-foreground dark:bg-zinc-900/60">
+                    No Login Required
+                  </span>
+                </div>
+                <h1 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
+                  NYT Connections Unlimited — Free Endless 4×4 Word Game
+                </h1>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Play <strong className="text-foreground">NYT Connections Unlimited</strong> online
+                  with {totalCount}+ archived grids, Classic 4-mistake or Relaxed unlimited-guess
+                  modes, and spoiler-free hints on demand.
+                </p>
               </div>
-              <h1 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
-                Connections Unlimited — Free Endless 4×4 Word Game
-              </h1>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Play <strong className="text-foreground">Connections Unlimited</strong> online with{' '}
-                {totalCount}+ archived grids, Classic 4-mistake or Relaxed unlimited-guess modes,
-                and spoiler-free hints on demand.
-              </p>
             </div>
-          </div>
-        </header>
+          </header>
 
-        {/* Core Playable Game Module (Above the Fold) */}
-        <section aria-label="Connections Unlimited Game Board" className="mb-14">
-          <ConnectionsUnlimitedGame puzzles={allPuzzles} />
-        </section>
+          {/* Core Playable Game Module (Above the Fold) */}
+          <section aria-label="NYT Connections Unlimited Game Board">
+            <ConnectionsUnlimitedGame puzzles={allPuzzles} />
+          </section>
+        </div>
 
         {/* ══════════════════════════════════════════════════════════════════ */}
         {/* SECOND SCREEN ONWARD: STRUCTURED SEO GUIDE + ORIGINAL VISUALS      */}
         {/* ══════════════════════════════════════════════════════════════════ */}
-        <article className="mx-auto max-w-5xl space-y-12">
+        <article className="mx-auto max-w-5xl pt-6 space-y-12">
           {/* ── Section 1: What Is Connections Unlimited ─────────────────── */}
           <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
             <div className="flex items-center gap-2 mb-3">
               <Sparkles className="h-5 w-5 text-purple-600" />
               <h2 className="font-heading text-2xl font-bold text-foreground">
-                What Is Connections Unlimited?
+                What Is NYT Connections Unlimited?
               </h2>
             </div>
 
             <div className="space-y-3 text-sm sm:text-base leading-relaxed text-muted-foreground max-w-3xl">
               <p>
-                <strong className="text-foreground">Connections Unlimited</strong> on StrandsHint is
-                a free, browser-based endless version of the classic 4×4 word-grouping challenge.
-                Instead of stopping after one daily board, you can jump straight into {totalCount}+
-                curated grids back to back.
+                <strong className="text-foreground">NYT Connections Unlimited</strong> on
+                StrandsHint is a free, browser-based endless version of the classic 4×4
+                word-grouping challenge. Instead of stopping after one daily board, you can jump
+                straight into {totalCount}+ curated grids back to back.
               </p>
               <p>
                 Every <strong className="text-foreground">Connections Unlimited</strong> round
@@ -276,11 +278,11 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
           {/* ── Section 2: How to Play (Steps + Illustration 1) ──────────── */}
           <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
             <h2 className="font-heading text-2xl font-bold text-foreground mb-2">
-              How to Play Connections Unlimited in 4 Simple Steps
+              How to Play NYT Connections Unlimited in 4 Simple Steps
             </h2>
             <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
               New to unlimited Connections or warming up before today&apos;s official board? Follow
-              these four steps to clear your first <strong className="text-foreground">Connections Unlimited</strong>{' '}
+              these four steps to clear your first <strong className="text-foreground">NYT Connections Unlimited</strong>{' '}
               grid cleanly.
             </p>
 
@@ -323,16 +325,16 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
 
               <figure className="lg:col-span-5 overflow-hidden rounded-2xl border border-purple-200/70 bg-purple-50/40 dark:border-purple-900/40">
                 <img
-                  src="/images/connections-unlimited/board-guide.jpg"
+                  src="/images/connections-unlimited/board-guide.webp"
                   alt="Connections Unlimited 4x4 game board guide showing a completed Yellow group, four selected tiles, mistake dots, and Shuffle and Submit controls"
-                  width={1280}
-                  height={720}
+                  width={1200}
+                  height={670}
                   loading="lazy"
                   className="w-full h-auto object-cover"
                 />
                 <figcaption className="border-t border-border/60 bg-card px-4 py-2.5 text-xs text-muted-foreground">
-                  In Connections Unlimited, solved rows stack cleanly at the top while you group the
-                  remaining tiles using Shuffle and Submit.
+                  In NYT Connections Unlimited, solved rows stack cleanly at the top while you group
+                  the remaining tiles using Shuffle and Submit.
                 </figcaption>
               </figure>
             </div>
@@ -343,21 +345,21 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
             <div className="flex items-center gap-2 mb-2">
               <Layers className="h-5 w-5 text-purple-600" />
               <h2 className="font-heading text-2xl font-bold text-foreground">
-                Understanding the 4 Color Tiers in Connections Unlimited
+                Understanding the 4 Color Tiers in NYT Connections Unlimited
               </h2>
             </div>
             <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
-              Every <strong className="text-foreground">Connections Unlimited</strong> puzzle ranks
-              its four categories from most direct (Yellow) to trickiest wordplay (Purple). Learning
-              each tier&apos;s signature pattern turns guesswork into clean deduction.
+              Every <strong className="text-foreground">NYT Connections Unlimited</strong> puzzle
+              ranks its four categories from most direct (Yellow) to trickiest wordplay (Purple).
+              Learning each tier&apos;s signature pattern turns guesswork into clean deduction.
             </p>
 
             <figure className="mb-6 overflow-hidden rounded-2xl border border-purple-200/70 bg-purple-50/40 dark:border-purple-900/40">
               <img
-                src="/images/connections-unlimited/color-tiers.jpg"
+                src="/images/connections-unlimited/color-tiers.webp"
                 alt="Connections Unlimited four difficulty tiers ascending from Yellow easiest to Green, Blue, and Purple hardest wordplay"
-                width={1280}
-                height={720}
+                width={1200}
+                height={670}
                 loading="lazy"
                 className="w-full max-h-[340px] object-cover"
               />
@@ -402,13 +404,13 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
             <div className="flex items-center gap-2 mb-2">
               <ShieldAlert className="h-5 w-5 text-rose-500" />
               <h2 className="font-heading text-2xl font-bold text-foreground">
-                Winning Connections Unlimited Strategies &amp; Red Herring Traps
+                Winning NYT Connections Unlimited Strategies &amp; Red Herring Traps
               </h2>
             </div>
             <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
-              High-streak <strong className="text-foreground">Connections Unlimited</strong> players
-              rarely fail on vocabulary — they fail on planted crossovers. Master these proven
-              habits to protect all four mistake bubbles.
+              High-streak <strong className="text-foreground">NYT Connections Unlimited</strong>{' '}
+              players rarely fail on vocabulary — they fail on planted crossovers. Master these
+              proven habits to protect all four mistake bubbles.
             </p>
 
             {/* Red Herring Spotlight + Diagram */}
@@ -447,10 +449,10 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
 
               <figure className="lg:col-span-6 overflow-hidden rounded-2xl border border-purple-200/70 bg-purple-50/40 dark:border-purple-900/40">
                 <img
-                  src="/images/connections-unlimited/red-herring-tactic.jpg"
+                  src="/images/connections-unlimited/red-herring-tactic.webp"
                   alt="Diagram of the 5-word Red Herring trap showing four valid words entering a Green match group while the fifth decoy redirects into Purple wordplay"
-                  width={1280}
-                  height={720}
+                  width={1200}
+                  height={670}
                   loading="lazy"
                   className="w-full h-auto object-cover"
                 />
@@ -580,11 +582,11 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
           {/* ── Section 6: FAQ Accordion (8 Real Questions) ──────────────── */}
           <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
             <h2 className="font-heading text-2xl font-bold text-foreground mb-2">
-              Connections Unlimited — Frequently Asked Questions
+              NYT Connections Unlimited — Frequently Asked Questions
             </h2>
             <p className="text-sm text-muted-foreground mb-5">
               Quick answers to the most common questions about playing{' '}
-              <strong className="text-foreground">Connections Unlimited</strong> on StrandsHint.
+              <strong className="text-foreground">NYT Connections Unlimited</strong> on StrandsHint.
             </p>
             <div className="divide-y divide-border">
               {FAQ_ITEMS.map((item) => (
@@ -629,10 +631,10 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
                   desc: 'Study the 6 most common Purple wordplay formulas so the hardest fourth row stops breaking streaks.',
                 },
                 {
-                  href: '/strands-hint-today',
-                  badge: 'Daily 6×8 Grid',
-                  title: "Today's NYT Strands Hints",
-                  desc: "Switch gears to Strands — play today's 6×8 letter grid with interactive Spangram hints.",
+                  href: '/strands-unlimited',
+                  badge: 'Endless 6×8 Grid',
+                  title: 'Strands Unlimited NYT',
+                  desc: 'Switch gears to Strands Unlimited — play 390+ archived 6×8 letter grids with interactive Spangram hints.',
                 },
               ].map((card) => (
                 <Link

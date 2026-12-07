@@ -5,6 +5,10 @@
         "name": "Strands",
         "links": [
           {
+            "name": "Strands Unlimited",
+            "href": "/strands-unlimited"
+          },
+          {
             "name": "Today's Hints",
             "href": "/strands-hint-today"
           },
@@ -58,6 +62,10 @@
       {
         "name": "Wordle",
         "links": [
+          {
+            "name": "Wordle Unlimited",
+            "href": "/wordle-unlimited"
+          },
           {
             "name": "Today's Hints",
             "href": "/wordle-hint-today"
@@ -113,6 +121,10 @@
           "title": "Strands",
           "links": [
             {
+              "href": "/strands-unlimited",
+              "name": "Strands Unlimited"
+            },
+            {
               "href": "/strands-hint-today",
               "name": "Today's Hints"
             },
@@ -142,12 +154,20 @@
           "title": "Connections",
           "links": [
             {
+              "href": "/connections-unlimited",
+              "name": "Connections Unlimited"
+            },
+            {
               "href": "/connections-hint-today",
               "name": "Today's Hints"
             },
             {
               "href": "/connections-hint",
               "name": "Full Archive"
+            },
+            {
+              "href": "/connections-purple-group",
+              "name": "Purple Group Guide"
             },
             {
               "href": "/how-to-play-connections",
@@ -158,6 +178,10 @@
         {
           "title": "Wordle",
           "links": [
+            {
+              "href": "/wordle-unlimited",
+              "name": "Wordle Unlimited"
+            },
             {
               "href": "/wordle-hint-today",
               "name": "Today's Hints"

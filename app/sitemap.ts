@@ -62,6 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }[] = [
     { path: '', freq: 'daily', priority: 1.0, lastModified: strandsLastMod },
     { path: '/strands-hint-today', freq: 'daily', priority: 0.95, lastModified: strandsLastMod },
+    { path: '/strands-unlimited', freq: 'daily', priority: 0.9, lastModified: strandsLastMod },
     { path: '/strands-hint', freq: 'daily', priority: 0.9, lastModified: strandsLastMod },
     { path: '/strands-hint-yesterday', freq: 'daily', priority: 0.85, lastModified: strandsLastMod },
     { path: '/strands-statistics', freq: 'weekly', priority: 0.75, lastModified: strandsLastMod },
@@ -69,6 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/connections-unlimited', freq: 'daily', priority: 0.9, lastModified: connectionsLastMod },
     { path: '/connections-hint', freq: 'daily', priority: 0.75, lastModified: connectionsLastMod },
     { path: '/wordle-hint-today', freq: 'daily', priority: 0.85, lastModified: wordleLastMod },
+    { path: '/wordle-unlimited', freq: 'daily', priority: 0.9, lastModified: wordleLastMod },
     { path: '/wordle-hint', freq: 'daily', priority: 0.75, lastModified: wordleLastMod },
   ]
 
