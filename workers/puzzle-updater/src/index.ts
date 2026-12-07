@@ -214,13 +214,16 @@ function normalizeConnections(
   if (!id || !printDate || !rawCategories) return null;
 
   const categories: ConnectionsCategory[] = rawCategories
-    .map((cat) => ({
+    .map((cat, idx) => ({
       title: (cat.title as string) || "",
       cards: ((cat.cards as Record<string, unknown>[]) || []).map((c) => ({
         content: (c.content as string) || "",
         position: (c.position as number) || 0,
       })),
-      difficulty: (cat.difficulty as number) || 0,
+      difficulty:
+        typeof cat.difficulty === "number"
+          ? cat.difficulty
+          : Math.min(3, idx),
     }))
     .sort((a, b) => a.difficulty - b.difficulty);
 

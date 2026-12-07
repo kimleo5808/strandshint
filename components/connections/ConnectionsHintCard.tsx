@@ -18,8 +18,8 @@ export function ConnectionsHintCard({ puzzle }: ConnectionsHintCardProps) {
 
   const hints = [
     {
-      label: 'Hint 1: Category Count',
-      content: `Today's puzzle has 4 categories with 4 words each — 16 words total. Look for ${sorted[0].title.toLowerCase()} connections first.`,
+      label: 'Hint 1: Yellow Anchor Word',
+      content: `Start with the easiest group (Yellow) — one of its four words is "${sorted[0].cards[0]?.content ?? ''}". Look for three other tiles that share a direct everyday link with it.`,
     },
     {
       label: 'Hint 2: Easiest Category',

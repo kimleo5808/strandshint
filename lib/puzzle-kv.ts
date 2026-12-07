@@ -13,7 +13,11 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { cache } from "react";
 import type { StrandsDataFile } from "@/types/strands";
-import type { ConnectionsDataFile } from "@/types/connections";
+import type {
+  ConnectionsDataFile,
+  ConnectionsDifficulty,
+  ConnectionsPuzzle,
+} from "@/types/connections";
 import type { WordleDataFile } from "@/types/wordle-hint";
 import { puzzleNumberFor, type PuzzleGame } from "@/lib/puzzle-number";
 
@@ -128,6 +132,37 @@ function withPuzzleNumbers<T extends { id: number; printDate: string }>(
   });
 }
 
+/**
+ * Ensure every Connections puzzle's 4 categories carry distinct 0/1/2/3
+ * difficulty values (Yellow, Green, Blue, Purple).
+ *
+ * NYT's Connections v2 API returns categories in Yellow→Purple array order
+ * without a `difficulty` property, so earlier updater runs stored `0` for all
+ * four groups. Normalizing on read immediately repairs every existing KV entry.
+ */
+function withConnectionsDifficulties(
+  puzzles: ConnectionsPuzzle[]
+): ConnectionsPuzzle[] {
+  return puzzles.map((puzzle) => {
+    const cats = puzzle.categories;
+    if (!Array.isArray(cats) || cats.length === 0) return puzzle;
+
+    const seen = new Set(cats.map((c) => c.difficulty));
+    const hasDistinctValid =
+      seen.size === cats.length &&
+      cats.every((c) => c.difficulty >= 0 && c.difficulty <= 3);
+    if (hasDistinctValid) return puzzle;
+
+    return {
+      ...puzzle,
+      categories: cats.map((cat, idx) => ({
+        ...cat,
+        difficulty: Math.min(3, Math.max(0, idx)) as ConnectionsDifficulty,
+      })),
+    };
+  });
+}
+
 /* ------------------------------------------------------------------ */
 /*  Public API — KV-first, static fallback                             */
 /* ------------------------------------------------------------------ */
@@ -154,14 +189,24 @@ export const getConnectionsData = cache(async (): Promise<ConnectionsDataFile> =
     try {
       const data = await kv.get<ConnectionsDataFile>("puzzles:connections", "json");
       if (data && data.puzzles.length > 0) {
-        return { ...data, puzzles: withPuzzleNumbers("connections", data.puzzles) };
+        return {
+          ...data,
+          puzzles: withConnectionsDifficulties(
+            withPuzzleNumbers("connections", data.puzzles)
+          ),
+        };
       }
     } catch (e) {
       console.error("[puzzle-kv] Failed to read connections from KV:", e);
     }
   }
   const fallback = await getStaticConnections();
-  return { ...fallback, puzzles: withPuzzleNumbers("connections", fallback.puzzles) };
+  return {
+    ...fallback,
+    puzzles: withConnectionsDifficulties(
+      withPuzzleNumbers("connections", fallback.puzzles)
+    ),
+  };
 });
 
 export const getWordleData = cache(async (): Promise<WordleDataFile> => {

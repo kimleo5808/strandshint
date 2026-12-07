@@ -1,6 +1,7 @@
 import { ConnectionsHintCard } from '@/components/connections/ConnectionsHintCard'
 import { ConnectionsAnswerReveal } from '@/components/connections/ConnectionsAnswerReveal'
 import { ConnectionsGrid } from '@/components/connections/ConnectionsGrid'
+import { ConnectionsPlayBoard } from '@/components/connections/ConnectionsPlayBoard'
 import { ConnectionsPuzzleCardCompact } from '@/components/connections/ConnectionsPuzzleCard'
 import { BASE_URL } from '@/config/site'
 import { Locale, LOCALES } from '@/i18n/routing'
@@ -111,7 +112,6 @@ export default async function ConnectionsHintDatePage({ params }: { params: Para
 
   const diffColors = ['bg-yellow-400', 'bg-green-500', 'bg-blue-500', 'bg-purple-600']
   const diffLabels = ['Yellow', 'Green', 'Blue', 'Purple']
-  const diffTextColors = ['text-yellow-900', 'text-white', 'text-white', 'text-white']
 
   return (
     <div className="w-full grid-bg">
@@ -141,61 +141,53 @@ export default async function ConnectionsHintDatePage({ params }: { params: Para
           })}
         />
 
-        {/* Header */}
-        <div className="mb-8 rounded-2xl bg-gradient-to-br from-purple-600 to-purple-900 p-8 text-white">
-          <div className="flex flex-wrap items-center gap-3 mb-4">
+        {/* Header (Light, Spoiler-Free) */}
+        <header className="mb-6 rounded-2xl border border-purple-200/70 bg-gradient-to-br from-purple-50 via-white to-violet-50/70 p-6 sm:p-7 dark:border-purple-900/40 dark:from-purple-950/30 dark:via-zinc-900 dark:to-purple-950/10">
+          <div className="flex flex-wrap items-center gap-2.5 mb-3">
             <Link
               href="/connections-hint"
-              className="flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-sm hover:bg-white/25 transition-colors"
+              className="inline-flex items-center gap-1 rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-700 hover:bg-purple-200/80 transition-colors dark:bg-purple-900/40 dark:text-purple-300"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Archive
             </Link>
-            <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-medium">
+            <span className="rounded-full border border-purple-200/80 bg-white/80 px-3 py-1 text-xs font-semibold text-foreground dark:border-purple-800/40 dark:bg-zinc-900/60">
               Puzzle #{puzzle.id}
             </span>
-            <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-medium flex items-center gap-1">
-              <Calendar className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-border bg-white/80 px-3 py-1 text-xs font-medium text-muted-foreground dark:bg-zinc-900/60">
+              <Calendar className="h-3.5 w-3.5 text-purple-600" />
               {formattedDate}
             </span>
           </div>
-          <h1 className="font-heading text-3xl font-bold mb-3">
+          <h1 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
             NYT Connections Hints — {formattedDate}
           </h1>
-          <p className="text-purple-100 text-lg max-w-2xl mb-5">
-            Progressive hints for all four categories. Reveal only what you need — from vague clues to full answers.
+          <p className="mt-2 text-sm sm:text-base text-muted-foreground max-w-3xl">
+            Play archive puzzle #{puzzle.id} right here on the 4×4 board, or unlock progressive
+            hints for Yellow, Green, Blue, and Purple one step at a time.
           </p>
+        </header>
 
-          {/* Category dots */}
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {sorted.map((cat) => (
-              <div
-                key={cat.difficulty}
-                className={`rounded-lg p-3 ${diffColors[cat.difficulty]}`}
-              >
-                <p className={`text-xs font-bold uppercase ${diffTextColors[cat.difficulty]}`}>
-                  {diffLabels[cat.difficulty]}
-                </p>
-                <p className={`text-xs mt-0.5 opacity-90 line-clamp-2 ${diffTextColors[cat.difficulty]}`}>
-                  {cat.title}
-                </p>
-              </div>
-            ))}
+        {/* Above-the-Fold 2-Column Workspace: Playable Board + Progressive Hints */}
+        <section className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-7">
+            <ConnectionsPlayBoard
+              puzzle={puzzle}
+              heading={`Play Connections #${puzzle.id}`}
+            />
           </div>
-        </div>
+          <div className="lg:col-span-5 space-y-3">
+            <h2 className="font-heading text-lg font-bold text-foreground flex items-center gap-2">
+              <Lightbulb className="h-5 w-5 text-amber-500" />
+              Progressive Hints (Spoiler-Free)
+            </h2>
+            <ConnectionsHintCard puzzle={puzzle} />
+          </div>
+        </section>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Main */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Progressive Hints */}
-            <section>
-              <h2 className="font-heading text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                <Lightbulb className="h-5 w-5 text-amber-500" />
-                Progressive Hints
-              </h2>
-              <ConnectionsHintCard puzzle={puzzle} />
-            </section>
-
             {/* Category Answers */}
             <section>
               <h2 className="font-heading text-xl font-bold text-foreground mb-4 flex items-center gap-2">

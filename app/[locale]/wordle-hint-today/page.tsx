@@ -1,5 +1,6 @@
 import { WordleHintCard } from '@/components/wordle-hints/WordleHintCard'
 import { WordleAnswerReveal } from '@/components/wordle-hints/WordleAnswerReveal'
+import { WordleDailyBoard } from '@/components/wordle-hints/WordleDailyBoard'
 import { WordlePuzzleCardCompact } from '@/components/wordle-hints/WordlePuzzleCard'
 import { BASE_URL } from '@/config/site'
 import { Locale, LOCALES } from '@/i18n/routing'
@@ -129,51 +130,31 @@ export default async function WordleHintTodayPage({ params }: { params: Params }
           )}
         />
 
-        {/* Header */}
-        <div className="mb-8 rounded-2xl bg-gradient-to-br from-emerald-700 to-emerald-900 p-8 text-white">
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-medium">
+        {/* Header (Light, Spoiler-Free) */}
+        <header className="mb-6 rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 p-6 sm:p-7 dark:border-emerald-900/40 dark:from-emerald-950/30 dark:via-zinc-900 dark:to-emerald-950/10">
+          <div className="flex flex-wrap items-center gap-2.5 mb-3">
+            <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
               NYT Wordle
             </span>
             {puzzle && (
-              <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-medium">
+              <span className="rounded-full border border-emerald-200/80 bg-white/80 px-3 py-1 text-xs font-semibold text-foreground dark:border-emerald-800/40 dark:bg-zinc-900/60">
                 Puzzle #{puzzle.id}
               </span>
             )}
-            <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-medium flex items-center gap-1">
-              <Calendar className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-border bg-white/80 px-3 py-1 text-xs font-medium text-muted-foreground dark:bg-zinc-900/60">
+              <Calendar className="h-3.5 w-3.5 text-emerald-600" />
               {formattedDate}
             </span>
           </div>
-          <h1 className="font-heading text-3xl font-bold mb-3">
+          <h1 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
             Wordle Hint Today — {formattedDate} (Puzzle #{puzzle?.id ?? 'Today'})
           </h1>
-          <p className="text-emerald-100 text-base sm:text-lg max-w-2xl mb-6">
-            Need a spoiler-free <strong>Wordle hint today</strong>? Unlock five progressive clues —
-            from vowel count and repeated letters to the opening letter and full answer.
+          <p className="mt-2 text-sm sm:text-base text-muted-foreground max-w-3xl">
+            Play today&apos;s 5-letter board right here or unlock a spoiler-free{' '}
+            <strong className="text-foreground">Wordle hint today</strong> — from vowel count and
+            repeated letters to the opening letter and full answer.
           </p>
-
-          {puzzle && analysis && (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-lg bg-white/10 p-3">
-                <p className="text-xs font-bold uppercase text-emerald-200">Letters</p>
-                <p className="text-2xl font-bold">{puzzle.answer.length}</p>
-              </div>
-              <div className="rounded-lg bg-white/10 p-3">
-                <p className="text-xs font-bold uppercase text-emerald-200">Vowels</p>
-                <p className="text-2xl font-bold">{analysis.vowels}</p>
-              </div>
-              <div className="rounded-lg bg-white/10 p-3">
-                <p className="text-xs font-bold uppercase text-emerald-200">Unique Letters</p>
-                <p className="text-2xl font-bold">{analysis.unique}</p>
-              </div>
-              <div className="rounded-lg bg-white/10 p-3">
-                <p className="text-xs font-bold uppercase text-emerald-200">Puzzle #</p>
-                <p className="text-2xl font-bold">{puzzle.id}</p>
-              </div>
-            </div>
-          )}
-        </div>
+        </header>
 
         {!puzzle ? (
           <div className="rounded-xl border border-border bg-card p-12 text-center">
@@ -191,30 +172,39 @@ export default async function WordleHintTodayPage({ params }: { params: Params }
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {/* Main content */}
-            <div className="lg:col-span-2 space-y-6">
+          <>
+            {/* ── Above-the-Fold 2-Column Workspace: Playable Board + Progressive Hints ── */}
+            <section className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+              <div className="lg:col-span-7">
+                <WordleDailyBoard
+                  puzzle={puzzle}
+                  heading={`Play Today's Wordle #${puzzle.id}`}
+                />
+              </div>
+              <div className="lg:col-span-5 space-y-4">
+                <div className="space-y-2.5">
+                  <h2 className="font-heading text-lg font-bold text-foreground flex items-center gap-2">
+                    <Lightbulb className="h-5 w-5 text-amber-500" />
+                    Progressive Hints (Spoiler-Free)
+                  </h2>
+                  <p className="text-xs text-muted-foreground">
+                    Reveal clues one at a time — stop as soon as you have enough to solve it yourself.
+                  </p>
+                  <WordleHintCard puzzle={puzzle} />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-heading text-sm font-bold text-foreground flex items-center gap-2">
+                    <Target className="h-4 w-4 text-emerald-600" />
+                    Full Answer
+                  </h3>
+                  <WordleAnswerReveal puzzle={puzzle} />
+                </div>
+              </div>
+            </section>
 
-              {/* Progressive Hints */}
-              <section>
-                <h2 className="font-heading text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                  <Lightbulb className="h-5 w-5 text-amber-500" />
-                  Progressive Hints
-                </h2>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Reveal hints one at a time — each level gives a bit more away. Stop when you have enough to solve it yourself.
-                </p>
-                <WordleHintCard puzzle={puzzle} />
-              </section>
-
-              {/* Answer Reveal */}
-              <section>
-                <h2 className="font-heading text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                  <Target className="h-5 w-5 text-emerald-600" />
-                  Full Answer
-                </h2>
-                <WordleAnswerReveal puzzle={puzzle} />
-              </section>
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+              {/* Main content */}
+              <div className="lg:col-span-2 space-y-6">
 
               {/* Word Analysis */}
               {analysis && (
@@ -563,6 +553,7 @@ export default async function WordleHintTodayPage({ params }: { params: Params }
               </div>
             </aside>
           </div>
+          </>
         )}
 
         {/* CTA */}

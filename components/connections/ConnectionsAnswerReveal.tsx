@@ -42,8 +42,8 @@ function CategoryRevealCard({
           <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${colors.badge}`}>
             {colors.label}
           </span>
-          <span className={`font-semibold text-sm ${showWords ? 'text-white' : 'text-foreground'}`}>
-            {category.title}
+          <span className={`font-semibold text-sm ${showWords ? 'text-white' : 'text-muted-foreground'}`}>
+            {showWords ? category.title : `Reveal ${colors.label} category & 4 words`}
           </span>
         </div>
         <ChevronDown

@@ -1,6 +1,7 @@
 import { ConnectionsHintCard } from '@/components/connections/ConnectionsHintCard'
 import { ConnectionsAnswerReveal } from '@/components/connections/ConnectionsAnswerReveal'
 import { ConnectionsGrid } from '@/components/connections/ConnectionsGrid'
+import { ConnectionsPlayBoard } from '@/components/connections/ConnectionsPlayBoard'
 import { ConnectionsPuzzleCardCompact } from '@/components/connections/ConnectionsPuzzleCard'
 import { BASE_URL } from '@/config/site'
 import { Locale, LOCALES } from '@/i18n/routing'
@@ -123,44 +124,31 @@ export default async function ConnectionsHintTodayPage({ params }: { params: Par
           />
         )}
 
-        {/* ── Header ───────────────────────────────────── */}
-        <div className="mb-8 rounded-2xl bg-gradient-to-br from-purple-600 to-purple-800 p-8 text-white">
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-medium">
+        {/* ── Header (Light, Spoiler-Free) ─────────────── */}
+        <header className="mb-6 rounded-2xl border border-purple-200/70 bg-gradient-to-br from-purple-50 via-white to-violet-50/70 p-6 sm:p-7 dark:border-purple-900/40 dark:from-purple-950/30 dark:via-zinc-900 dark:to-purple-950/10">
+          <div className="flex flex-wrap items-center gap-2.5 mb-3">
+            <span className="rounded-full bg-purple-100 px-3 py-1 text-xs font-bold text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">
               NYT Connections
             </span>
             {puzzle && (
-              <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-medium">
+              <span className="rounded-full border border-purple-200/80 bg-white/80 px-3 py-1 text-xs font-semibold text-foreground dark:border-purple-800/40 dark:bg-zinc-900/60">
                 Puzzle #{puzzle.id}
               </span>
             )}
-            <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-medium flex items-center gap-1">
-              <Calendar className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-border bg-white/80 px-3 py-1 text-xs font-medium text-muted-foreground dark:bg-zinc-900/60">
+              <Calendar className="h-3.5 w-3.5 text-purple-600" />
               {formattedDate}
             </span>
           </div>
-          <h1 className="font-heading text-3xl font-bold mb-3">
+          <h1 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
             Connections Hint Today — {formattedDate} (Puzzle #{puzzle?.id ?? 'Today'})
           </h1>
-          <p className="text-purple-100 text-base sm:text-lg max-w-2xl">
-            Need a spoiler-free <strong>Connections hint today</strong>? Unlock progressive clues for Yellow, Green, Blue, and Purple one group at a time — reveal only what you need.
+          <p className="mt-2 text-sm sm:text-base text-muted-foreground max-w-3xl">
+            Play today&apos;s 4×4 board right here or unlock a spoiler-free{' '}
+            <strong className="text-foreground">Connections hint today</strong> one step at a time
+            across Yellow, Green, Blue, and Purple groups.
           </p>
-
-          {puzzle && (
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {sorted.map((cat) => {
-                const colors = { 0: 'bg-yellow-400 text-yellow-900', 1: 'bg-green-500 text-white', 2: 'bg-blue-500 text-white', 3: 'bg-purple-400 text-white' }
-                const labels = { 0: 'Yellow', 1: 'Green', 2: 'Blue', 3: 'Purple' }
-                return (
-                  <div key={cat.difficulty} className={`rounded-lg p-3 ${colors[cat.difficulty]}`}>
-                    <p className="text-xs font-bold uppercase">{labels[cat.difficulty as 0 | 1 | 2 | 3]}</p>
-                    <p className="text-xs mt-0.5 opacity-80 line-clamp-2">{cat.title}</p>
-                  </div>
-                )
-              })}
-            </div>
-          )}
-        </div>
+        </header>
 
         {!puzzle ? (
           /* No data yet */
@@ -179,30 +167,39 @@ export default async function ConnectionsHintTodayPage({ params }: { params: Par
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {/* Main content */}
-            <div className="lg:col-span-2 space-y-6">
-
-              {/* Progressive Hints */}
-              <section>
-                <h2 className="font-heading text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+          <>
+            {/* ── Above-the-Fold 2-Column Workspace: Playable Board + Progressive Hints ── */}
+            <section className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+              <div className="lg:col-span-7">
+                <ConnectionsPlayBoard
+                  puzzle={puzzle}
+                  heading={`Play Today's Connections #${puzzle.id}`}
+                />
+              </div>
+              <div className="lg:col-span-5 space-y-3">
+                <h2 className="font-heading text-lg font-bold text-foreground flex items-center gap-2">
                   <Lightbulb className="h-5 w-5 text-amber-500" />
-                  Progressive Hints
+                  Progressive Hints (Spoiler-Free)
                 </h2>
                 <ConnectionsHintCard puzzle={puzzle} />
-              </section>
+              </div>
+            </section>
 
-              {/* Category Reveals */}
-              <section>
-                <h2 className="font-heading text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                  <Target className="h-5 w-5 text-purple-600" />
-                  Category Answers
-                </h2>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Click each category to reveal its title and the four words that belong to it.
-                </p>
-                <ConnectionsAnswerReveal puzzle={puzzle} />
-              </section>
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+              {/* Main content */}
+              <div className="lg:col-span-2 space-y-6">
+
+                {/* Category Reveals */}
+                <section>
+                  <h2 className="font-heading text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+                    <Target className="h-5 w-5 text-purple-600" />
+                    Category Answers
+                  </h2>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Click each category to reveal its title and the four words that belong to it.
+                  </p>
+                  <ConnectionsAnswerReveal puzzle={puzzle} />
+                </section>
 
               {/* Solved Grid */}
               <section>
@@ -524,6 +521,7 @@ export default async function ConnectionsHintTodayPage({ params }: { params: Par
               </div>
             </aside>
           </div>
+          </>
         )}
 
         {/* CTA Banner */}
