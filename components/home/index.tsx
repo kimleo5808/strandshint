@@ -1,3 +1,4 @@
+import { StrandsGrid } from "@/components/strands/StrandsGrid";
 import { StrandsHintLadder } from "@/components/strands/StrandsHintLadder";
 import { CountdownTimer } from "@/components/strands/CountdownTimer";
 import { GUIDES } from "@/data/guides";
@@ -97,9 +98,9 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
       {/* Today's Puzzle Preview */}
       {latestPuzzle && (
         <section className="bg-slate-800 py-12">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <div className="text-center">
-              <h2 className="font-heading text-2xl font-bold text-white">
+              <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
                 Today&apos;s Strands Puzzle
               </h2>
               <p className="mt-2 text-sm text-slate-400">
@@ -108,7 +109,7 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
             </div>
 
             {/* Theme clue */}
-            <div className="mt-6 text-center">
+            <div className="mt-5 text-center">
               <p className="text-lg font-bold text-primary">
                 &ldquo;{latestPuzzle.clue}&rdquo;
               </p>
@@ -136,18 +137,24 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
               </div>
             </div>
 
-            {/* Progressive hint ladder */}
-            <div className="mx-auto mt-8 max-w-xl rounded-2xl border border-slate-700 bg-slate-900/50 p-5">
-              <StrandsHintLadder puzzle={latestPuzzle} variant="compact" onDark />
+            {/* Two-column interactive workspace: playable board + clean hint ladder */}
+            <div className="mt-8 grid gap-6 lg:grid-cols-12 items-start">
+              <div className="lg:col-span-6 rounded-2xl border border-slate-700/80 bg-card p-5 sm:p-6 shadow-xl">
+                <StrandsGrid puzzle={latestPuzzle} interactive />
+              </div>
+
+              <div className="lg:col-span-6 rounded-2xl border border-slate-700 bg-slate-900/60 p-5 sm:p-6 shadow-xl">
+                <StrandsHintLadder puzzle={latestPuzzle} variant="compact" onDark />
+              </div>
             </div>
 
             {/* Yesterday's answer + full hint page links */}
-            <div className="mt-5 flex flex-col items-center gap-2 text-center">
+            <div className="mt-6 flex flex-col items-center gap-2 text-center">
               <Link
                 href="/strands-hint-today"
                 className="text-sm font-medium text-primary transition-colors hover:text-primary/80"
               >
-                Play today&apos;s interactive board &amp; open full hints →
+                Open full breakdown, strategy tips &amp; FAQ for puzzle #{latestPuzzle.id} →
               </Link>
               {yesterdayPuzzle && (
                 <Link
