@@ -6,6 +6,7 @@ import { LETTER_GAMES } from "@/data/letter-games";
 import { Locale } from "@/i18n/routing";
 import {
   getLatestPuzzle,
+  getPuzzleCount,
   getRecentPuzzles,
   getYesterdayPuzzle,
 } from "@/lib/strands-data";
@@ -54,11 +55,21 @@ function FaqAccordionItem({ question, answer }: { question: string; answer: stri
 
 export default async function HomeComponent({ locale }: HomeComponentProps) {
   const t = await getTranslations({ locale, namespace: "HomePage" });
-  const latestPuzzle = await getLatestPuzzle();
-  const recentPuzzles = await getRecentPuzzles(9);
-  const latestConnections = await getLatestConnections();
-  const latestWordle = await getLatestWordle();
-  const yesterdayPuzzle = await getYesterdayPuzzle();
+  const [
+    latestPuzzle,
+    totalCount,
+    recentPuzzles,
+    latestConnections,
+    latestWordle,
+    yesterdayPuzzle,
+  ] = await Promise.all([
+    getLatestPuzzle(),
+    getPuzzleCount(),
+    getRecentPuzzles(9),
+    getLatestConnections(),
+    getLatestWordle(),
+    getYesterdayPuzzle(),
+  ]);
 
   const todayDate = latestPuzzle
     ? dayjs(latestPuzzle.printDate).format("MMMM D, YYYY")
@@ -67,61 +78,23 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
 
   return (
     <div className="w-full grid-bg">
-      {/* Hero Section - Dark blue */}
-      <section className="bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <h1 className="font-heading text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
-            {t("hero.title")}
-          </h1>
-          <p className="mt-4 text-lg text-slate-300 sm:text-xl">
-            {t("hero.subtitle")}
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/strands-hint-today"
-              className="group inline-flex items-center gap-2 rounded-xl bg-cta px-7 py-3.5 text-sm font-bold text-cta-foreground shadow-lg shadow-cta/25 transition-all hover:bg-cta/90 hover:shadow-cta/30"
-            >
-              {t("hero.ctaHints")}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-            <Link
-              href="/strands-hint"
-              className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-600 px-6 py-3.5 text-sm font-semibold text-slate-200 transition-all hover:border-slate-500 hover:bg-slate-800"
-            >
-              {t("hero.ctaArchive")}
-              <Search className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Today's Puzzle Preview */}
-      {latestPuzzle && (
-        <section className="bg-slate-800 py-12">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6">
-            <div className="text-center">
-              <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
-                Today&apos;s Strands Puzzle
-              </h2>
-              <p className="mt-2 text-sm text-slate-400">
-                Puzzle #{latestPuzzle.id} — {todayDate}
-              </p>
-            </div>
-
-            {/* Theme clue */}
-            <div className="mt-5 text-center">
-              <p className="text-lg font-bold text-primary">
-                &ldquo;{latestPuzzle.clue}&rdquo;
-              </p>
-              <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-slate-400">
-                <span>{latestPuzzle.themeWords.length} theme words + 1 Spangram</span>
-                {difficulty && (
-                  <>
-                    <span className="text-slate-600">&middot;</span>
-                    <span className="inline-flex items-center gap-1.5">
-                      Difficulty:
+      {/* Above-the-fold Hero + Today's Playable Puzzle & Progressive Hints */}
+      <section className="bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 pt-6 pb-10 sm:pt-8 sm:pb-12">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          {/* Compact header bar */}
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="text-center sm:text-left">
+              {latestPuzzle && (
+                <div className="inline-flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-slate-300 mb-2">
+                  <span className="rounded-full bg-primary/20 px-2.5 py-0.5 font-semibold text-primary">
+                    Puzzle #{latestPuzzle.id}
+                  </span>
+                  <span>{todayDate}</span>
+                  {difficulty && (
+                    <>
+                      <span className="text-slate-600">&middot;</span>
                       <span
-                        className={`rounded-md px-2 py-0.5 text-xs font-bold ${
+                        className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
                           difficulty.level === 1
                             ? "bg-emerald-500/15 text-emerald-400"
                             : difficulty.level === 2
@@ -131,14 +104,48 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
                       >
                         {difficulty.label}
                       </span>
-                    </span>
-                  </>
-                )}
-              </div>
+                    </>
+                  )}
+                </div>
+              )}
+
+              <h1 className="font-heading text-2xl font-bold text-white sm:text-3xl lg:text-4xl tracking-tight">
+                {t("hero.title")}
+              </h1>
+
+              {latestPuzzle ? (
+                <p className="mt-1.5 text-sm sm:text-base text-slate-300">
+                  Today&apos;s Theme:{" "}
+                  <span className="font-bold text-primary">
+                    &ldquo;{latestPuzzle.clue}&rdquo;
+                  </span>
+                  <span className="mx-2 text-slate-600">&middot;</span>
+                  <span className="text-slate-400">
+                    {latestPuzzle.themeWords.length} theme words + 1 Spangram
+                  </span>
+                </p>
+              ) : (
+                <p className="mt-1.5 text-sm sm:text-base text-slate-300">
+                  {t("hero.subtitle")}
+                </p>
+              )}
             </div>
 
-            {/* Two-column equal-height interactive workspace: playable board + clean hint ladder */}
-            <div className="mt-8 grid gap-6 lg:grid-cols-12 items-stretch">
+            <div className="flex justify-center sm:justify-end shrink-0">
+              <Link
+                href="/strands-hint"
+                className="group inline-flex items-center gap-2 rounded-xl bg-cta px-5 py-2.5 text-xs sm:text-sm font-bold text-cta-foreground shadow-lg shadow-cta/20 transition-all hover:bg-cta/90"
+              >
+                <Gamepad2 className="h-4 w-4" aria-hidden="true" />
+                {t("hero.ctaArchive")} ({totalCount}+)
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Two-column equal-height interactive workspace */}
+          {latestPuzzle && (
+            <div className="mt-6 grid gap-6 lg:grid-cols-12 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-center rounded-2xl border border-slate-700/90 bg-slate-900/60 p-5 sm:p-6 shadow-xl">
                 <StrandsGrid puzzle={latestPuzzle} interactive onDark />
               </div>
@@ -166,9 +173,9 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-      )}
+          )}
+        </div>
+      </section>
 
       {/* Countdown Timer */}
       <section className="py-12 bg-background">
