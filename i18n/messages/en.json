@@ -341,78 +341,78 @@
     "hero": {
       "badge": "Puzzle #{id}",
       "title": "NYT Strands Hints & Free Playable Archive",
-      "subtitle": "Get spoiler-free hints for today's Spangram or replay hundreds of past Strands puzzles free — no paywall.",
-      "ctaHints": "Today's Hints & Play",
+      "subtitle": "Get daily NYT Strands hints for today's Spangram or replay hundreds of past puzzles free — no paywall.",
+      "ctaHints": "Today's Strands Hints",
       "ctaArchive": "Play Free Archive",
-      "countdown": "Next puzzle in"
+      "countdown": "Next NYT Strands Hints In"
     },
     "features": [
       {
-        "title": "Progressive Hints",
-        "description": "Start with vague clues and reveal more specific hints only when you need them. Stay challenged."
+        "title": "Progressive Strands Hints",
+        "description": "Start with gentle nudges and unlock more specific clues only when you need them. Stay challenged."
       },
       {
-        "title": "Spangram & Theme Words",
-        "description": "Separate hints for the Spangram and each theme word so you can target exactly where you're stuck."
+        "title": "Spangram & Word Clues",
+        "description": "Separate guidance for the Spangram and each board word so you can target exactly where you're stuck."
       },
       {
-        "title": "Daily Updates",
-        "description": "New hints published every day as soon as the puzzle goes live. Never miss a day."
+        "title": "Daily Strands Hints",
+        "description": "Fresh NYT Strands hints publish every day as soon as the new puzzle goes live. Never miss a day."
       },
       {
-        "title": "Full Archive",
-        "description": "Browse past puzzles, answers, and themes. Track your progress across hundreds of puzzles."
+        "title": "Full Playable Archive",
+        "description": "Browse past Strands hints, answers, and playable boards. Track your progress across hundreds of puzzles."
       },
       {
-        "title": "Spoiler-Free",
-        "description": "Hints are hidden behind reveal buttons so you never accidentally see the answer."
+        "title": "Spoiler-Free Hints",
+        "description": "Every clue stays neatly folded behind reveal toggles so you never accidentally spoil the answer."
       },
       {
-        "title": "Strategy Tips",
-        "description": "Learn solving techniques, common patterns, and how to spot the Spangram on the grid."
+        "title": "Strands Strategy Tips",
+        "description": "Pair daily Strands hints with proven techniques for spotting common patterns and tracing the Spangram."
       }
     ],
     "faq": {
-      "title": "Frequently Asked Questions",
-      "description": "Quick answers about NYT Strands and how our hints work."
+      "title": "NYT Strands Hints — Frequently Asked Questions",
+      "description": "Quick answers about NYT Strands and how our progressive clues work."
     },
     "faqItems": [
       {
         "question": "What is NYT Strands?",
-        "answer": "NYT Strands is a daily word puzzle by The New York Times. You are given a 6×8 grid of letters and must find theme words by connecting adjacent letters. Each puzzle has a theme clue, several theme words (highlighted in blue), and a special Spangram word (highlighted in gold) that spans the entire board and ties the theme together."
+        "answer": "NYT Strands is a daily word puzzle by The New York Times. You are given a 6x8 grid of letters and must uncover hidden words by connecting adjacent letters. Each puzzle has a daily clue, several board words (highlighted in blue), and a special Spangram (highlighted in gold) that spans across the grid."
       },
       {
-        "question": "How do hints work in Strands?",
-        "answer": "Each puzzle has up to five hint levels. Level 1 gives a vague thematic clue. Level 2 narrows it down. Level 3 reveals partial information about word lengths. Level 4 gives starting letters. Level 5 reveals the full answers. You choose how much help you want."
+        "question": "How do Strands hints work on this site?",
+        "answer": "Our Strands hints are arranged in six progressive steps. Level 1 gives a spoiler-free Spangram direction nudge. Levels 2 and 3 reveal opening letters. Levels 4 through 6 unlock the full word list, the Spangram, and the solved board — you choose how many clues to open."
       },
       {
-        "question": "When does the daily Strands puzzle reset?",
-        "answer": "A new NYT Strands puzzle is released every day at midnight Eastern Time (ET). Our hints are published shortly after."
+        "question": "When do daily Strands hints reset?",
+        "answer": "A new NYT Strands puzzle releases every day at midnight Eastern Time (ET), and our daily clues update automatically shortly after."
       },
       {
-        "question": "Is this site affiliated with The New York Times?",
-        "answer": "No. StrandsHint is an independent fan site. We provide hints and discussion to help players enjoy the puzzle. NYT Strands is a trademark of The New York Times Company."
+        "question": "Is StrandsHint affiliated with The New York Times?",
+        "answer": "No. StrandsHint is an independent fan site offering free NYT Strands hints, playable archives, and strategy guides. NYT Strands is a trademark of The New York Times Company."
       },
       {
-        "question": "Can I browse past puzzle answers?",
-        "answer": "Yes. Our archive page has every past puzzle organized by date, with full answers, theme words, and the Spangram."
+        "question": "Can I browse past Strands hints and answers?",
+        "answer": "Yes. Our free archive includes every past puzzle organized by date, complete with playable boards, progressive clues, and full Spangram answers."
       },
       {
-        "question": "What is the best strategy for solving Strands?",
-        "answer": "Start by reading the theme clue carefully — it hints at what the words have in common. Look for the Spangram first, as it spans the entire board and reveals the overarching theme. Then search for theme words by connecting adjacent letters horizontally, vertically, or diagonally."
+        "question": "What is the best strategy before using Strands hints?",
+        "answer": "Read the daily clue carefully for wordplay or double meanings, then scan opposite edges for the Spangram. If a corner stalls you, open just the first one or two clue tiers instead of jumping straight to the answer."
       },
       {
         "question": "What is the Spangram in NYT Strands?",
-        "answer": "The Spangram (sometimes spelled 'spanogram') is a special word in each Strands puzzle that spans the entire board from one edge to the opposite edge. It connects to the daily theme and is highlighted in gold when found. Finding the Spangram often reveals the overarching theme and makes the remaining words easier to identify."
+        "answer": "The Spangram (sometimes spelled 'spanogram') is the anchor word in every puzzle that stretches from one edge of the board to the opposite edge. Highlighted in gold, finding it early explains the clue and makes the remaining board words much easier to spot."
       },
       {
-        "question": "How many hints do you get in Strands?",
-        "answer": "In the official NYT Strands game, you earn hint tokens by finding non-theme words on the grid. Every three non-theme words you find gives you one hint, which highlights a single letter on the board. On our site, we provide up to five progressive hint levels for each puzzle — from vague clues to full answers — so you can choose exactly how much help you need."
+        "question": "How many Strands hints do you get in the game?",
+        "answer": "In the official NYT Strands game, finding three valid non-theme words earns one in-game hint that highlights a target word on the grid. Here on StrandsHint, you can use unlimited progressive clues whenever you want extra guidance without giving up the solve."
       }
     ],
     "recentPuzzles": {
-      "title": "Recent Puzzles",
-      "viewAll": "View All Puzzles →"
+      "title": "Recent NYT Strands Hints",
+      "viewAll": "View All Strands Hints →"
     }
   }
 }

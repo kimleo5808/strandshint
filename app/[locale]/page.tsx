@@ -26,14 +26,15 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Home",
-    title: "StrandsHint — NYT Strands Hints & Free Playable Archive",
-    description: `Play ${totalCount}+ free past NYT Strands puzzles right in your browser, plus progressive spoiler-free hints and answers for today's Spangram and theme words. ${latestLabel}`,
+    title: "Strands Hints Today & Free Playable Archive | StrandsHint",
+    description: `Get daily NYT Strands hints, spoiler-free Spangram clues, and full answers — plus play ${totalCount}+ past Strands puzzles free in your browser. ${latestLabel}`,
     keywords: [
-      "strands hint",
+      "strands hints",
       "nyt strands hints",
+      "strands hint",
+      "strands hint today",
       "strands archive free",
       "play past strands",
-      "nyt strands archive",
       "spangram hint",
       "strandshint",
     ],

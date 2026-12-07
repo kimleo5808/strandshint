@@ -194,7 +194,7 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-8">
             <h2 className="font-heading text-2xl font-bold text-foreground">
-              Play Recent Strands Puzzles &amp; Archive
+              Recent NYT Strands Hints &amp; Playable Archive
             </h2>
             <Link
               href="/strands-hint"
@@ -229,11 +229,11 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
                   </p>
                   <p className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span className="h-2 w-2 rounded-full bg-strands-theme" />
-                    <span>{puzzle.themeWords.length} theme words</span>
+                    <span>{puzzle.themeWords.length} board words</span>
                   </p>
                 </div>
                 <div className="mt-3 flex items-center gap-1 text-xs font-medium text-primary">
-                  Play &amp; View Hints
+                  Play &amp; Strands Hints
                   <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                 </div>
               </Link>
@@ -423,7 +423,7 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
             What is NYT Strands?
           </h2>
           <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
-            NYT Strands is a daily word puzzle by The New York Times where you find theme words hidden in a 6x8 letter grid. Words are formed by connecting adjacent letters (including diagonals). Each puzzle has a theme clue, several theme words, and one special Spangram that spans the entire board.
+            NYT Strands is a daily word puzzle where you uncover hidden answers inside a 6x8 letter grid by linking neighboring tiles horizontally, vertically, or diagonally. Each board features a daily clue, several related words, and one Spangram stretching across opposite edges — and our daily Strands hints help whenever a board gets tricky.
           </p>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
@@ -433,25 +433,25 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
               </div>
               <h3 className="mt-3 text-sm font-bold text-foreground">6x8 Letter Grid</h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                Find words by connecting adjacent letters on the board.
+                Trace words by connecting neighboring letters across the board.
               </p>
             </div>
             <div className="flex flex-col items-center">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Puzzle className="h-7 w-7" />
               </div>
-              <h3 className="mt-3 text-sm font-bold text-foreground">Theme Words</h3>
+              <h3 className="mt-3 text-sm font-bold text-foreground">Hidden Board Words</h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                All words connect to a daily theme revealed by the clue.
+                Every answer ties back to the daily clue and Spangram.
               </p>
             </div>
             <div className="flex flex-col items-center">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <BookOpen className="h-7 w-7" />
               </div>
-              <h3 className="mt-3 text-sm font-bold text-foreground">Daily Puzzle</h3>
+              <h3 className="mt-3 text-sm font-bold text-foreground">Daily Strands Hints</h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                A new puzzle is released every day at midnight ET.
+                A new puzzle drops at midnight ET with fresh clues ready right away.
               </p>
             </div>
           </div>
@@ -617,31 +617,31 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
             NYT Strands Hints: Complete Guide &amp; Today&apos;s Answers
           </h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Welcome to the premier destination for <strong className="text-foreground">Strands hint</strong> enthusiasts and word puzzle players! Whether you&apos;re seeking today&apos;s puzzle solutions or looking to sharpen your word-finding skills, you&apos;ve found the perfect resource.
+            Welcome to your daily home for <strong className="text-foreground">Strands hints</strong> and free playable archives. Whether you need a quick <strong className="text-foreground">Strands hint</strong> for today&apos;s board or want to sharpen your solving habits with our step-by-step <strong className="text-foreground">NYT Strands hints</strong>, everything you need is right here.
           </p>
 
           <h3 className="mt-8 font-heading text-lg font-semibold text-foreground">
-            What is a Strands Hint?
+            What Are Strands Hints?
           </h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            A <strong className="text-foreground">Strands hint today</strong> refers to the subtle clues and strategies that help players find hidden theme words on the 6x8 letter grid. The New York Times Strands game challenges players to connect adjacent letters to form words that all relate to a daily theme, making <strong className="text-foreground">NYT Strands hints</strong> an essential tool for puzzle enthusiasts worldwide.
+            Good <strong className="text-foreground">Strands hints</strong> give you just enough direction to unlock the 6x8 grid without ruining the fun of the solve. Because the daily clue often hides wordplay, progressive <strong className="text-foreground">NYT Strands hints</strong> help players bridge the gap between a vague prompt and the hidden answers on the board.
           </p>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            Our platform provides progressive hints that guide you from the theme clue to the Spangram and individual theme words. By understanding letter connections and thematic relationships, players can significantly improve their puzzle-solving abilities.
+            Our progressive ladder moves smoothly from Spangram length and direction to opening letters, full word lists, and the solved board. Using tiered <strong className="text-foreground">Strands hints</strong> lets you stop as soon as the puzzle clicks.
           </p>
 
           <h3 className="mt-8 font-heading text-lg font-semibold text-foreground">
-            How to Solve NYT Strands Puzzles
+            How to Use NYT Strands Hints Effectively
           </h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            Every <strong className="text-foreground">Strands hint</strong> serves a specific purpose in guiding players toward the solution. The 6x8 grid format creates a unique word search experience. Here&apos;s how to approach the puzzle:
+            Every tier serves a distinct stage of your solve. Before opening full answers, follow this quick sequence with today&apos;s <strong className="text-foreground">Strands hint today</strong> checklist:
           </p>
           <ul className="mt-3 space-y-2">
             {[
-              ["Read the theme clue:", "The clue at the top reveals the common thread connecting all hidden words"],
-              ["Find the Spangram first:", "The Spangram spans the entire board and is often the key to understanding the theme"],
-              ["Look for shorter words:", "Start with 4-5 letter words before tackling longer ones"],
-              ["Use hint letters:", "Finding non-theme words earns hint letters that highlight cells on the grid"],
+              ["Read the daily clue first:", "Notice puns, idioms, or question marks that point toward the hidden category."],
+              ["Check Spangram direction:", "Step 1 reveals how long the Spangram is and which edge it starts from."],
+              ["Sweep short 4–5 letter words:", "Spotting one or two smaller answers opens clean space around trickier corners."],
+              ["Use opening-letter clues:", "If one section refuses to budge, reveal only the starting letters before viewing full answers."],
             ].map(([title, desc]) => (
               <li key={title} className="flex items-start gap-2 text-sm text-muted-foreground">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
@@ -651,20 +651,20 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
           </ul>
 
           <h3 className="mt-8 font-heading text-lg font-semibold text-foreground">
-            NYT Strands Hints: Advanced Strategies
+            NYT Strands Hints: Advanced Solving Strategies
           </h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            The <strong className="text-foreground">NYT Strands hints</strong> system relies on understanding how letters connect on the grid. Successful players develop spatial awareness that extends beyond simple word knowledge.
+            Combining <strong className="text-foreground">NYT Strands hints</strong> with spatial scanning turns tough grids into reliable solves. Experienced players look at letter clusters and board geometry alongside the daily clue.
           </p>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            Key strategies for Strands include:
+            Proven tactics to pair with daily <strong className="text-foreground">Strands hints</strong>:
           </p>
           <ul className="mt-3 space-y-2">
             {[
-              ["Adjacent letter scanning:", "Words form by connecting horizontally, vertically, and diagonally adjacent cells"],
-              ["Theme interpretation:", "The clue often has a double meaning — think broadly about what words could fit"],
-              ["Board coverage:", "Every letter on the board belongs to exactly one word — use this to eliminate possibilities"],
-              ["Spangram awareness:", "The Spangram always spans from one side of the board to the other"],
+              ["Diagonal path scanning:", "Hidden words twist horizontally, vertically, and diagonally, often doubling back through corners."],
+              ["Lateral clue reading:", "Short or quoted prompts almost always hide double meanings rather than literal definitions."],
+              ["Process of elimination:", "Every tile belongs to exactly one answer — locking one area sharply narrows the remaining letters."],
+              ["Edge-to-edge Spangram hunt:", "Because the Spangram touches opposite sides, confirming it splits the grid into smaller zones."],
             ].map(([title, desc]) => (
               <li key={title} className="flex items-start gap-2 text-sm text-muted-foreground">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
@@ -674,56 +674,53 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
           </ul>
 
           <h3 className="mt-8 font-heading text-lg font-semibold text-foreground">
-            Daily Puzzle Strategy and Strands Hint Today
+            Daily Puzzle Routine &amp; Strands Hint Today
           </h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            Finding the right <strong className="text-foreground">Strands hint today</strong> requires a systematic approach. Start by reading the theme clue carefully — it often contains wordplay or a double meaning that reveals the connection between all theme words.
+            Looking up <strong className="text-foreground">Strands hint today</strong> works best as a structured nudge rather than an instant spoiler. Start with our spoiler-free Step 1 clue, test a few paths on the interactive board above, and only reveal deeper <strong className="text-foreground">Strands hints</strong> if you truly hit a wall.
           </p>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            Advanced players recommend finding the Spangram first, as it reveals the overarching theme and makes the remaining words easier to identify. The Spangram always connects two opposite edges of the board, so look for long words that traverse the grid.
+            Most players find that locking in the Spangram with one gentle <strong className="text-foreground">Strands hint</strong> reveals the entire category and makes every remaining word on the board fall into place.
           </p>
 
           <h3 className="mt-8 font-heading text-lg font-semibold text-foreground">
             What Is the Spangram (Spanogram) in Strands?
           </h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            The <strong className="text-foreground">Spangram</strong> (sometimes misspelled as &ldquo;spanogram&rdquo;) is the most important word in every Strands puzzle. Unlike regular theme words, the Spangram spans the entire board from one edge to the opposite edge — left to right, top to bottom, or diagonally across the grid.
+            The <strong className="text-foreground">Spangram</strong> (often searched as &ldquo;spanogram&rdquo;) is the centerpiece of every puzzle. Unlike regular board words, it stretches edge to edge — left to right, top to bottom, or diagonally across the grid.
           </p>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            The Spangram always relates to the overarching theme and is highlighted in gold when found. Finding it early is a powerful strategy because it reveals the theme connection, making the remaining words much easier to identify. Look for long words (typically 7-10 letters) that could physically stretch across the 6-column or 8-row grid.
-          </p>
-
-          <h3 className="mt-8 font-heading text-lg font-semibold text-foreground">
-            Strands Answers: How to Find Past Puzzle Solutions
-          </h3>
-          <p className="mt-3 leading-relaxed text-muted-foreground">
-            Looking for <strong className="text-foreground">Strands answers</strong> from previous days? Our archive contains every past NYT Strands puzzle with complete solutions — including all theme words, the Spangram, and the theme clue. Each puzzle page shows the full 6x8 grid with highlighted word positions so you can see exactly how the answers fit together.
-          </p>
-          <p className="mt-3 leading-relaxed text-muted-foreground">
-            Reviewing past <strong className="text-foreground">Strands answers</strong> is one of the best ways to improve. You&apos;ll start noticing patterns in how themes are structured, where Spangrams typically run across the board, and which types of words the puzzle creators favor. Browse the archive by date to study past puzzles at your own pace.
+            Highlighted in gold once solved, the Spangram summarizes the exact category behind the daily clue. That is why our first <strong className="text-foreground">Strands hints</strong> always focus on the Spangram&apos;s length and starting edge.
           </p>
 
           <h3 className="mt-8 font-heading text-lg font-semibold text-foreground">
-            How Many Hints Do You Get in Strands?
+            Strands Answers &amp; Free Past Archive
           </h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            In the official NYT Strands game, hints are earned — not given freely. Every time you find a valid English word on the grid that isn&apos;t a theme word, you earn progress toward a hint. After finding three non-theme words, you receive one hint that highlights a single cell on the board, showing you one letter of a theme word.
+            Looking for <strong className="text-foreground">Strands answers</strong> from earlier dates? Our free playable archive holds every past NYT Strands board with full solutions, interactive drag-to-connect gameplay, and progressive <strong className="text-foreground">NYT Strands hints</strong> organized by month.
           </p>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            There&apos;s no limit to how many hints you can earn in a single puzzle, but each one requires finding three more non-theme words. On StrandsHint, we take a different approach: we provide up to five progressive <strong className="text-foreground">hint levels</strong> for each puzzle, ranging from vague thematic nudges to specific letter reveals to full answers — so you control exactly how much help you get.
+            Replaying past boards with optional clues is one of the fastest ways to spot recurring constructor styles, tricky Spangram angles, and classic wordplay prompts.
           </p>
 
           <h3 className="mt-8 font-heading text-lg font-semibold text-foreground">
-            Getting Started: Your First Steps
+            How Many Strands Hints Do You Get?
           </h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            Begin your puzzle-solving journey with today&apos;s Strands puzzle. Start by reading the theme clue, scanning the grid for obvious words, and working toward the Spangram. Remember, every expert puzzle solver started with simple <strong className="text-foreground">Strands hint</strong> strategies before developing advanced techniques.
+            In the official game, in-game clues are earned rather than given outright. Every three valid non-theme words you trace fill the hint meter, unlocking one highlight on the grid for a remaining word.
           </p>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            Join our community of puzzle enthusiasts and share your progress. Whether you&apos;re seeking today&apos;s <strong className="text-foreground">Strands hint</strong> or celebrating finding the Spangram on your first try, you&apos;ll find support and encouragement here.
+            On StrandsHint, you get both: an interactive board with the built-in 3-word hint meter, plus six spoiler-safe <strong className="text-foreground">Strands hints</strong> tiers — from gentle Spangram nudges to letter reveals and full answers.
+          </p>
+
+          <h3 className="mt-8 font-heading text-lg font-semibold text-foreground">
+            Getting Started with Today&apos;s Strands Hints
+          </h3>
+          <p className="mt-3 leading-relaxed text-muted-foreground">
+            Jump into today&apos;s interactive grid above, keep our progressive clues open alongside it, and work outward from the Spangram. Even seasoned solvers rely on an occasional <strong className="text-foreground">Strands hint</strong> when a clever pun disguises the final word.
           </p>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            Ready to challenge yourself? Start with today&apos;s puzzle and discover how strategic thinking and the right hints can transform your solving experience. Welcome to the world of Strands, letter grids, and the satisfaction of puzzle mastery!
+            Bookmark StrandsHint for reliable daily <strong className="text-foreground">NYT Strands hints</strong>, spoiler-free answers, and hundreds of free playable archive puzzles whenever you want another round.
           </p>
         </div>
       </section>
@@ -732,17 +729,17 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
       <section className="py-16 bg-primary">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <h2 className="font-heading text-2xl font-bold text-primary-foreground sm:text-3xl">
-            Ready to Solve Today&apos;s Puzzle?
+            Need Today&apos;s Strands Hints?
           </h2>
           <p className="mt-3 text-primary-foreground/80">
-            Get progressive hints without spoiling the fun. Start with a gentle nudge and reveal more only when you need it.
+            Open today&apos;s full NYT Strands hints, Spangram breakdown, and strategy tips — reveal one clue at a time without spoiling the solve.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/strands-hint-today"
               className="inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-primary shadow-lg transition-all hover:bg-white/90"
             >
-              Get Today&apos;s Hints
+              Get Today&apos;s Strands Hints
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
