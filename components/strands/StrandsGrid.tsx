@@ -43,6 +43,8 @@ interface StrandsGridProps {
   showAnswers?: boolean;
   /** Enable playable board + reveal-mode toggle */
   interactive?: boolean;
+  /** Use fixed dark slate palette (for the dark homepage section) */
+  onDark?: boolean;
 }
 
 type Coord = [number, number];
@@ -108,6 +110,7 @@ export function StrandsGrid({
   puzzle,
   showAnswers = false,
   interactive = false,
+  onDark = false,
 }: StrandsGridProps) {
   const numRows = puzzle.startingBoard.length || 8;
   const numCols = puzzle.startingBoard[0]?.length || 6;
@@ -592,7 +595,11 @@ export function StrandsGrid({
           <div
             role="tablist"
             aria-label="Board mode"
-            className="inline-flex rounded-xl border border-border/60 bg-muted/60 p-1 text-xs font-semibold"
+            className={`inline-flex rounded-xl border p-1 text-xs font-semibold ${
+              onDark
+                ? "border-slate-700 bg-slate-800/80"
+                : "border-border/60 bg-muted/60"
+            }`}
           >
             <button
               type="button"
@@ -602,7 +609,9 @@ export function StrandsGrid({
               className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 transition-all ${
                 mode === "play"
                   ? "bg-primary text-primary-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
+                  : onDark
+                    ? "text-slate-300 hover:text-white"
+                    : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <Gamepad2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -619,7 +628,9 @@ export function StrandsGrid({
               className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 transition-all ${
                 mode === "reveal"
                   ? "bg-primary text-primary-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
+                  : onDark
+                    ? "text-slate-300 hover:text-white"
+                    : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
@@ -654,7 +665,7 @@ export function StrandsGrid({
               {feedback.text}
             </span>
           ) : (
-            <span className="text-xs text-muted-foreground">
+            <span className={`text-xs ${onDark ? "text-slate-400" : "text-muted-foreground"}`}>
               {isCompleted
                 ? "All words found — puzzle complete!"
                 : "Drag or tap adjacent letters to form words"}
@@ -699,7 +710,9 @@ export function StrandsGrid({
               const key = coordKey(rowIdx, colIdx);
               const cell = cellMap[key];
 
-              let tileClass = "bg-strands-grid text-foreground";
+              let tileClass = onDark
+                ? "bg-slate-800/90 text-slate-100 border border-slate-700/70"
+                : "bg-strands-grid text-foreground";
 
               if (showAnswers) {
                 if (cell?.type === "spangram") {
@@ -726,11 +739,13 @@ export function StrandsGrid({
                 } else if (isSelected) {
                   tileClass = "bg-slate-500 text-white scale-105 ring-2 ring-primary shadow-md";
                 } else if (isHinted) {
-                  tileClass =
-                    "bg-strands-grid text-foreground ring-2 ring-dashed ring-amber-400 animate-pulse";
+                  tileClass = onDark
+                    ? "bg-slate-800 text-amber-200 ring-2 ring-dashed ring-amber-400 animate-pulse"
+                    : "bg-strands-grid text-foreground ring-2 ring-dashed ring-amber-400 animate-pulse";
                 } else {
-                  tileClass =
-                    "bg-strands-grid text-foreground hover:bg-primary/15 cursor-pointer";
+                  tileClass = onDark
+                    ? "bg-slate-800/90 text-slate-100 border border-slate-700/70 hover:bg-slate-700 cursor-pointer"
+                    : "bg-strands-grid text-foreground hover:bg-primary/15 cursor-pointer";
                 }
               }
 
@@ -789,9 +804,15 @@ export function StrandsGrid({
           )}
 
           {/* Status row: progress counter + Hint + Reset */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/60 bg-muted/40 px-3.5 py-2.5 text-xs">
+          <div
+            className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs ${
+              onDark
+                ? "border-slate-700/80 bg-slate-800/70"
+                : "border-border/60 bg-muted/40"
+            }`}
+          >
             <div className="flex items-center gap-2">
-              <span className="font-semibold text-foreground">
+              <span className={`font-semibold ${onDark ? "text-slate-100" : "text-foreground"}`}>
                 {hydrated ? foundThemeCount : 0} / {totalThemeWords} theme words
               </span>
               {hydrated && spangramFound && (
@@ -891,7 +912,7 @@ export function StrandsGrid({
       {/* Reveal-mode word highlight buttons */}
       {interactive && !showAnswers && mode === "reveal" && (
         <div className="mt-5 space-y-3">
-          <p className="text-center text-xs text-muted-foreground">
+          <p className={`text-center text-xs ${onDark ? "text-slate-400" : "text-muted-foreground"}`}>
             Tap a word to reveal its path on the grid
           </p>
 

@@ -137,33 +137,34 @@ export default async function HomeComponent({ locale }: HomeComponentProps) {
               </div>
             </div>
 
-            {/* Two-column interactive workspace: playable board + clean hint ladder */}
-            <div className="mt-8 grid gap-6 lg:grid-cols-12 items-start">
-              <div className="lg:col-span-6 rounded-2xl border border-slate-700/80 bg-card p-5 sm:p-6 shadow-xl">
-                <StrandsGrid puzzle={latestPuzzle} interactive />
+            {/* Two-column equal-height interactive workspace: playable board + clean hint ladder */}
+            <div className="mt-8 grid gap-6 lg:grid-cols-12 items-stretch">
+              <div className="lg:col-span-6 flex flex-col justify-center rounded-2xl border border-slate-700/90 bg-slate-900/60 p-5 sm:p-6 shadow-xl">
+                <StrandsGrid puzzle={latestPuzzle} interactive onDark />
               </div>
 
-              <div className="lg:col-span-6 rounded-2xl border border-slate-700 bg-slate-900/60 p-5 sm:p-6 shadow-xl">
+              <div className="lg:col-span-6 flex flex-col justify-between rounded-2xl border border-slate-700/90 bg-slate-900/60 p-5 sm:p-6 shadow-xl">
                 <StrandsHintLadder puzzle={latestPuzzle} variant="compact" onDark />
-              </div>
-            </div>
 
-            {/* Yesterday's answer + full hint page links */}
-            <div className="mt-6 flex flex-col items-center gap-2 text-center">
-              <Link
-                href="/strands-hint-today"
-                className="text-sm font-medium text-primary transition-colors hover:text-primary/80"
-              >
-                Open full breakdown, strategy tips &amp; FAQ for puzzle #{latestPuzzle.id} →
-              </Link>
-              {yesterdayPuzzle && (
-                <Link
-                  href={`/strands-hint/${yesterdayPuzzle.printDate}`}
-                  className="text-xs text-slate-400 transition-colors hover:text-slate-200"
-                >
-                  Missed yesterday? Play puzzle #{yesterdayPuzzle.id} free or view answers →
-                </Link>
-              )}
+                <div className="mt-6 pt-4 border-t border-slate-700/70 flex flex-col gap-2">
+                  <Link
+                    href="/strands-hint-today"
+                    className="inline-flex items-center justify-between rounded-xl border border-slate-700/80 bg-slate-800/70 px-4 py-2.5 text-xs font-semibold text-primary transition-colors hover:border-primary/40 hover:bg-slate-800"
+                  >
+                    <span>Full breakdown, strategy tips &amp; FAQ for #{latestPuzzle.id}</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                  </Link>
+                  {yesterdayPuzzle && (
+                    <Link
+                      href={`/strands-hint/${yesterdayPuzzle.printDate}`}
+                      className="inline-flex items-center justify-between rounded-xl border border-slate-700/60 bg-slate-800/40 px-4 py-2 text-xs text-slate-300 transition-colors hover:border-slate-600 hover:text-white"
+                    >
+                      <span>Missed yesterday? Play puzzle #{yesterdayPuzzle.id} free</span>
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                    </Link>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </section>
