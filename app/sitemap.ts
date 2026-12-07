@@ -66,6 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/strands-hint-yesterday', freq: 'daily', priority: 0.85, lastModified: strandsLastMod },
     { path: '/strands-statistics', freq: 'weekly', priority: 0.75, lastModified: strandsLastMod },
     { path: '/connections-hint-today', freq: 'daily', priority: 0.85, lastModified: connectionsLastMod },
+    { path: '/connections-unlimited', freq: 'daily', priority: 0.9, lastModified: connectionsLastMod },
     { path: '/connections-hint', freq: 'daily', priority: 0.75, lastModified: connectionsLastMod },
     { path: '/wordle-hint-today', freq: 'daily', priority: 0.85, lastModified: wordleLastMod },
     { path: '/wordle-hint', freq: 'daily', priority: 0.75, lastModified: wordleLastMod },

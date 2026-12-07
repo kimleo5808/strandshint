@@ -465,6 +465,7 @@ export default async function ConnectionsHintTodayPage({ params }: { params: Par
                 </h3>
                 <nav className="space-y-1">
                   {[
+                    { href: '/connections-unlimited', label: 'Play Connections Unlimited', icon: Grid3X3 },
                     { href: '/connections-hint', label: 'Full Archive', icon: BookOpen },
                     { href: '/how-to-play-connections', label: 'How to Play', icon: Target },
                     { href: '/strands-hint-today', label: "Today's Strands", icon: Grid3X3 },

@@ -34,12 +34,20 @@
         "name": "Connections",
         "links": [
           {
+            "name": "Connections Unlimited",
+            "href": "/connections-unlimited"
+          },
+          {
             "name": "Today's Hints",
             "href": "/connections-hint-today"
           },
           {
             "name": "Full Archive",
             "href": "/connections-hint"
+          },
+          {
+            "name": "Purple Group Guide",
+            "href": "/connections-purple-group"
           },
           {
             "name": "How to Play",
