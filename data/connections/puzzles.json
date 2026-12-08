@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-07T09:52:08.574Z",
+  "lastUpdated": "2026-12-08T11:53:05.749Z",
   "puzzles": [
     {
       "id": 928,
@@ -33150,6 +33150,101 @@
             {
               "content": "UMA",
               "position": 12
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1391,
+      "printDate": "2026-12-08",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "EXTEND WITH EFFORT",
+          "cards": [
+            {
+              "content": "CRANE",
+              "position": 0
+            },
+            {
+              "content": "REACH",
+              "position": 9
+            },
+            {
+              "content": "STRAIN",
+              "position": 6
+            },
+            {
+              "content": "STRETCH",
+              "position": 14
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "THINGS WITH NUMBERED BUTTONS",
+          "cards": [
+            {
+              "content": "ATM",
+              "position": 12
+            },
+            {
+              "content": "CALCULATOR",
+              "position": 2
+            },
+            {
+              "content": "ELEVATOR",
+              "position": 5
+            },
+            {
+              "content": "TELEPHONE",
+              "position": 11
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "COFFEE-MAKING VERBS",
+          "cards": [
+            {
+              "content": "BREW",
+              "position": 13
+            },
+            {
+              "content": "GRIND",
+              "position": 4
+            },
+            {
+              "content": "MEASURE",
+              "position": 8
+            },
+            {
+              "content": "POUR",
+              "position": 15
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "STARTING WITH TABLEWARE",
+          "cards": [
+            {
+              "content": "CUPID",
+              "position": 1
+            },
+            {
+              "content": "FORKLIFT",
+              "position": 7
+            },
+            {
+              "content": "PLATEAU",
+              "position": 3
+            },
+            {
+              "content": "SPOONERISM",
+              "position": 10
             }
           ],
           "difficulty": 0
