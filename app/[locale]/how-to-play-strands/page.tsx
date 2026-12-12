@@ -29,7 +29,7 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "HowToPlay",
-    title: "How to Play Strands — Complete NYT Strands Rules & Strategy Guide",
+    title: "How to Play NYT Strands — Rules & Spangram Guide",
     description:
       "Learn how to play Strands step by step: 6×8 letter grid rules, Spangram tactics, earning in-game hints, common mistakes to avoid, and daily winning strategies.",
     keywords: [
@@ -243,7 +243,7 @@ export default async function HowToPlayPage({ params }: { params: Params }) {
             How to Play Strands — Rules, Spangram &amp; Strategies
           </h1>
           <p className="mt-2 text-muted-foreground leading-relaxed">
-            Everything you need to learn <strong className="text-foreground">how to play Strands</strong>{" "}
+            Everything you need to learn how to play Strands{" "}
             from your very first 6×8 grid: official rules, how the Spangram works, earning in-game
             hints, common traps to avoid, and proven daily solving habits.
           </p>
@@ -260,13 +260,13 @@ export default async function HowToPlayPage({ params }: { params: Params }) {
           <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>
               NYT Strands is a daily word-search puzzle from The New York Times Games suite. If you
-              are learning <strong className="text-foreground">how to play Strands</strong> for the
+              are learning how to play Strands for the
               first time, the premise is refreshingly simple: each day gives you a{" "}
               <strong className="text-foreground">6×8 grid of 48 letters</strong> paired with a
               short clue at the top of the screen.
             </p>
             <p>
-              Your goal when you <strong className="text-foreground">play Strands</strong> is to
+              Your goal when you play Strands is to
               uncover every hidden category word on the board plus one special word called the{" "}
               <strong className="text-foreground">Spangram</strong>. Unlike classic word searches
               packed with random filler letters, every single letter on a Strands board belongs to
@@ -289,7 +289,7 @@ export default async function HowToPlayPage({ params }: { params: Params }) {
             3 Core Elements You Must Know to Play Strands
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Mastering <strong className="text-foreground">how to play Strands</strong> comes down to
+            Mastering how to play Strands comes down to
             understanding how blue words, the gold Spangram, and the hint meter work together:
           </p>
           <div className="mt-5 grid gap-4">
@@ -320,7 +320,7 @@ export default async function HowToPlayPage({ params }: { params: Params }) {
             How to Play Strands Step by Step (First-Time Walkthrough)
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Follow these six steps next time you <strong className="text-foreground">play Strands</strong>{" "}
+            Follow these six steps next time you play Strands{" "}
             to build a consistent, frustration-free solving routine:
           </p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -347,7 +347,7 @@ export default async function HowToPlayPage({ params }: { params: Params }) {
           </h2>
           <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>
-              Whether you <strong className="text-foreground">play Strands</strong> on a phone or a
+              Whether you play Strands on a phone or a
               desktop browser, you have two ways to enter a word: drag continuously across touching
               letters and release, or click/tap each tile sequentially and tap the final letter a
               second time to lock it in. If you mis-tap, drag back onto the previous tile to undo
@@ -365,7 +365,7 @@ export default async function HowToPlayPage({ params }: { params: Params }) {
             </p>
             <p>
               Knowing when to spend a hint is an underrated skill in{" "}
-              <strong className="text-foreground">how to play Strands</strong>. Pressing Hint once
+              how to play Strands. Pressing Hint once
               draws dashed rings around every letter of one unsolved category word so you still get
               the satisfaction of unscrambling it yourself. Pressing Hint a second time while that
               word is still ringed reveals the exact path order from start to finish.
@@ -441,7 +441,7 @@ export default async function HowToPlayPage({ params }: { params: Params }) {
             found the Spangram (earlier means you cracked the board quickly!), and each{" "}
             <strong className="text-foreground">💡 lightbulb</strong> records an in-game hint used.
             Aiming for a zero-💡 grid with 🟡 near the first row is the favorite daily challenge
-            among players who <strong className="text-foreground">play Strands</strong> regularly.
+            among players who play Strands regularly.
           </p>
         </section>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import type { StrandsPuzzle } from "@/types/strands";
+import { track } from "@/lib/track";
 import {
   buildShareText,
   clearPuzzleProgress,
@@ -266,6 +267,17 @@ export function StrandsGrid({
           updatedAt: new Date().toISOString(),
         };
         persistProgress(next);
+        track("strands_board_word_found", {
+          puzzle_id: puzzle.id,
+          word_type: "spangram",
+          found_count: nextFound.length,
+        });
+        if (nextCompleted) {
+          track("strands_board_completed", {
+            puzzle_id: puzzle.id,
+            hints_used: next.hintsUsed,
+          });
+        }
         if (activeHintWord === puzzle.spangram) setActiveHintWord(null);
         flashFeedback({
           text: nextCompleted
@@ -291,6 +303,17 @@ export function StrandsGrid({
           updatedAt: new Date().toISOString(),
         };
         persistProgress(next);
+        track("strands_board_word_found", {
+          puzzle_id: puzzle.id,
+          word_type: "theme",
+          found_count: nextFound.length,
+        });
+        if (nextCompleted) {
+          track("strands_board_completed", {
+            puzzle_id: puzzle.id,
+            hints_used: next.hintsUsed,
+          });
+        }
         if (activeHintWord === matchedTheme) setActiveHintWord(null);
         flashFeedback({
           text: nextCompleted
@@ -343,6 +366,7 @@ export function StrandsGrid({
       foundSet,
       persistProgress,
       progress,
+      puzzle.id,
       puzzle.spangram,
       puzzle.startingBoard,
       puzzle.themeWords,

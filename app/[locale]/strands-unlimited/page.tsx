@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale } = await params
   return constructMetadata({
     page: 'StrandsUnlimited',
-    title: 'Strands Unlimited NYT — Play Free Endless 6×8 Word Grids',
+    title: 'Strands Unlimited NYT — Free Endless 6×8 Puzzles',
     description:
       'Play Strands Unlimited NYT free online with 390+ archived 6×8 letter grids. Drag or tap to uncover theme words and the golden Spangram with spoiler-free hints.',
     keywords: [
@@ -151,7 +151,7 @@ export default async function StrandsUnlimitedPage({ params }: { params: Params 
               Strands Unlimited NYT — Free Endless 6×8 Word Search
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Play <strong className="text-foreground">Strands Unlimited NYT</strong> online across{' '}
+              Play Strands Unlimited NYT online across{' '}
               {totalCount}+ archived 6×8 grids — drag, swipe, or tap to trace blue theme words and
               the golden Spangram with spoiler-free hints.
             </p>
@@ -178,12 +178,12 @@ export default async function StrandsUnlimitedPage({ params }: { params: Params 
 
             <div className="space-y-3 text-sm sm:text-base leading-relaxed text-muted-foreground max-w-3xl">
               <p>
-                <strong className="text-foreground">Strands Unlimited NYT</strong> on StrandsHint is
+                Strands Unlimited NYT on StrandsHint is
                 a free, endless 6×8 themed word-search hub built for players who finish one daily
                 board and immediately want more. Every grid packs 48 letters with zero wasted tiles.
               </p>
               <p>
-                Instead of waiting until midnight, <strong className="text-foreground">Strands Unlimited</strong>{' '}
+                Instead of waiting until midnight, Strands Unlimited{' '}
                 lets you jump across {totalCount}+ archived grids on demand — complete with golden
                 Spangram paths, a 3-word hint meter, and synced browser progress.
               </p>
@@ -233,7 +233,7 @@ export default async function StrandsUnlimitedPage({ params }: { params: Params 
             </h2>
             <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
               New to unlimited Strands or sharpening your speed on past boards? Follow these four
-              quick steps to clear every <strong className="text-foreground">Strands Unlimited NYT</strong>{' '}
+              quick steps to clear every Strands Unlimited NYT{' '}
               grid cleanly.
             </p>
 
@@ -298,7 +298,7 @@ export default async function StrandsUnlimitedPage({ params }: { params: Params 
             </div>
             <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
               Finding the golden Spangram early is the single biggest speed hack in{' '}
-              <strong className="text-foreground">Strands Unlimited</strong>. Because no theme word
+              Strands Unlimited. Because no theme word
               can cross it, cracking that one golden path cuts the puzzle in half.
             </p>
 
@@ -341,7 +341,7 @@ export default async function StrandsUnlimitedPage({ params }: { params: Params 
                     One-Word vs. Two-Word Spangrams
                   </h3>
                   <p className="text-xs leading-relaxed text-muted-foreground mb-2">
-                    Many <strong className="text-foreground">Strands Unlimited NYT</strong> grids
+                    Many Strands Unlimited NYT grids
                     hide a two-word phrase joined without spaces — like ICECREAM or MOVIEGENRES.
                   </p>
                   <h4 className="font-heading text-[11px] font-bold uppercase tracking-wide text-sky-700 dark:text-sky-400">
@@ -359,7 +359,7 @@ export default async function StrandsUnlimitedPage({ params }: { params: Params 
                   </h3>
                   <p className="text-xs leading-relaxed text-muted-foreground">
                     Players often type &ldquo;spanogram&rdquo; or &ldquo;spanagram&rdquo; when
-                    searching for <strong className="text-foreground">Strands Unlimited</strong>{' '}
+                    searching for Strands Unlimited{' '}
                     rules. The official NYT term is Spangram — blending &ldquo;span&rdquo; (across
                     the board) and &ldquo;pangram.&rdquo;
                   </p>
@@ -377,7 +377,7 @@ export default async function StrandsUnlimitedPage({ params }: { params: Params 
               </h2>
             </div>
             <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
-              Experienced <strong className="text-foreground">Strands Unlimited NYT</strong> solvers
+              Experienced Strands Unlimited NYT solvers
               rely on spatial habits rather than staring at the middle of 48 letters. Apply these
               four tactics on your very next grid.
             </p>
@@ -444,7 +444,7 @@ export default async function StrandsUnlimitedPage({ params }: { params: Params 
               Strands Unlimited NYT vs. Official Daily Strands vs. Archive
             </h2>
             <p className="text-sm text-muted-foreground mb-5 max-w-3xl">
-              Compare how <strong className="text-foreground">Strands Unlimited NYT</strong> on
+              Compare how Strands Unlimited NYT on
               StrandsHint stacks up against the single daily NYT grid and our full calendar archive.
             </p>
 
@@ -497,7 +497,7 @@ export default async function StrandsUnlimitedPage({ params }: { params: Params 
                   Who Strands Unlimited Is Best For
                 </h3>
                 <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
-                  Play <strong className="text-foreground">Strands Unlimited NYT</strong> when one
+                  Play Strands Unlimited NYT when one
                   daily 6×8 grid finishes too fast, when you want to catch up on Strands old games
                   without a subscription, or when you want to drill long Spangrams continuously.
                 </p>
@@ -529,7 +529,7 @@ export default async function StrandsUnlimitedPage({ params }: { params: Params 
             </h2>
             <p className="text-sm text-muted-foreground mb-5">
               Straightforward answers about playing{' '}
-              <strong className="text-foreground">Strands Unlimited NYT</strong> free on
+              Strands Unlimited NYT free on
               StrandsHint.
             </p>
             <div className="divide-y divide-border">
@@ -557,7 +557,7 @@ export default async function StrandsUnlimitedPage({ params }: { params: Params 
               Keep Exploring Daily NYT Word Puzzles
             </h2>
             <p className="text-sm text-muted-foreground">
-              Finished a streak on <strong className="text-foreground">Strands Unlimited</strong>?
+              Finished a streak on Strands Unlimited?
               Jump into today&apos;s live hints, browse past months, or try unlimited 4×4
               Connections.
             </p>
@@ -608,7 +608,7 @@ export default async function StrandsUnlimitedPage({ params }: { params: Params 
                 </h3>
                 <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
                   Review every rule of the 6×8 board or explore Spangram trends before your next{' '}
-                  <strong className="text-foreground">Strands Unlimited NYT</strong> session.
+                  Strands Unlimited NYT session.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2.5">

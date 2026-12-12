@@ -63,7 +63,7 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Daily",
-    title: `Strands #${puzzle.id} (${shortDate}) — Play, Hints & Answer`,
+    title: `Strands #${puzzle.id} (${shortDate}) — Hints & Answer`,
     description: `Play NYT Strands #${puzzle.id} (${formattedDate}) free or use spoiler-free progressive hints for "${puzzle.clue}". Includes Spangram clues, theme words, and full solution.`,
     keywords: [
       `strands hint ${date}`,

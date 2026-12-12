@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale } = await params
   return constructMetadata({
     page: 'ConnectionsUnlimited',
-    title: 'NYT Connections Unlimited — Play Free Endless Word Puzzles',
+    title: 'NYT Connections Unlimited — Free Endless Puzzles',
     description:
       'Play NYT Connections Unlimited free online with 348+ archived 4×4 boards. Switch between Classic 4-mistake mode and unlimited guesses, with built-in spoiler-free hints.',
     keywords: [
@@ -196,7 +196,7 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
                   NYT Connections Unlimited — Free Endless 4×4 Word Game
                 </h1>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Play <strong className="text-foreground">NYT Connections Unlimited</strong> online
+                  Play NYT Connections Unlimited online
                   with {totalCount}+ archived grids, Classic 4-mistake or Relaxed unlimited-guess
                   modes, and spoiler-free hints on demand.
                 </p>
@@ -225,13 +225,13 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
 
             <div className="space-y-3 text-sm sm:text-base leading-relaxed text-muted-foreground max-w-3xl">
               <p>
-                <strong className="text-foreground">NYT Connections Unlimited</strong> on
+                NYT Connections Unlimited on
                 StrandsHint is a free, browser-based endless version of the classic 4×4
                 word-grouping challenge. Instead of stopping after one daily board, you can jump
                 straight into {totalCount}+ curated grids back to back.
               </p>
               <p>
-                Every <strong className="text-foreground">Connections Unlimited</strong> round
+                Every Connections Unlimited round
                 presents 16 tiles hiding four groups of four linked by meaning, trivia, or wordplay.
                 You choose whether to test your streak under official rules or slow down in Relaxed
                 practice mode.
@@ -282,7 +282,7 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
             </h2>
             <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
               New to unlimited Connections or warming up before today&apos;s official board? Follow
-              these four steps to clear your first <strong className="text-foreground">NYT Connections Unlimited</strong>{' '}
+              these four steps to clear your first NYT Connections Unlimited{' '}
               grid cleanly.
             </p>
 
@@ -349,7 +349,7 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
               </h2>
             </div>
             <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
-              Every <strong className="text-foreground">NYT Connections Unlimited</strong> puzzle
+              Every NYT Connections Unlimited puzzle
               ranks its four categories from most direct (Yellow) to trickiest wordplay (Purple).
               Learning each tier&apos;s signature pattern turns guesswork into clean deduction.
             </p>
@@ -408,7 +408,7 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
               </h2>
             </div>
             <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
-              High-streak <strong className="text-foreground">NYT Connections Unlimited</strong>{' '}
+              High-streak NYT Connections Unlimited{' '}
               players rarely fail on vocabulary — they fail on planted crossovers. Master these
               proven habits to protect all four mistake bubbles.
             </p>
@@ -440,7 +440,7 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
                   </h4>
                   <p className="text-xs leading-relaxed text-muted-foreground">
                     Whenever five words compete for four slots in{' '}
-                    <strong className="text-foreground">Connections Unlimited</strong>, leave that
+                    Connections Unlimited, leave that
                     group untouched. Solve one clean unrelated quartet first so the fifth decoy
                     slides into its true Purple or Blue home.
                   </p>
@@ -499,7 +499,7 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
               Connections Unlimited vs. Daily NYT Connections vs. Archive
             </h2>
             <p className="text-sm text-muted-foreground mb-5 max-w-3xl">
-              Not sure whether to play <strong className="text-foreground">Connections Unlimited</strong>,
+              Not sure whether to play Connections Unlimited,
               check today&apos;s daily hints, or browse specific dates? Compare how each option on
               StrandsHint works side by side.
             </p>
@@ -553,7 +553,7 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
                   Who Connections Unlimited Is Best For
                 </h3>
                 <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
-                  Choose <strong className="text-foreground">Connections Unlimited</strong> if one
+                  Choose Connections Unlimited if one
                   daily NYT board is never enough, if you want a stress-free NYT Connections
                   Unlimited gym to practice Purple wordplay, or if you want to binge past boards
                   with automatic streak tracking.
@@ -586,7 +586,7 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
             </h2>
             <p className="text-sm text-muted-foreground mb-5">
               Quick answers to the most common questions about playing{' '}
-              <strong className="text-foreground">NYT Connections Unlimited</strong> on StrandsHint.
+              NYT Connections Unlimited on StrandsHint.
             </p>
             <div className="divide-y divide-border">
               {FAQ_ITEMS.map((item) => (
@@ -613,7 +613,7 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
               Keep Your Daily Word Streak Going
             </h2>
             <p className="text-sm text-muted-foreground">
-              Finished a run on <strong className="text-foreground">Connections Unlimited</strong>?
+              Finished a run on Connections Unlimited?
               Pair your unlimited Connections practice with our daily hint hubs and wordplay guides.
             </p>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -663,7 +663,7 @@ export default async function ConnectionsUnlimitedPage({ params }: { params: Par
                 </h3>
                 <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
                   Explore every month of past NYT Connections puzzles or review the complete 4×4
-                  rules before your next <strong className="text-foreground">Connections Unlimited</strong>{' '}
+                  rules before your next Connections Unlimited{' '}
                   session.
                 </p>
               </div>

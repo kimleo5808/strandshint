@@ -36,12 +36,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params
   const puzzle = await getLatestConnections()
-  const shortDate = puzzle ? dayjs(puzzle.printDate).format('MMM D, YYYY') : 'Today'
+  const shortDate = puzzle ? dayjs(puzzle.printDate).format('MMM D') : 'Today'
+  const fullDate = puzzle ? dayjs(puzzle.printDate).format('MMM D, YYYY') : 'Today'
   const title = puzzle
-    ? `Connections Hint Today (${shortDate}, #${puzzle.id}) — All 4 Groups`
-    : "Connections Hint Today — NYT Puzzle Hints & Answers"
+    ? `Connections Hint Today (${shortDate}, #${puzzle.id})`
+    : "Connections Hint Today — NYT Hints & Answers"
   const description = puzzle
-    ? `Need a Connections hint today? Get spoiler-free progressive clues and answers for NYT Connections #${puzzle.id} (${shortDate}) across Yellow, Green, Blue, and Purple groups.`
+    ? `Need a Connections hint today? Get spoiler-free progressive clues and answers for NYT Connections #${puzzle.id} (${fullDate}) across Yellow, Green, Blue, and Purple groups.`
     : "Get a spoiler-free Connections hint today for NYT Connections — progressive clues for Yellow, Green, Blue, and Purple groups."
 
   return constructMetadata({
@@ -145,7 +146,7 @@ export default async function ConnectionsHintTodayPage({ params }: { params: Par
           </h1>
           <p className="mt-2 text-sm sm:text-base text-muted-foreground max-w-3xl">
             Play today&apos;s 4×4 board right here or unlock a spoiler-free{' '}
-            <strong className="text-foreground">Connections hint today</strong> one step at a time
+            Connections hint today one step at a time
             across Yellow, Green, Blue, and Purple groups.
           </p>
         </header>
@@ -220,7 +221,7 @@ export default async function ConnectionsHintTodayPage({ params }: { params: Par
                 </h2>
                 <p className="text-sm text-muted-foreground mb-4">
                   Board-specific advice built from today&apos;s 16 cards — pair these notes with
-                  our <strong className="text-foreground">Connections hint today</strong> ladder
+                  our Connections hint today ladder
                   above to protect your four mistakes:
                 </p>
                 <ul className="space-y-3 text-sm text-muted-foreground">
@@ -241,7 +242,7 @@ export default async function ConnectionsHintTodayPage({ params }: { params: Par
                   </h2>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     Because NYT Connections only gives you four mistakes, the smartest way to use a{' '}
-                    <strong className="text-foreground">Connections hint today</strong> is to clear
+                    Connections hint today is to clear
                     one safe quartet at a time before touching ambiguous cards. Follow this quick
                     four-step routine on puzzle #{puzzle.id} ({formattedDate}):
                   </p>
@@ -280,7 +281,7 @@ export default async function ConnectionsHintTodayPage({ params }: { params: Par
                     Understanding Today&apos;s Four Color Tiers
                   </h3>
                   <p>
-                    Every <strong className="text-foreground">Connections hint today</strong> is
+                    Every Connections hint today is
                     color-coded to match the official NYT difficulty ladder:{' '}
                     <strong className="text-foreground">Yellow</strong> groups rely on direct
                     synonyms or everyday categories;{' '}
@@ -310,7 +311,7 @@ export default async function ConnectionsHintTodayPage({ params }: { params: Par
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     Even experienced solvers lose streaks to clever traps planted on the 4×4 grid.
                     Before spending your second mistake on puzzle #{puzzle.id}, run through these
-                    four checks alongside your <strong className="text-foreground">Connections hint today</strong>:
+                    four checks alongside your Connections hint today:
                   </p>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -348,7 +349,7 @@ export default async function ConnectionsHintTodayPage({ params }: { params: Par
                   >
                     How to Play Connections Guide
                   </Link>
-                  , or revisit this <strong className="text-foreground">Connections hint today</strong>{' '}
+                  , or revisit this Connections hint today{' '}
                   page every morning for fresh spoiler-free clues.
                 </p>
               </section>
@@ -360,11 +361,11 @@ export default async function ConnectionsHintTodayPage({ params }: { params: Par
                 </h2>
                 <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
                   <p>
-                    Our <strong className="text-foreground">Connections hint today</strong> page is
+                    Our Connections hint today page is
                     built for players who want a clean, spoiler-controlled nudge rather than a wall
                     of pop-up ads or accidental spoilers. Each puzzle updates automatically shortly
                     after midnight Eastern Time so your{' '}
-                    <strong className="text-foreground">Connections hint today</strong> is always
+                    Connections hint today is always
                     in sync with the live NYT Games board.
                   </p>
                   <p>

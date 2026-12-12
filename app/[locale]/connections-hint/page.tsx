@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
   return constructMetadata({
     page: 'ConnectionsArchive',
-    title: `NYT Connections Archive — ${count || 'Past'} Hints & Answers by Date`,
+    title: `NYT Connections Archive — ${count || 'Past'} Hints & Answers`,
     description: `Browse our free NYT Connections archive covering ${count || 'hundreds of'} past puzzles. View spoiler-free category hints, Purple group patterns, and complete answers by date.`,
     keywords: [
       'connections archive',
@@ -129,7 +129,7 @@ export default async function ConnectionsHintArchivePage({ params }: { params: P
             NYT Connections Archive — Past Hints &amp; Answers
           </h1>
           <p className="text-muted-foreground text-base max-w-2xl mb-5">
-            Explore every past daily board in our free <strong className="text-foreground">Connections archive</strong> — complete with spoiler-free hints, Yellow-to-Purple category answers, and strategy notes organized by month.
+            Explore every past daily board in our free Connections archive — complete with spoiler-free hints, Yellow-to-Purple category answers, and strategy notes organized by month.
           </p>
 
           <div className="flex flex-wrap gap-2">
@@ -255,15 +255,15 @@ export default async function ConnectionsHintArchivePage({ params }: { params: P
           <div className="space-y-3 text-sm leading-relaxed text-muted-foreground mb-6">
             <p>
               Whether you missed yesterday&apos;s board or want to review how NYT editors craft
-              deceptive red herrings, our <strong className="text-foreground">Connections archive</strong>{" "}
+              deceptive red herrings, our Connections archive{" "}
               preserves {totalCount}+ daily puzzles in one searchable index. Every date in the{" "}
-              <strong className="text-foreground">Connections archive</strong> pairs progressive
+              Connections archive pairs progressive
               category hints with the complete four-color solution grid.
             </p>
             <p>
-              Regular players use this <strong className="text-foreground">Connections archive</strong>{" "}
+              Regular players use this Connections archive{" "}
               as a training library. Reviewing ten or fifteen past entries from the{" "}
-              <strong className="text-foreground">Connections archive</strong> quickly exposes the
+              Connections archive quickly exposes the
               editorial habits behind Blue trivia categories and Purple wordplay groups — from
               fill-in-the-blank idioms to hidden words and homophones.
             </p>

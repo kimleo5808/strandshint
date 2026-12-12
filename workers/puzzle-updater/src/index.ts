@@ -17,11 +17,18 @@ export interface Env {
   PUZZLE_DATA: KVNamespace;
   /** Optional secret token to protect POST /trigger (set via `wrangler secret put TRIGGER_SECRET`) */
   TRIGGER_SECRET?: string;
+  /** Optional override for the IndexNow key hosted at https://strandshint.app/<key>.txt */
+  INDEXNOW_KEY?: string;
 }
 
 /* ------------------------------------------------------------------ */
 /*  Constants                                                          */
 /* ------------------------------------------------------------------ */
+
+const SITE_HOST = "strandshint.app";
+const SITE_URL = `https://${SITE_HOST}`;
+const DEFAULT_INDEXNOW_KEY = "e4f8a92c7b1d4e6f8a3c5d9b2e7f1a4c";
+const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 
 const NYT_STRANDS_API = "https://www.nytimes.com/svc/strands/v2";
 const NYT_CONNECTIONS_API = "https://www.nytimes.com/svc/connections/v2";
@@ -131,6 +138,42 @@ async function sleep(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms));
 }
 
+async function submitIndexNow(
+  urls: string[],
+  env: Env
+): Promise<{ submitted: number; status: number | null }> {
+  const uniqueUrls = Array.from(new Set(urls.filter(Boolean)));
+  if (uniqueUrls.length === 0) return { submitted: 0, status: null };
+
+  const key = (env.INDEXNOW_KEY || DEFAULT_INDEXNOW_KEY).trim();
+  if (!key) return { submitted: 0, status: null };
+
+  try {
+    const resp = await fetch(INDEXNOW_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({
+        host: SITE_HOST,
+        key,
+        keyLocation: `${SITE_URL}/${key}.txt`,
+        urlList: uniqueUrls,
+      }),
+    });
+    console.log(
+      `[indexnow] Submitted ${uniqueUrls.length} URLs → HTTP ${resp.status}`
+    );
+    return { submitted: uniqueUrls.length, status: resp.status };
+  } catch (err) {
+    console.error("[indexnow] Submit failed:", err);
+    return { submitted: 0, status: null };
+  }
+}
+
+interface UpdateResult {
+  added: number;
+  addedDates: string[];
+}
+
 /* ------------------------------------------------------------------ */
 /*  Strands Updater                                                    */
 /* ------------------------------------------------------------------ */
@@ -159,7 +202,7 @@ function normalizeStrands(raw: Record<string, unknown>): StrandsPuzzle | null {
   };
 }
 
-async function updateStrands(kv: KVNamespace, maxBatch = 0): Promise<number> {
+async function updateStrands(kv: KVNamespace, maxBatch = 0): Promise<UpdateResult> {
   // Load existing data from KV
   const existing =
     (await kv.get<DataFile<StrandsPuzzle>>("puzzles:strands", "json")) || {
@@ -174,6 +217,7 @@ async function updateStrands(kv: KVNamespace, maxBatch = 0): Promise<number> {
   if (maxBatch > 0) missingDates = missingDates.slice(0, maxBatch);
 
   let added = 0;
+  const addedDates: string[] = [];
   for (const date of missingDates) {
     const resp = await fetchWithRetry(`${NYT_STRANDS_API}/${date}.json`);
     if (resp) {
@@ -182,6 +226,7 @@ async function updateStrands(kv: KVNamespace, maxBatch = 0): Promise<number> {
       if (puzzle) {
         existing.puzzles.push(puzzle);
         added++;
+        addedDates.push(puzzle.printDate);
       }
     }
     await sleep(RATE_LIMIT_MS);
@@ -195,7 +240,7 @@ async function updateStrands(kv: KVNamespace, maxBatch = 0): Promise<number> {
     await kv.put("puzzles:strands", JSON.stringify(existing));
   }
 
-  return added;
+  return { added, addedDates };
 }
 
 /* ------------------------------------------------------------------ */
@@ -339,6 +384,39 @@ async function updateWordle(kv: KVNamespace, maxBatch = 0): Promise<number> {
 /*  Worker Entry Point                                                 */
 /* ------------------------------------------------------------------ */
 
+function buildIndexNowUrls(
+  strands: UpdateResult,
+  connectionsAdded: number,
+  wordleAdded: number
+): string[] {
+  const urls: string[] = [];
+  if (strands.added > 0) {
+    urls.push(
+      `${SITE_URL}/`,
+      `${SITE_URL}/strands-hint-today`,
+      `${SITE_URL}/strands-hint`,
+      `${SITE_URL}/strands-hint-yesterday`,
+      `${SITE_URL}/strands-statistics`
+    );
+    for (const d of strands.addedDates.slice(-3)) {
+      urls.push(`${SITE_URL}/strands-hint/${d}`);
+    }
+  }
+  if (connectionsAdded > 0) {
+    urls.push(
+      `${SITE_URL}/connections-hint-today`,
+      `${SITE_URL}/connections-hint`
+    );
+  }
+  if (wordleAdded > 0) {
+    urls.push(
+      `${SITE_URL}/wordle-hint-today`,
+      `${SITE_URL}/wordle-hint`
+    );
+  }
+  return urls;
+}
+
 export default {
   // Cron trigger handler
   async scheduled(
@@ -350,8 +428,8 @@ export default {
       (async () => {
         console.log(`[puzzle-updater] Cron triggered at ${new Date().toISOString()}`);
 
-        const strandsAdded = await updateStrands(env.PUZZLE_DATA);
-        console.log(`[strands] Added ${strandsAdded} puzzles`);
+        const strandsRes = await updateStrands(env.PUZZLE_DATA);
+        console.log(`[strands] Added ${strandsRes.added} puzzles`);
 
         const connectionsAdded = await updateConnections(env.PUZZLE_DATA);
         console.log(`[connections] Added ${connectionsAdded} puzzles`);
@@ -359,7 +437,12 @@ export default {
         const wordleAdded = await updateWordle(env.PUZZLE_DATA);
         console.log(`[wordle] Added ${wordleAdded} puzzles`);
 
-        console.log(`[puzzle-updater] Done. Total new: ${strandsAdded + connectionsAdded + wordleAdded}`);
+        const urlsToPing = buildIndexNowUrls(strandsRes, connectionsAdded, wordleAdded);
+        if (urlsToPing.length > 0) {
+          await submitIndexNow(urlsToPing, env);
+        }
+
+        console.log(`[puzzle-updater] Done. Total new: ${strandsRes.added + connectionsAdded + wordleAdded}`);
       })()
     );
   },
@@ -405,20 +488,53 @@ export default {
       // HTTP requests have 30s timeout, so limit batch size
       // Use ?batch=N to control (default 30 per game per call)
       const batch = Math.min(parseInt(url.searchParams.get("batch") || "30"), 60);
-      const strandsAdded = await updateStrands(env.PUZZLE_DATA, batch);
+      const strandsRes = await updateStrands(env.PUZZLE_DATA, batch);
       const connectionsAdded = await updateConnections(env.PUZZLE_DATA, batch);
       const wordleAdded = await updateWordle(env.PUZZLE_DATA, batch);
+
+      const urlsToPing = buildIndexNowUrls(strandsRes, connectionsAdded, wordleAdded);
+      const indexNow = await submitIndexNow(urlsToPing, env);
 
       return Response.json({
         status: "updated",
         batch,
-        strands: strandsAdded,
+        strands: strandsRes.added,
         connections: connectionsAdded,
         wordle: wordleAdded,
+        indexNow,
       });
     }
 
-    return new Response("Puzzle Updater Worker. GET /health or POST /trigger", {
+    if (url.pathname === "/indexnow" && request.method === "POST") {
+      if (env.TRIGGER_SECRET) {
+        const auth = request.headers.get("authorization") || "";
+        if (auth !== `Bearer ${env.TRIGGER_SECRET}`) {
+          return Response.json({ error: "Unauthorized" }, { status: 401 });
+        }
+      }
+
+      const strands = await env.PUZZLE_DATA.get<DataFile<StrandsPuzzle>>("puzzles:strands", "json");
+      const latestDate = strands?.puzzles?.length
+        ? strands.puzzles[strands.puzzles.length - 1]?.printDate
+        : undefined;
+      const coreUrls = [
+        `${SITE_URL}/`,
+        `${SITE_URL}/strands-hint-today`,
+        `${SITE_URL}/strands-hint`,
+        `${SITE_URL}/strands-hint-yesterday`,
+        `${SITE_URL}/strands-statistics`,
+        `${SITE_URL}/connections-hint-today`,
+        `${SITE_URL}/connections-purple-group`,
+        `${SITE_URL}/wordle-hint-today`,
+        `${SITE_URL}/word-finder`,
+        `${SITE_URL}/wordle-solver`,
+        ...(latestDate ? [`${SITE_URL}/strands-hint/${latestDate}`] : []),
+      ];
+      const indexNow = await submitIndexNow(coreUrls, env);
+      return Response.json({ status: "submitted", ...indexNow });
+    }
+
+    return new Response("Puzzle Updater Worker. GET /health, POST /trigger, or POST /indexnow", {
       status: 200,
     });
   },

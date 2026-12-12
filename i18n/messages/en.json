@@ -2,31 +2,39 @@
   "Header": {
     "groups": [
       {
+        "name": "Today's Hints",
+        "href": "/strands-hint-today"
+      },
+      {
+        "name": "Archive",
+        "href": "/strands-hint"
+      },
+      {
         "name": "Strands",
         "links": [
           {
-            "name": "Strands Unlimited",
-            "href": "/strands-unlimited"
-          },
-          {
             "name": "Today's Hints",
             "href": "/strands-hint-today"
-          },
-          {
-            "name": "Yesterday's Answer",
-            "href": "/strands-hint-yesterday"
           },
           {
             "name": "Full Archive",
             "href": "/strands-hint"
           },
           {
-            "name": "How to Play",
-            "href": "/how-to-play-strands"
+            "name": "Strands Unlimited",
+            "href": "/strands-unlimited"
+          },
+          {
+            "name": "Yesterday's Answer",
+            "href": "/strands-hint-yesterday"
           },
           {
             "name": "Statistics",
             "href": "/strands-statistics"
+          },
+          {
+            "name": "How to Play",
+            "href": "/how-to-play-strands"
           },
           {
             "name": "FAQ",
@@ -104,10 +112,6 @@
       {
         "name": "Guides",
         "href": "/guides"
-      },
-      {
-        "name": "FAQ",
-        "href": "/strands-hint-faq"
       }
     ]
   },
@@ -121,28 +125,28 @@
           "title": "Strands",
           "links": [
             {
-              "href": "/strands-unlimited",
-              "name": "Strands Unlimited"
-            },
-            {
               "href": "/strands-hint-today",
               "name": "Today's Hints"
-            },
-            {
-              "href": "/strands-hint-yesterday",
-              "name": "Yesterday's Answer"
             },
             {
               "href": "/strands-hint",
               "name": "Full Archive"
             },
             {
-              "href": "/how-to-play-strands",
-              "name": "How to Play"
+              "href": "/strands-unlimited",
+              "name": "Strands Unlimited"
+            },
+            {
+              "href": "/strands-hint-yesterday",
+              "name": "Yesterday's Answer"
             },
             {
               "href": "/strands-statistics",
               "name": "Statistics"
+            },
+            {
+              "href": "/how-to-play-strands",
+              "name": "How to Play"
             },
             {
               "href": "/strands-hint-faq",
@@ -189,10 +193,6 @@
             {
               "href": "/wordle-hint",
               "name": "Full Archive"
-            },
-            {
-              "href": "/wordle-solver",
-              "name": "Wordle Solver"
             }
           ]
         },
@@ -294,10 +294,6 @@
             {
               "href": "/contact",
               "name": "Contact Us"
-            },
-            {
-              "href": "/share",
-              "name": "Share"
             }
           ]
         }

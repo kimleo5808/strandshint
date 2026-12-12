@@ -1,6 +1,7 @@
 "use client";
 
 import { WORD_LISTS } from "@/data/wordle-words";
+import { track } from "@/lib/track";
 import { useCallback, useState } from "react";
 import { RefreshCw, Sparkles } from "lucide-react";
 
@@ -126,6 +127,10 @@ export default function WordleSolverTool() {
     const sorted = filtered.sort((a, b) => scoreWord(b) - scoreWord(a));
     setSuggestions(sorted.slice(0, 30));
     setSolved(true);
+    track("wordle_solver_search", {
+      row_count: rows.filter((r) => r.letters.some(Boolean)).length,
+      result_count: sorted.length,
+    });
   }, [rows]);
 
   const handleReset = () => {

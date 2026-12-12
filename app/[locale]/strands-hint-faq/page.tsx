@@ -17,7 +17,7 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "FAQ",
-    title: "Strands Hint FAQ — Rules, Spangram & Hint System Questions",
+    title: "NYT Strands FAQ — Rules, Spangram & Hint Guide",
     description:
       "Find clear answers in our Strands hint FAQ: how a Strands hint works, Spangram rules, daily midnight ET reset times, free archive replay, and solving tips.",
     keywords: [

@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
   return constructMetadata({
     page: 'WordleHintArchive',
-    title: `NYT Wordle Archive — ${count || 'Past'} Daily Answers & Hints`,
+    title: `NYT Wordle Archive — ${count || 'Past'} Answers & Hints`,
     description: `Browse our complete NYT Wordle archive of ${count || 'hundreds of'} past 5-letter answers, progressive hints, definitions, and word-family breakdowns organized by date.`,
     keywords: [
       'wordle archive',
@@ -132,7 +132,7 @@ export default async function WordleHintArchivePage({ params }: { params: Params
           </h1>
           <p className="text-muted-foreground text-base max-w-2xl mb-5">
             Browse every past 5-letter puzzle in our free{' '}
-            <strong className="text-foreground">Wordle archive</strong> — organized by month with
+            Wordle archive — organized by month with
             progressive clues, letter breakdowns, definitions, and word-family notes.
           </p>
           <div className="flex flex-wrap gap-2">
@@ -253,18 +253,18 @@ export default async function WordleHintArchivePage({ params }: { params: Params
           </h2>
           <div className="space-y-3 text-sm leading-relaxed text-muted-foreground mb-6">
             <p>
-              Our <strong className="text-foreground">Wordle archive</strong> tracks {totalCount}+
+              Our Wordle archive tracks {totalCount}+
               past NYT Wordle answers so you can check whether a candidate word has already been
               used, revisit a puzzle you missed, or study recurring letter patterns. Because NYT
               Wordle rarely repeats prior solutions, scanning the{' '}
-              <strong className="text-foreground">Wordle archive</strong> is a practical edge for
+              Wordle archive is a practical edge for
               hard-mode streak players.
             </p>
             <p>
-              Every entry inside the <strong className="text-foreground">Wordle archive</strong>{' '}
+              Every entry inside the Wordle archive{' '}
               links to a full detail page featuring five progressive clue tiers, vowel-to-consonant
               splits, dictionary definitions, and rhyming word-family warnings. Reviewing past
-              entries in the <strong className="text-foreground">Wordle archive</strong> shows how
+              entries in the Wordle archive shows how
               often editors favor double letters, rare consonants like J or V, and tricky endings.
             </p>
           </div>

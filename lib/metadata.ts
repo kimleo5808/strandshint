@@ -36,15 +36,12 @@ export async function constructMetadata({
   const pageTitle = title || t(`title`)
   const pageDescription = description || t(`description`)
 
+  const brandSuffix = ` | ${siteConfig.name}`
   const hasBrandSuffix = pageTitle.toLowerCase().includes(siteConfig.name.toLowerCase())
   const finalTitle =
-    page === 'Home'
-      ? hasBrandSuffix
-        ? pageTitle
-        : `${pageTitle} | ${siteConfig.name}`
-      : hasBrandSuffix
-        ? pageTitle
-        : `${pageTitle} | ${siteConfig.name}`
+    hasBrandSuffix || pageTitle.length + brandSuffix.length > 60
+      ? pageTitle
+      : `${pageTitle}${brandSuffix}`
 
   const imageUrls = images.length > 0
     ? images.map(img => ({

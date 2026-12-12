@@ -20,14 +20,20 @@ export async function generateMetadata({
     getLatestPuzzle(),
     getPuzzleCount(),
   ]);
-  const latestLabel = latest
-    ? `Updated for ${dayjs(latest.printDate).format("MMM D, YYYY")} (#${latest.id}).`
-    : "Updated daily.";
+  const shortDate = latest ? dayjs(latest.printDate).format("MMM D") : null;
+  const title =
+    latest && shortDate
+      ? `NYT Strands Hints (${shortDate}) — No-Spoiler Clues`
+      : "NYT Strands Hints — Daily Clues & Spangram";
+  const description =
+    latest && shortDate
+      ? `Get spoiler-free NYT Strands hints for ${shortDate} (#${latest.id}): progressive Spangram clues, theme words, and full answers — plus ${totalCount}+ free playable boards.`
+      : `Get daily spoiler-free NYT Strands hints, Spangram clues, and full answers — plus play ${totalCount}+ past Strands puzzles free in your browser.`;
 
   return constructMetadata({
     page: "Home",
-    title: "Strands Hints Today & Free Playable Archive | StrandsHint",
-    description: `Get daily NYT Strands hints, spoiler-free Spangram clues, and full answers — plus play ${totalCount}+ past Strands puzzles free in your browser. ${latestLabel}`,
+    title,
+    description,
     keywords: [
       "strands hints",
       "nyt strands hints",

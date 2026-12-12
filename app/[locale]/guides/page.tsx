@@ -18,7 +18,7 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Guides",
-    title: "Puzzle Guides - NYT Strands and Wordle Strategy",
+    title: "Puzzle Guides — NYT Strands & Wordle Strategy",
     description:
       "In-depth guides for NYT Strands and Wordle. Spangram tactics, theme types, Hard Mode rules, and the endgame decisions that cost most players a guess.",
     keywords: [

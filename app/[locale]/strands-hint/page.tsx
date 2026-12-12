@@ -71,8 +71,8 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Archive",
-    title: `NYT Strands Archive — Play ${count}+ Free Past Puzzles & Answers`,
-    description: `Play ${count}+ past puzzles free in our NYT Strands archive with no paywall. Drag to connect letters, track solved games, or open spoiler-free hints and Spangram answers by date.`,
+    title: `NYT Strands Archive — Play ${count}+ Free Past Puzzles`,
+    description: `Play ${count}+ past puzzles free in our NYT Strands archive with no paywall. Drag to connect letters, track solved games, or reveal spoiler-free Spangram clues by date.`,
     keywords: [
       "strands archive",
       "nyt strands archive",
@@ -130,7 +130,7 @@ export default async function StrandsHintPage({
           </h1>
           <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
             Play all {totalCount} past NYT Strands puzzles right in your browser inside our free{" "}
-            <strong className="text-foreground">Strands archive</strong> — no paywall or account
+            Strands archive — no paywall or account
             required. Drag to connect letters, track solved boards locally, or reveal progressive
             hints and Spangram solutions by date.
           </p>
@@ -182,16 +182,16 @@ export default async function StrandsHintPage({
             <p>
               The official New York Times Games hub rotates to a single new board every midnight
               Eastern Time and keeps older puzzles behind a subscription paywall. We built this free{" "}
-              <strong className="text-foreground">Strands archive</strong> so word-puzzle fans can
+              Strands archive so word-puzzle fans can
               replay missed days, warm up before today&apos;s release, or study tricky past
               Spangrams anytime without hitting a lock screen.
             </p>
             <p>
-              Every entry in our <strong className="text-foreground">Strands archive</strong>{" "}
+              Every entry in our Strands archive{" "}
               includes the exact original 6×8 letter grid, full drag-and-tap gameplay, a 3-word
               in-game hint meter, and a six-step spoiler-safe hint ladder. Whether you want to solve
               an old board from scratch or check a single stubborn corner word, this{" "}
-              <strong className="text-foreground">Strands archive</strong> keeps spoilers neatly
+              Strands archive keeps spoilers neatly
               folded until you ask for them.
             </p>
           </div>

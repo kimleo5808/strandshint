@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale } = await params
   return constructMetadata({
     page: 'ConnectionsPurpleGroup',
-    title: 'NYT Connections Purple Group, Explained (+ How to Solve It)',
+    title: 'NYT Connections Purple Group Explained (7 Types)',
     description:
       'Why the Connections purple group is the hardest category, the 7 wordplay types the purple group uses, and a proven method to beat it — backed by 164 real puzzles.',
     keywords: [

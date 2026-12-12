@@ -1,6 +1,7 @@
 "use client";
 
 import { WORD_LISTS } from "@/data/wordle-words";
+import { track } from "@/lib/track";
 import { useCallback, useState } from "react";
 import { Shuffle, X } from "lucide-react";
 
@@ -46,6 +47,10 @@ export default function AnagramSolverTool() {
     setResults(grouped);
     setTotalCount(total);
     setSolved(true);
+    track("anagram_solver_search", {
+      letter_count: letters.length,
+      result_count: total,
+    });
     // Default to longest tab
     const lengths = Object.keys(grouped)
       .map(Number)

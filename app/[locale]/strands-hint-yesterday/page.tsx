@@ -41,13 +41,16 @@ export async function generateMetadata({
   const { locale } = await params;
   const puzzle = await getYesterdayPuzzle();
   const shortDate = puzzle
+    ? dayjs(puzzle.printDate).format("MMM D")
+    : "Yesterday";
+  const fullDate = puzzle
     ? dayjs(puzzle.printDate).format("MMM D, YYYY")
     : "Yesterday";
   const title = puzzle
-    ? `Yesterday's Strands Answer (${shortDate}, #${puzzle.id}) — Full Solution`
-    : `Yesterday's Strands Answer — Spangram & Full Solution`;
+    ? `Yesterday's Strands Answer (${shortDate}, #${puzzle.id})`
+    : `Yesterday's Strands Answer — Spangram & Solution`;
   const description = puzzle
-    ? `Check yesterday's Strands answer for ${shortDate} (Puzzle #${puzzle.id}) — replay the 6×8 board free or view the Spangram, every word, coordinates, and breakdown for "${puzzle.clue}".`
+    ? `Check yesterday's Strands answer for ${fullDate} (Puzzle #${puzzle.id}) — replay the 6×8 board free or view the Spangram, theme words, coordinates, and breakdown for "${puzzle.clue}".`
     : `See yesterday's Strands answer with the full Spangram, every board word, solved grid, and strategy takeaways.`;
 
   return constructMetadata({
@@ -194,7 +197,7 @@ export default async function StrandsYesterdayPage({
               Yesterday&apos;s Strands Answer — {shortDate} (Puzzle #{puzzle.id})
             </h1>
             <p className="mt-2 max-w-2xl text-muted-foreground text-sm sm:text-base">
-              Looking for <strong className="text-foreground">yesterday&apos;s Strands answer</strong>?
+              Looking for yesterday&apos;s Strands answer?
               Theme: <strong className="text-primary">&ldquo;{puzzle.clue}&rdquo;</strong> — replay the
               board free below or jump straight to the Spangram, complete word list, coordinates, and
               solved grid.
@@ -266,7 +269,7 @@ export default async function StrandsYesterdayPage({
             </div>
             <p className="text-center text-xs text-muted-foreground mb-5">
               Missed puzzle #{puzzle.id} on {shortDate}? Play it free right here, or scroll down for{" "}
-              <strong className="text-foreground">yesterday&apos;s Strands answer</strong> in full.
+              yesterday&apos;s Strands answer in full.
             </p>
             <StrandsGrid puzzle={puzzle} interactive />
           </section>
@@ -297,7 +300,7 @@ export default async function StrandsYesterdayPage({
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              In <strong className="text-foreground">yesterday&apos;s Strands answer</strong> for{" "}
+              In yesterday&apos;s Strands answer for{" "}
               {formattedDate}, the Spangram{" "}
               <strong className="text-foreground">&ldquo;{puzzle.spangram}&rdquo;</strong>{" "}
               {dir.description}. Stretching edge to edge across the 6×8 grid, it directly unlocks
@@ -326,7 +329,7 @@ export default async function StrandsYesterdayPage({
             <p className="text-sm text-muted-foreground leading-relaxed">
               Every one of these {puzzle.themeWords.length} answers ties back to the clue{" "}
               &ldquo;{puzzle.clue}&rdquo;. Combined with the {puzzle.spangram.length}-letter
-              Spangram, <strong className="text-foreground">yesterday&apos;s Strands answer</strong>{" "}
+              Spangram, yesterday&apos;s Strands answer{" "}
               uses all {facts.totalLetters} tiles on the 6×8 letter grid with zero leftover letters.
             </p>
           </section>
@@ -348,7 +351,7 @@ export default async function StrandsYesterdayPage({
               Yesterday&apos;s Strands Answer: Complete Word &amp; Coordinate Table
             </h2>
             <p className="text-sm text-muted-foreground mb-4">
-              Every word from <strong className="text-foreground">yesterday&apos;s Strands answer</strong>{" "}
+              Every word from yesterday&apos;s Strands answer{" "}
               (#{puzzle.id}, {shortDate}), sorted by length alongside its exact starting cell on the
               board:
             </p>
@@ -419,7 +422,7 @@ export default async function StrandsYesterdayPage({
             <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
               <p>{overview}</p>
               <p>
-                Looking closely at <strong className="text-foreground">yesterday&apos;s Strands answer</strong>{" "}
+                Looking closely at yesterday&apos;s Strands answer{" "}
                 shows how the puzzle constructor balanced short entry points against longer winding
                 paths. The {facts.count} category words averaged{" "}
                 <strong className="text-foreground">{facts.avgLength} letters</strong>, spanning
@@ -433,7 +436,7 @@ export default async function StrandsYesterdayPage({
                 <strong className="text-foreground">{puzzle.spangram}</strong> starting at{" "}
                 {spangramStart}, it sliced the 6×8 board into smaller isolated regions. That visual
                 split is a hallmark of NYT Strands design and explains why reviewing{" "}
-                <strong className="text-foreground">yesterday&apos;s Strands answer</strong> is one
+                yesterday&apos;s Strands answer is one
                 of the fastest ways to sharpen your edge-scanning instincts for tomorrow.
               </p>
             </div>
@@ -524,7 +527,7 @@ export default async function StrandsYesterdayPage({
             <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
               <p>
                 Unlike NYT Connections or Wordle recaps that only list static text, this{" "}
-                <strong className="text-foreground">yesterday&apos;s Strands answer</strong> page
+                yesterday&apos;s Strands answer page
                 updates automatically every day at midnight ET so you can both replay the previous
                 board and inspect the full solution in one place.
               </p>
@@ -535,7 +538,7 @@ export default async function StrandsYesterdayPage({
                 </Link>
                 . Your solved progress is saved locally in your browser, letting you work through
                 hundreds of earlier boards alongside today&apos;s fresh puzzle and{" "}
-                <strong className="text-foreground">yesterday&apos;s Strands answer</strong>{" "}
+                yesterday&apos;s Strands answer{" "}
                 whenever you have five spare minutes.
               </p>
             </div>

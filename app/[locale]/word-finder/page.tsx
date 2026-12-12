@@ -119,7 +119,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale } = await params;
   return constructMetadata({
     page: "WordFinder",
-    title: "Word Finder — Free Letter Pattern & Word Search Tool",
+    title: "Word Finder — Search 4–11 Letter Words by Pattern",
     description:
       "Use our free Word Finder to search 4 to 11 letter words by exact position, required letters, exclusions, prefix, or suffix. Instant browser-based Word Finder for Wordle, NYT Strands, Scrabble, and crosswords.",
     keywords: [

@@ -15,6 +15,7 @@ import {
   getWordStats,
 } from "@/lib/strands-analysis";
 import {
+  articleSchema,
   breadcrumbSchema,
   faqPageSchema,
   JsonLd,
@@ -78,13 +79,16 @@ export async function generateMetadata({
   const { locale } = await params;
   const puzzle = await getLatestPuzzle();
   const shortDate = puzzle
+    ? dayjs(puzzle.printDate).format("MMM D")
+    : "Today";
+  const fullDate = puzzle
     ? dayjs(puzzle.printDate).format("MMM D, YYYY")
     : "Today";
   const title = puzzle
-    ? `Strands Hint Today (${shortDate}, #${puzzle.id}) — Spangram & Answers`
+    ? `Strands Hint Today (${shortDate}, #${puzzle.id}) — Answers`
     : `Strands Hint Today — Spangram & Board Answers`;
   const description = puzzle
-    ? `Need a Strands hint today? Play NYT Strands #${puzzle.id} (${shortDate}) free or use spoiler-free Spangram clues, coordinate hints, and answers for "${puzzle.clue}".`
+    ? `Need a Strands hint today? Play NYT Strands #${puzzle.id} (${fullDate}) free or use spoiler-free Spangram clues, coordinate hints, and answers for "${puzzle.clue}".`
     : `Get a spoiler-free Strands hint today with progressive Spangram clues, playable 6×8 board, and full answers for the daily NYT Strands puzzle.`;
 
   return constructMetadata({
@@ -154,6 +158,15 @@ export default async function StrandsHintTodayPage({
           },
         ])}
       />
+      <JsonLd
+        data={articleSchema({
+          title: `Strands Hint Today — ${shortDate} (Puzzle #${puzzle.id})`,
+          description: `Spoiler-free hints, Spangram direction, coordinate clues, and full answers for NYT Strands #${puzzle.id} (${formattedDate}).`,
+          url: `${BASE_URL}/strands-hint-today`,
+          datePublished: puzzle.printDate,
+          dateModified: puzzle.printDate,
+        })}
+      />
       <JsonLd data={faqPageSchema(faqItems)} />
 
       {/* Title Header */}
@@ -182,7 +195,7 @@ export default async function StrandsHintTodayPage({
           Strands Hint Today — {shortDate} (Puzzle #{puzzle.id})
         </h1>
         <p className="mt-2 max-w-2xl mx-auto text-muted-foreground">
-          Looking for a spoiler-free <strong className="text-foreground">Strands hint today</strong>?
+          Looking for a spoiler-free Strands hint today?
           Play the interactive board for &ldquo;{puzzle.clue}&rdquo; or unlock progressive clues one
           step at a time — from Spangram direction and starting coordinates to the full answers.
         </p>
@@ -205,6 +218,22 @@ export default async function StrandsHintTodayPage({
         </section>
       </div>
 
+      {/* Spoiler-Free Quick Summary (GEO / Featured Snippet friendly) */}
+      <section className="mb-8 rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
+        <h2 className="font-heading text-base font-bold text-foreground mb-2">
+          Quick Summary — NYT Strands #{puzzle.id} ({shortDate})
+        </h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Today&apos;s NYT Strands puzzle (#{puzzle.id}, {formattedDate}) uses the theme clue{" "}
+          <span className="font-semibold text-foreground">&ldquo;{puzzle.clue}&rdquo;</span> and
+          rates as <span className="font-semibold text-foreground">{difficulty.label}</span>. The
+          board contains {facts.count} theme words ({facts.shortest}–{facts.longest} letters) plus a{" "}
+          {puzzle.spangram.length}-letter Spangram that {dir.description} starting at {spangramStart}.
+          Use the playable 6×8 grid above to test paths live, or open one hint rung at a time without
+          spoiling the full solution.
+        </p>
+      </section>
+
       {/* Main Content + Sticky Sidebar */}
       <div className="flex flex-col gap-8 lg:flex-row">
         <div className="flex-1 min-w-0 space-y-10">
@@ -217,7 +246,7 @@ export default async function StrandsHintTodayPage({
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-muted-foreground mb-5">
-              Want a gentle <strong className="text-foreground">Strands hint today</strong> without
+              Want a gentle Strands hint today without
               seeing the answers themselves? Each row below gives the word length, starting letter,
               and exact starting cell on the 6×8 board for puzzle #{puzzle.id} ({shortDate}).
             </p>
@@ -304,7 +333,7 @@ export default async function StrandsHintTodayPage({
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               Every player gets stuck at a different moment. Following a structured{" "}
-              <strong className="text-foreground">Strands hint today</strong> workflow keeps the
+              Strands hint today workflow keeps the
               satisfaction of solving puzzle #{puzzle.id} yourself instead of spoiling the entire
               board at once:
             </p>
@@ -349,7 +378,7 @@ export default async function StrandsHintTodayPage({
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Board-specific advice built from puzzle #{puzzle.id}&apos;s real coordinates and word
-              lengths — tailored for your <strong className="text-foreground">Strands hint today</strong>:
+              lengths — tailored for your Strands hint today:
             </p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               {strategyTips.map((tip, i) => {
@@ -376,7 +405,7 @@ export default async function StrandsHintTodayPage({
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Understanding why today&apos;s board plays as {difficulty.label.toLowerCase()} makes
-              every <strong className="text-foreground">Strands hint today</strong> easier to turn
+              every Strands hint today easier to turn
               into a quick solve:
             </p>
             <div className="mt-5 space-y-4">
@@ -389,7 +418,7 @@ export default async function StrandsHintTodayPage({
                   {dir.description}, beginning at {spangramStart}. Tracing it early from the{" "}
                   {dir.startEdge} edge divides the 6×8 grid into separate pockets and locks in the
                   exact idea behind &ldquo;{puzzle.clue}&rdquo;, which turns the rest of your{" "}
-                  <strong className="text-foreground">Strands hint today</strong> search into simple
+                  Strands hint today search into simple
                   cleanup.
                 </p>
               </div>
@@ -415,7 +444,7 @@ export default async function StrandsHintTodayPage({
                   {difficulty.label.toLowerCase()}. Read the clue, hunt the Spangram from the{" "}
                   {dir.startEdge} edge, then clear corners with shorter {facts.shortest}-letter
                   answers before tackling the {facts.longest}-letter standout. If a single corner
-                  stalls you, use one targeted <strong className="text-foreground">Strands hint today</strong>{" "}
+                  stalls you, use one targeted Strands hint today{" "}
                   from the coordinate table rather than revealing the whole board.
                 </p>
               </div>
@@ -449,7 +478,7 @@ export default async function StrandsHintTodayPage({
                 </strong>{" "}
                 Inside the official NYT app, finding any three valid 4+ letter words that do not
                 belong to the daily category earns one hint token, which circles the letters of an
-                unsolved word. Using a structured <strong className="text-foreground">Strands hint today</strong>{" "}
+                unsolved word. Using a structured Strands hint today{" "}
                 here gives you finer control: you can check just the Spangram edge, one starting
                 coordinate, or opening letters without burning extra guesses.
               </p>
@@ -547,7 +576,7 @@ export default async function StrandsHintTodayPage({
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Want to need fewer clues tomorrow? Explore our in-depth solving guides alongside your{" "}
-          <strong className="text-foreground">Strands hint today</strong>:
+          Strands hint today:
         </p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {guides.map((guide) => (
@@ -628,14 +657,14 @@ export default async function StrandsHintTodayPage({
         <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
           <p>{overview}</p>
           <p>
-            Whether you came looking for a gentle <strong className="text-foreground">Strands hint today</strong>{" "}
+            Whether you came looking for a gentle Strands hint today{" "}
             to confirm the Spangram direction or wanted to double-check a stubborn corner word, our
             progressive format keeps you in full control. Every letter on the 6×8 grid is accounted
             for once, which means confirming even one awkward word immediately narrows down every
             adjacent cluster.
           </p>
           <p>
-            Bookmark this <strong className="text-foreground">Strands hint today</strong> page and
+            Bookmark this Strands hint today page and
             check back after midnight Eastern Time for tomorrow&apos;s playable board, fresh
             coordinate clues, and spoiler-free answers — or explore our{" "}
             <Link href="/strands-statistics" className="font-medium text-primary hover:underline">

@@ -108,7 +108,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale } = await params;
   return constructMetadata({
     page: "WordleSolver",
-    title: "Wordle Solver — Free Next-Guess Finder & Letter Frequency Tool",
+    title: "Wordle Solver — Best Next Guess & Letter Filter",
     description:
       "Enter your green, yellow, and gray tiles into our free Wordle Solver to filter remaining 5-letter answers and get ranked next-guess recommendations instantly.",
     keywords: [

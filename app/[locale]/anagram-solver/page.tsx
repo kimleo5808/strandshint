@@ -105,7 +105,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale } = await params;
   return constructMetadata({
     page: "AnagramSolver",
-    title: "Anagram Solver — Free Word Unscrambler & Letter Rearranger",
+    title: "Anagram Solver — Free Instant Word Unscrambler",
     description:
       "Use our free Anagram Solver to unscramble up to 15 letters into every valid English word grouped by length. Fast browser-based Anagram Solver for Scrabble, NYT Strands, Jumble, and crosswords.",
     keywords: [

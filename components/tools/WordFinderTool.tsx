@@ -1,6 +1,7 @@
 "use client";
 
 import { WORD_LISTS } from "@/data/wordle-words";
+import { track } from "@/lib/track";
 import { useCallback, useState } from "react";
 import { Search, X } from "lucide-react";
 
@@ -89,6 +90,11 @@ export default function WordFinderTool() {
     const found = applyFilters(pool, filters);
     setResults(found);
     setSearched(true);
+    track("word_finder_search", {
+      word_length: len,
+      result_count: found.length,
+      has_positions: filters.positions.some(Boolean),
+    });
   }, [filters]);
 
   const handleReset = () => {

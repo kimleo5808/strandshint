@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale } = await params
   return constructMetadata({
     page: 'WordleUnlimited',
-    title: 'Wordle Unlimited Free — Play Endless 5-Letter Word Puzzles',
+    title: 'Wordle Unlimited Free — Play Endless 5-Letter Games',
     description:
       'Play Wordle Unlimited Free online with 309+ past NYT words and 500+ practice grids. Switch Normal or Hard Mode, track streaks, and use spoiler-free hints.',
     keywords: [
@@ -157,7 +157,7 @@ export default async function WordleUnlimitedPage({ params }: { params: Params }
               Wordle Unlimited Free — Endless 5-Letter Word Game
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Play <strong className="text-foreground">Wordle Unlimited Free</strong> right in your
+              Play Wordle Unlimited Free right in your
               browser across {nytCount}+ past NYT answers and {combinedCount}+ total words, with
               enforced Hard Mode and spoiler-free hints.
             </p>
@@ -184,14 +184,14 @@ export default async function WordleUnlimitedPage({ params }: { params: Params }
 
             <div className="space-y-3 text-sm sm:text-base leading-relaxed text-muted-foreground max-w-3xl">
               <p>
-                <strong className="text-foreground">Wordle Unlimited Free</strong> on StrandsHint is
+                Wordle Unlimited Free on StrandsHint is
                 an endless 5-letter word-guessing hub built for players who never want to wait 24
                 hours for the next board. Every round gives you six tries with crisp green, yellow,
                 and gray feedback.
               </p>
               <p>
                 Unlike basic clones with thin word lists, our{' '}
-                <strong className="text-foreground">Wordle Unlimited</strong> workspace lets you
+                Wordle Unlimited workspace lets you
                 switch between {nytCount}+ real historical NYT answers and {combinedCount}+ total
                 practice words — all free, instant, and unblocked.
               </p>
@@ -241,7 +241,7 @@ export default async function WordleUnlimitedPage({ params }: { params: Params }
             </h2>
             <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
               Whether you are warming up for today&apos;s daily puzzle or chasing a 50-win streak,
-              follow these four steps to master <strong className="text-foreground">Wordle Unlimited Free</strong>.
+              follow these four steps to master Wordle Unlimited Free.
             </p>
 
             <div className="grid gap-6 lg:grid-cols-12 items-center">
@@ -305,7 +305,7 @@ export default async function WordleUnlimitedPage({ params }: { params: Params }
             </div>
             <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
               Your first two rows decide 80% of your average solve score in{' '}
-              <strong className="text-foreground">Wordle Unlimited</strong>. Prioritize five unique
+              Wordle Unlimited. Prioritize five unique
               high-frequency letters over lucky first-turn guesses.
             </p>
 
@@ -336,7 +336,7 @@ export default async function WordleUnlimitedPage({ params }: { params: Params }
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                     Each tests two vowels plus three powerhouse consonants (R, S, T, L, N, C),
                     splitting the candidate pool cleanly on row one of{' '}
-                    <strong className="text-foreground">Wordle Unlimited Free</strong>.
+                    Wordle Unlimited Free.
                   </p>
                 </div>
 
@@ -360,7 +360,7 @@ export default async function WordleUnlimitedPage({ params }: { params: Params }
                   <p className="text-xs leading-relaxed text-muted-foreground">
                     Great for fast beginners who prefer locating vowels first, though balanced
                     consonant openers usually finish one turn faster in{' '}
-                    <strong className="text-foreground">Wordle Unlimited</strong>.
+                    Wordle Unlimited.
                   </p>
                 </div>
               </div>
@@ -376,7 +376,7 @@ export default async function WordleUnlimitedPage({ params }: { params: Params }
               </h2>
             </div>
             <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
-              Most broken streaks in <strong className="text-foreground">Wordle Unlimited</strong>{' '}
+              Most broken streaks in Wordle Unlimited{' '}
               happen when four green letters lock in early — trapping you inside rhyming families
               like <strong className="text-foreground">_ATCH</strong> or{' '}
               <strong className="text-foreground">_OUND</strong>.
@@ -438,7 +438,7 @@ export default async function WordleUnlimitedPage({ params }: { params: Params }
               Wordle Unlimited Free vs. Daily NYT Wordle vs. Wordle Solver
             </h2>
             <p className="text-sm text-muted-foreground mb-5 max-w-3xl">
-              Compare how <strong className="text-foreground">Wordle Unlimited Free</strong> on
+              Compare how Wordle Unlimited Free on
               StrandsHint fits alongside the official daily game and our interactive solver.
             </p>
 
@@ -491,7 +491,7 @@ export default async function WordleUnlimitedPage({ params }: { params: Params }
                   Who Wordle Unlimited Free Is Best For
                 </h3>
                 <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
-                  Choose <strong className="text-foreground">Wordle Unlimited Free</strong> when one
+                  Choose Wordle Unlimited Free when one
                   daily 5-letter puzzle is not enough, when you want endless Wordle practice in Hard
                   Mode, or when you want to replay past NYT answers with live streak tracking.
                 </p>
@@ -530,7 +530,7 @@ export default async function WordleUnlimitedPage({ params }: { params: Params }
             </h2>
             <p className="text-sm text-muted-foreground mb-5">
               Fast answers to the most common questions about playing{' '}
-              <strong className="text-foreground">Wordle Unlimited Free</strong> on StrandsHint.
+              Wordle Unlimited Free on StrandsHint.
             </p>
             <div className="divide-y divide-border">
               {FAQ_ITEMS.map((item) => (
@@ -557,7 +557,7 @@ export default async function WordleUnlimitedPage({ params }: { params: Params }
               Explore More Free Unlimited Word Games
             </h2>
             <p className="text-sm text-muted-foreground">
-              Done with a <strong className="text-foreground">Wordle Unlimited</strong> streak?
+              Done with a Wordle Unlimited streak?
               Switch to our endless Strands and Connections hubs or test longer word-length grids.
             </p>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -607,7 +607,7 @@ export default async function WordleUnlimitedPage({ params }: { params: Params }
                 </h3>
                 <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
                   Browse every past NYT Wordle date or step up from 5-letter{' '}
-                  <strong className="text-foreground">Wordle Unlimited Free</strong> to longer word
+                  Wordle Unlimited Free to longer word
                   lengths.
                 </p>
               </div>

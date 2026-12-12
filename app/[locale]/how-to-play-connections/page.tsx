@@ -225,7 +225,7 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "HowToPlayConnections",
-    title: "How to Play Connections — Complete NYT Connections Rules & Guide",
+    title: "How to Play NYT Connections — Rules & Strategy",
     description:
       "Learn how to play Connections step by step: official 4×4 rules, Yellow to Purple difficulty levels, red herring traps, and proven strategies to play Connections daily.",
     keywords: [
@@ -284,9 +284,9 @@ export default async function HowToPlayConnectionsPage({
             How to Play Connections — Rules, Difficulty &amp; Winning Guide
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Learn <strong className="text-foreground">how to play Connections</strong> from scratch:
+            Learn how to play Connections from scratch:
             master the 4×4 rules, understand Yellow to Purple difficulty tiers, avoid red herrings,
-            and <strong className="text-foreground">play Connections</strong> with confidence every
+            and play Connections with confidence every
             day.
           </p>
         </div>
@@ -304,11 +304,11 @@ export default async function HowToPlayConnectionsPage({
             <p>
               NYT Connections is a daily word-grouping puzzle created by The New York Times and
               edited by Wyna Liu. If you are learning{" "}
-              <strong className="text-foreground">how to play Connections</strong>, the core goal is
+              how to play Connections, the core goal is
               crisp: sort 16 words into four hidden quartets before running out of mistakes.
             </p>
             <p>
-              Each day when you <strong className="text-foreground">play Connections</strong>, 16
+              Each day when you play Connections, 16
               cards appear in a 4×4 grid. Your job is to group them into{" "}
               <strong className="text-foreground">4 sets of 4</strong> that share an exact rule —
               from everyday synonyms and categories to idioms, fill-in-the-blank phrases, or subtle
@@ -317,7 +317,7 @@ export default async function HowToPlayConnectionsPage({
             <p>
               A new board launches every day at{" "}
               <strong className="text-foreground">midnight Eastern Time</strong>. Anyone learning{" "}
-              <strong className="text-foreground">how to play Connections</strong> gets{" "}
+              how to play Connections gets{" "}
               <strong className="text-foreground">4 mistakes</strong> per puzzle, making every
               submission count. Once finished, you can share your color-coded Yellow, Green, Blue,
               and Purple result grid without spoilers.
@@ -391,7 +391,7 @@ export default async function HowToPlayConnectionsPage({
           </h2>
           <p className="text-sm text-muted-foreground mb-5">
             Understanding the color ladder is essential to learning{" "}
-            <strong className="text-foreground">how to play Connections</strong> well. Each group&apos;s
+            how to play Connections well. Each group&apos;s
             color is hidden until you solve it:
           </p>
           <div className="space-y-4">
@@ -557,9 +557,9 @@ export default async function HowToPlayConnectionsPage({
             </table>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
-            Many NYT puzzle fans <strong className="text-foreground">play Connections</strong> and
+            Many NYT puzzle fans play Connections and
             Strands side by side every morning — knowing{" "}
-            <strong className="text-foreground">how to play Connections</strong> sharpens
+            how to play Connections sharpens
             categorical thinking and wordplay detection, while Strands builds spatial vocabulary.
           </p>
         </section>
@@ -572,14 +572,14 @@ export default async function HowToPlayConnectionsPage({
           <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>
               Once you know the basic rules of{" "}
-              <strong className="text-foreground">how to play Connections</strong>, consistency
+              how to play Connections, consistency
               comes from discipline at the board. Resist clicking the first four words that look
               loosely related; instead, scan for any fifth word that could also fit the same
               category. Whenever five words compete for four slots, set that category aside and
               solve a cleaner quartet first.
             </p>
             <p>
-              Players who <strong className="text-foreground">play Connections</strong> with high
+              Players who play Connections with high
               win streaks also use the Shuffle button early and often. NYT editors intentionally place
               decoy pairs next to each other on the opening 4×4 grid to nudge you into false
               assumptions. Shuffling resets your visual framing so hidden Blue and Purple patterns
@@ -587,7 +587,7 @@ export default async function HowToPlayConnectionsPage({
             </p>
             <p>
               Finally, whenever you want to practice{" "}
-              <strong className="text-foreground">how to play Connections</strong> on tougher boards,
+              how to play Connections on tougher boards,
               browse our{" "}
               <Link
                 href="/connections-hint"

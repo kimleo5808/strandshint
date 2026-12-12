@@ -33,12 +33,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params
   const puzzle = await getLatestWordle()
-  const shortDate = puzzle ? dayjs(puzzle.printDate).format('MMM D, YYYY') : 'Today'
+  const shortDate = puzzle ? dayjs(puzzle.printDate).format('MMM D') : 'Today'
+  const fullDate = puzzle ? dayjs(puzzle.printDate).format('MMM D, YYYY') : 'Today'
   const title = puzzle
-    ? `Wordle Hint Today (${shortDate}, #${puzzle.id}) — Clues & Answer`
+    ? `Wordle Hint Today (${shortDate}, #${puzzle.id}) — Answer`
     : "Wordle Hint Today — Progressive Clues & Answer"
   const description = puzzle
-    ? `Need a Wordle hint today? Get five spoiler-free clues, letter analysis, and today's 5-letter answer for NYT Wordle #${puzzle.id} (${shortDate}).`
+    ? `Need a Wordle hint today? Get five spoiler-free clues, letter analysis, and today's 5-letter answer for NYT Wordle #${puzzle.id} (${fullDate}).`
     : "Get a spoiler-free Wordle hint today with five progressive clue levels, letter analysis, and today's NYT Wordle answer."
 
   return constructMetadata({
@@ -151,7 +152,7 @@ export default async function WordleHintTodayPage({ params }: { params: Params }
           </h1>
           <p className="mt-2 text-sm sm:text-base text-muted-foreground max-w-3xl">
             Play today&apos;s 5-letter board right here or unlock a spoiler-free{' '}
-            <strong className="text-foreground">Wordle hint today</strong> — from vowel count and
+            Wordle hint today — from vowel count and
             repeated letters to the opening letter and full answer.
           </p>
         </header>
@@ -271,7 +272,7 @@ export default async function WordleHintTodayPage({ params }: { params: Params }
                 </h2>
                 <p className="text-sm text-muted-foreground mb-4">
                   Tailored deduction advice for {formattedDate} — pair these clues with our{' '}
-                  <strong className="text-foreground">Wordle hint today</strong> ladder to save your
+                  Wordle hint today ladder to save your
                   streak:
                 </p>
                 <ul className="space-y-3 text-sm text-muted-foreground">
@@ -292,7 +293,7 @@ export default async function WordleHintTodayPage({ params }: { params: Params }
                   </h2>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     With only six guesses on the board, knowing when to check a gentle{' '}
-                    <strong className="text-foreground">Wordle hint today</strong> makes the
+                    Wordle hint today makes the
                     difference between protecting a 100-day streak and stumbling into a rhyming trap.
                     Follow this four-step routine whenever puzzle #{puzzle.id} slows you down:
                   </p>
@@ -331,7 +332,7 @@ export default async function WordleHintTodayPage({ params }: { params: Params }
                     Why Our Wordle Hint Today Covers Letter Structure
                   </h3>
                   <p>
-                    A good <strong className="text-foreground">Wordle hint today</strong> does more
+                    A good Wordle hint today does more
                     than drop a vague synonym — it highlights structural clues like vowel placement,
                     uncommon consonants (J, Q, X, Z, V, K), and double-letter traps. Because NYT
                     Wordle answers are drawn from common everyday 5-letter words without plural -S
@@ -367,7 +368,7 @@ export default async function WordleHintTodayPage({ params }: { params: Params }
                   </h2>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     Combining disciplined opening moves with a well-timed{' '}
-                    <strong className="text-foreground">Wordle hint today</strong> keeps your
+                    Wordle hint today keeps your
                     average solve around 3–4 guesses even on tricky boards. Here is how top daily
                     players pace all six rows on puzzle #{puzzle.id}:
                   </p>
@@ -400,7 +401,7 @@ export default async function WordleHintTodayPage({ params }: { params: Params }
                   ))}
                 </div>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  Bookmark this <strong className="text-foreground">Wordle hint today</strong> page
+                  Bookmark this Wordle hint today page
                   for clean midnight-ET updates every day — zero cluttered pop-ups, progressive
                   clue toggles, and instant access to our{' '}
                   <Link

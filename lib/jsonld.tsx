@@ -136,3 +136,38 @@ export function articleSchema({
     },
   };
 }
+
+/* ------------------------------------------------------------------ */
+/*  Dataset schema (for live puzzle statistics)                        */
+/* ------------------------------------------------------------------ */
+
+export function datasetSchema({
+  name,
+  description,
+  url,
+  dateModified,
+  temporalCoverage,
+}: {
+  name: string;
+  description: string;
+  url: string;
+  dateModified?: string;
+  temporalCoverage?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name,
+    description,
+    url,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    ...(dateModified ? { dateModified } : {}),
+    ...(temporalCoverage ? { temporalCoverage } : {}),
+    creator: {
+      "@type": "Organization",
+      name: "StrandsHint",
+      url: BASE_URL,
+    },
+  };
+}

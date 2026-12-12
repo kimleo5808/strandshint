@@ -10,8 +10,11 @@
 const DAY_MS = 86_400_000;
 
 export const STRANDS_INDEX_WINDOW_DAYS = 30;
-export const CONNECTIONS_INDEX_WINDOW_DAYS = 14;
-export const WORDLE_INDEX_WINDOW_DAYS = 14;
+// Keep Connections & Wordle dated archive pages playable for users but noindex
+// so crawl budget and topical authority stay focused on Strands and evergreen
+// hubs (/connections-hint-today, /connections-purple-group, /wordle-solver, etc.).
+export const CONNECTIONS_INDEX_WINDOW_DAYS = -1;
+export const WORDLE_INDEX_WINDOW_DAYS = -1;
 
 function parseUtcDate(dateStr: string): number {
   const year = Number(dateStr.slice(0, 4));
@@ -23,14 +26,15 @@ function parseUtcDate(dateStr: string): number {
 
 /**
  * Returns true if `targetDate` falls within `windowDays` before `latestDate`
- * (inclusive). If dates cannot be parsed, defaults to true to avoid
- * accidentally hiding pages.
+ * (inclusive). A negative `windowDays` disables indexing for all dated entries.
+ * If dates cannot be parsed, defaults to true to avoid accidentally hiding pages.
  */
 export function isWithinIndexWindow(
   targetDate: string,
   latestDate: string | undefined,
   windowDays: number
 ): boolean {
+  if (windowDays < 0) return false;
   if (!latestDate) return true;
   const target = parseUtcDate(targetDate);
   const latest = parseUtcDate(latestDate);
