@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T16:27:04.152Z",
+  "lastUpdated": "2026-12-12T15:37:17.957Z",
   "puzzles": [
     {
       "id": 928,
@@ -33530,6 +33530,101 @@
             {
               "content": "GINGER",
               "position": 2
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1388,
+      "printDate": "2026-12-12",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "PERSONAL WELL-BEING",
+          "cards": [
+            {
+              "content": "BENEFIT",
+              "position": 9
+            },
+            {
+              "content": "GOOD",
+              "position": 4
+            },
+            {
+              "content": "INTEREST",
+              "position": 11
+            },
+            {
+              "content": "SAKE",
+              "position": 1
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "VIDEO GAME PROTAGONISTS, DESCRIPTIVELY",
+          "cards": [
+            {
+              "content": "GORILLA",
+              "position": 8
+            },
+            {
+              "content": "HEDGEHOG",
+              "position": 3
+            },
+            {
+              "content": "PLUMBER",
+              "position": 13
+            },
+            {
+              "content": "TOMB RAIDER",
+              "position": 15
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "LEFT, IN DIFFERENT CONTEXTS",
+          "cards": [
+            {
+              "content": "LEFT",
+              "position": 10
+            },
+            {
+              "content": "PORT",
+              "position": 7
+            },
+            {
+              "content": "SINISTER",
+              "position": 2
+            },
+            {
+              "content": "WEST",
+              "position": 14
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "ENDING IN PARTS OF THE FACE",
+          "cards": [
+            {
+              "content": "DIAGNOSE",
+              "position": 12
+            },
+            {
+              "content": "HIGHBROW",
+              "position": 6
+            },
+            {
+              "content": "URCHIN",
+              "position": 0
+            },
+            {
+              "content": "VERMOUTH",
+              "position": 5
             }
           ],
           "difficulty": 0
