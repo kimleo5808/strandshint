@@ -10,11 +10,10 @@
 const DAY_MS = 86_400_000;
 
 export const STRANDS_INDEX_WINDOW_DAYS = 30;
-// Keep Connections & Wordle dated archive pages playable for users but noindex
-// so crawl budget and topical authority stay focused on Strands and evergreen
-// hubs (/connections-hint-today, /connections-purple-group, /wordle-solver, etc.).
-export const CONNECTIONS_INDEX_WINDOW_DAYS = -1;
-export const WORDLE_INDEX_WINDOW_DAYS = -1;
+// Keep a compact 7-day rolling index window for Connections & Wordle dated pages
+// while all older archive dates stay playable for users with noindex.
+export const CONNECTIONS_INDEX_WINDOW_DAYS = 7;
+export const WORDLE_INDEX_WINDOW_DAYS = 7;
 
 function parseUtcDate(dateStr: string): number {
   const year = Number(dateStr.slice(0, 4));
