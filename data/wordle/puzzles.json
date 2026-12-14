@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-13T14:28:25.900Z",
+  "lastUpdated": "2026-12-14T15:41:08.015Z",
   "puzzles": [
     {
       "id": 2030,
@@ -1895,6 +1895,12 @@
       "id": 5167,
       "printDate": "2026-12-13",
       "answer": "REMAP",
+      "editor": "Tracy Bennett"
+    },
+    {
+      "id": 864,
+      "printDate": "2026-12-14",
+      "answer": "VISTA",
       "editor": "Tracy Bennett"
     }
   ]

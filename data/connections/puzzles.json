@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-13T14:28:25.428Z",
+  "lastUpdated": "2026-12-14T15:41:07.447Z",
   "puzzles": [
     {
       "id": 928,
@@ -33720,6 +33720,101 @@
             {
               "content": "SWIMMING",
               "position": 6
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1398,
+      "printDate": "2026-12-14",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "KITCHEN GADGETS",
+          "cards": [
+            {
+              "content": "MANDOLINE",
+              "position": 14
+            },
+            {
+              "content": "PARER",
+              "position": 2
+            },
+            {
+              "content": "PESTLE",
+              "position": 7
+            },
+            {
+              "content": "SIEVE",
+              "position": 9
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "OLD-TIMEY EXPRESSIONS OF DISMISSAL",
+          "cards": [
+            {
+              "content": "BAH",
+              "position": 15
+            },
+            {
+              "content": "HARRUMPH",
+              "position": 10
+            },
+            {
+              "content": "POOH",
+              "position": 3
+            },
+            {
+              "content": "PSHAW",
+              "position": 0
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "THINGS BURNED FOR SCENT",
+          "cards": [
+            {
+              "content": "MYRRH",
+              "position": 5
+            },
+            {
+              "content": "PALO SANTO",
+              "position": 11
+            },
+            {
+              "content": "SAGE",
+              "position": 8
+            },
+            {
+              "content": "SANDALWOOD",
+              "position": 13
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "STARTING WITH SYNONYMS FOR FORTHRIGHT",
+          "cards": [
+            {
+              "content": "CANDIDE",
+              "position": 12
+            },
+            {
+              "content": "DIRECTORY",
+              "position": 4
+            },
+            {
+              "content": "FRANKINCENSE",
+              "position": 6
+            },
+            {
+              "content": "PLAINTIFF",
+              "position": 1
             }
           ],
           "difficulty": 0
