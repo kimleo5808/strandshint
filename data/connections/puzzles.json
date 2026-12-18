@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17T07:19:51.425Z",
+  "lastUpdated": "2026-12-18T06:38:33.990Z",
   "puzzles": [
     {
       "id": 928,
@@ -34100,6 +34100,101 @@
             {
               "content": "VIRGIN",
               "position": 11
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1411,
+      "printDate": "2026-12-18",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "RELATING TO SOUND",
+          "cards": [
+            {
+              "content": "ACOUSTIC",
+              "position": 12
+            },
+            {
+              "content": "AUDIO",
+              "position": 8
+            },
+            {
+              "content": "PHONIC",
+              "position": 15
+            },
+            {
+              "content": "SONIC",
+              "position": 0
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "GYMNASTICS APPARATUS",
+          "cards": [
+            {
+              "content": "BARS",
+              "position": 4
+            },
+            {
+              "content": "BEAM",
+              "position": 13
+            },
+            {
+              "content": "HORSE",
+              "position": 3
+            },
+            {
+              "content": "RINGS",
+              "position": 10
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "PARTS OF A TAILCOAT",
+          "cards": [
+            {
+              "content": "COLLAR",
+              "position": 11
+            },
+            {
+              "content": "CUFFS",
+              "position": 9
+            },
+            {
+              "content": "LAPELS",
+              "position": 14
+            },
+            {
+              "content": "TAILS",
+              "position": 5
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "BRASS ___",
+          "cards": [
+            {
+              "content": "BAND",
+              "position": 1
+            },
+            {
+              "content": "KNUCKLES",
+              "position": 7
+            },
+            {
+              "content": "MONKEY",
+              "position": 2
+            },
+            {
+              "content": "TACKS",
+              "position": 6
             }
           ],
           "difficulty": 0
