@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T06:38:33.990Z",
+  "lastUpdated": "2026-12-19T06:15:32.339Z",
   "puzzles": [
     {
       "id": 928,
@@ -34195,6 +34195,101 @@
             {
               "content": "TACKS",
               "position": 6
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1408,
+      "printDate": "2026-12-19",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "OPEN PUBLIC SPACES",
+          "cards": [
+            {
+              "content": "COMMON",
+              "position": 2
+            },
+            {
+              "content": "GREEN",
+              "position": 0
+            },
+            {
+              "content": "QUAD",
+              "position": 6
+            },
+            {
+              "content": "SQUARE",
+              "position": 13
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "SOCIAL MEDIA PIC ADD-ONS",
+          "cards": [
+            {
+              "content": "CAPTION",
+              "position": 15
+            },
+            {
+              "content": "FILTER",
+              "position": 5
+            },
+            {
+              "content": "STICKER",
+              "position": 12
+            },
+            {
+              "content": "TAG",
+              "position": 9
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "RUMMAGE (AROUND)",
+          "cards": [
+            {
+              "content": "FERRET",
+              "position": 8
+            },
+            {
+              "content": "FISH",
+              "position": 1
+            },
+            {
+              "content": "FUMBLE",
+              "position": 11
+            },
+            {
+              "content": "ROOT",
+              "position": 14
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "ZODIAC SIGNS WITH LAST LETTER CHANGED",
+          "cards": [
+            {
+              "content": "AQUARIUM",
+              "position": 3
+            },
+            {
+              "content": "ARIEL",
+              "position": 4
+            },
+            {
+              "content": "CANCEL",
+              "position": 10
+            },
+            {
+              "content": "LEG",
+              "position": 7
             }
           ],
           "difficulty": 0
