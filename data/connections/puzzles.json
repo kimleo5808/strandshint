@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-23T07:17:15.974Z",
+  "lastUpdated": "2026-12-24T07:27:57.480Z",
   "puzzles": [
     {
       "id": 928,
@@ -34670,6 +34670,101 @@
             {
               "content": "TANG",
               "position": 3
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1420,
+      "printDate": "2026-12-24",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "STRETCH OF TIME",
+          "cards": [
+            {
+              "content": "CHAPTER",
+              "position": 0
+            },
+            {
+              "content": "PERIOD",
+              "position": 3
+            },
+            {
+              "content": "PHASE",
+              "position": 15
+            },
+            {
+              "content": "STAGE",
+              "position": 10
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "THINGS CALCULATED IN GEOMETRY",
+          "cards": [
+            {
+              "content": "ANGLE",
+              "position": 11
+            },
+            {
+              "content": "AREA",
+              "position": 5
+            },
+            {
+              "content": "LENGTH",
+              "position": 14
+            },
+            {
+              "content": "VOLUME",
+              "position": 2
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "BREADMAKING VERBS",
+          "cards": [
+            {
+              "content": "BAKE",
+              "position": 13
+            },
+            {
+              "content": "KNEAD",
+              "position": 6
+            },
+            {
+              "content": "PROOF",
+              "position": 8
+            },
+            {
+              "content": "SCORE",
+              "position": 1
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "ENDING IN SYNONYMS FOR \"PRUDENT\"",
+          "cards": [
+            {
+              "content": "CLOCKWISE",
+              "position": 7
+            },
+            {
+              "content": "INSPIRATIONAL",
+              "position": 12
+            },
+            {
+              "content": "MASSAGE",
+              "position": 4
+            },
+            {
+              "content": "ULTRASOUND",
+              "position": 9
             }
           ],
           "difficulty": 0
