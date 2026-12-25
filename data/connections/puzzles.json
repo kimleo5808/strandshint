@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T07:27:57.480Z",
+  "lastUpdated": "2026-12-25T07:41:37.968Z",
   "puzzles": [
     {
       "id": 928,
@@ -34765,6 +34765,101 @@
             {
               "content": "ULTRASOUND",
               "position": 9
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1404,
+      "printDate": "2026-12-25",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "FAMOUSLY UNIQUE THINGS",
+          "cards": [
+            {
+              "content": "DNA",
+              "position": 15
+            },
+            {
+              "content": "FINGERPRINT",
+              "position": 10
+            },
+            {
+              "content": "ZEBRA STRIPES",
+              "position": 12
+            },
+            {
+              "content": "❄️",
+              "position": 3
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "FEEL A STRONG DESIRE (FOR)",
+          "cards": [
+            {
+              "content": "ACHE",
+              "position": 14
+            },
+            {
+              "content": "LONG",
+              "position": 5
+            },
+            {
+              "content": "YEARN",
+              "position": 11
+            },
+            {
+              "content": "🌲",
+              "position": 1
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "WORDS IN VERB TENSE NAMES",
+          "cards": [
+            {
+              "content": "FUTURE",
+              "position": 8
+            },
+            {
+              "content": "PAST",
+              "position": 13
+            },
+            {
+              "content": "PERFECT",
+              "position": 6
+            },
+            {
+              "content": "🎁",
+              "position": 2
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "FIRST WORDS IN U.S. STATE CAPITAL NAMES",
+          "cards": [
+            {
+              "content": "BATON",
+              "position": 9
+            },
+            {
+              "content": "LITTLE",
+              "position": 4
+            },
+            {
+              "content": "SAINT",
+              "position": 7
+            },
+            {
+              "content": "🎅🏻",
+              "position": 0
             }
           ],
           "difficulty": 0
