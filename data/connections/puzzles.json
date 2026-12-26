@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25T07:41:37.968Z",
+  "lastUpdated": "2026-12-26T07:18:27.696Z",
   "puzzles": [
     {
       "id": 928,
@@ -34860,6 +34860,101 @@
             {
               "content": "🎅🏻",
               "position": 0
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1417,
+      "printDate": "2026-12-26",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "NEGATIVE PREFIXES",
+          "cards": [
+            {
+              "content": "ANTI",
+              "position": 13
+            },
+            {
+              "content": "DIS",
+              "position": 7
+            },
+            {
+              "content": "NON",
+              "position": 2
+            },
+            {
+              "content": "UN",
+              "position": 10
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "MOVE UP AND DOWN",
+          "cards": [
+            {
+              "content": "BOB",
+              "position": 0
+            },
+            {
+              "content": "BOP",
+              "position": 6
+            },
+            {
+              "content": "BOUNCE",
+              "position": 11
+            },
+            {
+              "content": "NOD",
+              "position": 3
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "KINDS OF JEANS",
+          "cards": [
+            {
+              "content": "BLUE",
+              "position": 8
+            },
+            {
+              "content": "BOYFRIEND",
+              "position": 14
+            },
+            {
+              "content": "MOM",
+              "position": 5
+            },
+            {
+              "content": "SKINNY",
+              "position": 12
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "UNIT OF A POTATO-BASED SNACK",
+          "cards": [
+            {
+              "content": "CHIP",
+              "position": 15
+            },
+            {
+              "content": "FRY",
+              "position": 1
+            },
+            {
+              "content": "SKIN",
+              "position": 9
+            },
+            {
+              "content": "TOT",
+              "position": 4
             }
           ],
           "difficulty": 0
