@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-26T07:18:27.696Z",
+  "lastUpdated": "2026-12-27T07:17:44.896Z",
   "puzzles": [
     {
       "id": 928,
@@ -34955,6 +34955,101 @@
             {
               "content": "TOT",
               "position": 4
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1419,
+      "printDate": "2026-12-27",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "TOUGH SITUATION",
+          "cards": [
+            {
+              "content": "FIX",
+              "position": 9
+            },
+            {
+              "content": "JAM",
+              "position": 1
+            },
+            {
+              "content": "PICKLE",
+              "position": 13
+            },
+            {
+              "content": "SCRAPE",
+              "position": 4
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "SEEN AROUND A FIREPLACE",
+          "cards": [
+            {
+              "content": "GRATE",
+              "position": 10
+            },
+            {
+              "content": "LOG",
+              "position": 0
+            },
+            {
+              "content": "POKER",
+              "position": 15
+            },
+            {
+              "content": "SCREEN",
+              "position": 6
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "THINGS A DJ MIGHT DO",
+          "cards": [
+            {
+              "content": "LOOP",
+              "position": 14
+            },
+            {
+              "content": "MIX",
+              "position": 8
+            },
+            {
+              "content": "SAMPLE",
+              "position": 7
+            },
+            {
+              "content": "SCRATCH",
+              "position": 5
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "ENDING IN BINDING MATERIALS",
+          "cards": [
+            {
+              "content": "AMICABLE",
+              "position": 12
+            },
+            {
+              "content": "EUROPE",
+              "position": 11
+            },
+            {
+              "content": "HAYWIRE",
+              "position": 2
+            },
+            {
+              "content": "RECORD",
+              "position": 3
             }
           ],
           "difficulty": 0
