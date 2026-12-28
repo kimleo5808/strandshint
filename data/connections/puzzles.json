@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-27T07:17:44.896Z",
+  "lastUpdated": "2026-12-28T08:10:15.533Z",
   "puzzles": [
     {
       "id": 928,
@@ -35050,6 +35050,101 @@
             {
               "content": "RECORD",
               "position": 3
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1432,
+      "printDate": "2026-12-28",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "SMALL BIT OF LIQUID",
+          "cards": [
+            {
+              "content": "BEAD",
+              "position": 2
+            },
+            {
+              "content": "DROP",
+              "position": 5
+            },
+            {
+              "content": "GLOBULE",
+              "position": 15
+            },
+            {
+              "content": "TEAR",
+              "position": 10
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "THINGS SUSPENDED OVERHEAD",
+          "cards": [
+            {
+              "content": "CHANDELIER",
+              "position": 9
+            },
+            {
+              "content": "MISTLETOE",
+              "position": 13
+            },
+            {
+              "content": "MOBILE",
+              "position": 0
+            },
+            {
+              "content": "PIÑATA",
+              "position": 7
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "STRUCTURAL SUPPORTS",
+          "cards": [
+            {
+              "content": "BRACE",
+              "position": 6
+            },
+            {
+              "content": "POST",
+              "position": 14
+            },
+            {
+              "content": "STRUT",
+              "position": 12
+            },
+            {
+              "content": "STUD",
+              "position": 3
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "EMBROIDERY SUPPLIES",
+          "cards": [
+            {
+              "content": "FABRIC",
+              "position": 11
+            },
+            {
+              "content": "FLOSS",
+              "position": 4
+            },
+            {
+              "content": "HOOP",
+              "position": 1
+            },
+            {
+              "content": "NEEDLE",
+              "position": 8
             }
           ],
           "difficulty": 0
