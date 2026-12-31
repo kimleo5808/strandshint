@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T07:56:28.325Z",
+  "lastUpdated": "2026-12-31T07:58:25.809Z",
   "puzzles": [
     {
       "id": 928,
@@ -35335,6 +35335,101 @@
             {
               "content": "YOU",
               "position": 3
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1406,
+      "printDate": "2026-12-31",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "TORUS-SHAPED FOOD",
+          "cards": [
+            {
+              "content": "BAGEL",
+              "position": 14
+            },
+            {
+              "content": "CHEERIO",
+              "position": 3
+            },
+            {
+              "content": "DONUT",
+              "position": 12
+            },
+            {
+              "content": "ONION RING",
+              "position": 9
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "HIT SONGS FROM 2003",
+          "cards": [
+            {
+              "content": "CRAZY IN LOVE",
+              "position": 15
+            },
+            {
+              "content": "GET BUSY",
+              "position": 7
+            },
+            {
+              "content": "HEY YA",
+              "position": 4
+            },
+            {
+              "content": "MILKSHAKE",
+              "position": 10
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "KINDS OF BLUE",
+          "cards": [
+            {
+              "content": "MIDNIGHT",
+              "position": 0
+            },
+            {
+              "content": "POWDER",
+              "position": 11
+            },
+            {
+              "content": "ROBIN'S EGG",
+              "position": 13
+            },
+            {
+              "content": "ROYAL",
+              "position": 5
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "STARTING WITH DANCE EVENTS",
+          "cards": [
+            {
+              "content": "BALL DROP",
+              "position": 1
+            },
+            {
+              "content": "DISCO FRIES",
+              "position": 8
+            },
+            {
+              "content": "HOP TO IT",
+              "position": 6
+            },
+            {
+              "content": "RAVE REVIEW",
+              "position": 2
             }
           ],
           "difficulty": 0
