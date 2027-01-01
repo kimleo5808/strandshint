@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T07:58:25.809Z",
+  "lastUpdated": "2027-01-01T08:24:08.211Z",
   "puzzles": [
     {
       "id": 928,
@@ -35430,6 +35430,101 @@
             {
               "content": "RAVE REVIEW",
               "position": 2
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1410,
+      "printDate": "2027-01-01",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "INVIGORATING ADJECTIVES",
+          "cards": [
+            {
+              "content": "BRIGHT",
+              "position": 10
+            },
+            {
+              "content": "CLEAN",
+              "position": 2
+            },
+            {
+              "content": "CRISP",
+              "position": 13
+            },
+            {
+              "content": "FRESH",
+              "position": 0
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "PARTS OF A MAP",
+          "cards": [
+            {
+              "content": "COMPASS",
+              "position": 11
+            },
+            {
+              "content": "INSET",
+              "position": 15
+            },
+            {
+              "content": "LEGEND",
+              "position": 5
+            },
+            {
+              "content": "SCALE",
+              "position": 6
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "BUTTONS ON A STOPWATCH",
+          "cards": [
+            {
+              "content": "LAP",
+              "position": 12
+            },
+            {
+              "content": "RESET",
+              "position": 4
+            },
+            {
+              "content": "START",
+              "position": 1
+            },
+            {
+              "content": "STOP",
+              "position": 9
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "ANAGRAMS",
+          "cards": [
+            {
+              "content": "LEAST",
+              "position": 14
+            },
+            {
+              "content": "SLATE",
+              "position": 3
+            },
+            {
+              "content": "STEAL",
+              "position": 8
+            },
+            {
+              "content": "TALES",
+              "position": 7
             }
           ],
           "difficulty": 0
