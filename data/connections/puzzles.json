@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T08:24:08.211Z",
+  "lastUpdated": "2027-01-02T07:46:05.897Z",
   "puzzles": [
     {
       "id": 928,
@@ -35525,6 +35525,101 @@
             {
               "content": "TALES",
               "position": 7
+            }
+          ],
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": 1427,
+      "printDate": "2027-01-02",
+      "editor": "Wyna Liu",
+      "categories": [
+        {
+          "title": "FLUB",
+          "cards": [
+            {
+              "content": "BLOW",
+              "position": 12
+            },
+            {
+              "content": "BOBBLE",
+              "position": 9
+            },
+            {
+              "content": "BUMBLE",
+              "position": 1
+            },
+            {
+              "content": "MUFF",
+              "position": 15
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "KINDS OF JARS",
+          "cards": [
+            {
+              "content": "COOKIE",
+              "position": 5
+            },
+            {
+              "content": "MASON",
+              "position": 10
+            },
+            {
+              "content": "SWEAR",
+              "position": 13
+            },
+            {
+              "content": "TIP",
+              "position": 7
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "WOODWORKING TRADES",
+          "cards": [
+            {
+              "content": "CARPENTER",
+              "position": 6
+            },
+            {
+              "content": "COOPER",
+              "position": 3
+            },
+            {
+              "content": "JOINER",
+              "position": 14
+            },
+            {
+              "content": "LUTHIER",
+              "position": 11
+            }
+          ],
+          "difficulty": 0
+        },
+        {
+          "title": "___MOON GETAWAYS",
+          "cards": [
+            {
+              "content": "BABY",
+              "position": 8
+            },
+            {
+              "content": "BUDDY",
+              "position": 0
+            },
+            {
+              "content": "HONEY",
+              "position": 4
+            },
+            {
+              "content": "MINI",
+              "position": 2
             }
           ],
           "difficulty": 0
